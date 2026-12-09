@@ -88,10 +88,6 @@ struct ToneMirrorHome: View {
     }
 }
 
-extension SceneLine: Identifiable {
-    var id: String { thai }
-}
-
 /// Hold to record; the app draws your pitch over the model voice's pitch. No score, only the picture.
 struct ToneMirrorView: View {
     @EnvironmentObject private var model: AppModel

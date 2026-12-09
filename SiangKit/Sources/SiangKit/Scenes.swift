@@ -9,7 +9,8 @@ public enum Voice: String, Codable, CaseIterable, Sendable {
     }
 }
 
-public struct SceneLine: Hashable, Codable, Sendable {
+public struct SceneLine: Identifiable, Hashable, Codable, Sendable {
+    public var id: String { thai }
     public let thai: String
     public let rom: String
     public let english: String
