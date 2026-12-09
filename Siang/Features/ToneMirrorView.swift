@@ -194,7 +194,12 @@ struct ToneMirrorView: View {
     }
 
     @ViewBuilder private var tip: some View {
-        if let text = feedback {
+        if mine.isEmpty {
+            Text("Listen, then hold the mic and say it. Your voice draws the dotted line.")
+                .font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+        } else if let text = feedback {
             HStack(alignment: .bottom, spacing: 4) {
                 Gecko().frame(width: 72, height: 72)
                 Text(text)

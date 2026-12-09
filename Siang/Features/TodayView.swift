@@ -13,22 +13,74 @@ struct TodayView: View {
     @State private var scene: LifeScene?
     @State private var askPaywall = false
 
-    private var pair: (Word, Word) { ToneDrill.featuredPair }
     private var looped: Bool { model.progress.loopedFont }
 
+    /// One step of Today's plan. Locked steps open the paywall; idle steps have nothing to do yet.
+    private struct PlanItem {
+        let step: AppModel.DailyStep
+        let title: String
+        let sub: String
+        let locked: Bool
+        let idle: Bool
+        let action: () -> Void
+    }
+
+    private var nextScene: LifeScene {
+        Scenes.all.first { !model.progress.finishedScenes.contains($0.id) } ?? Scenes.all[0]
+    }
+
+    private var items: [PlanItem] {
+        let l = model.progress.currentLesson
+        let due = model.dueCards.count
+        let s = nextScene
+        let lessonTitle = l.kind == .letters ? "Learn " + l.letters.joined(separator: " ") : l.title
+        return [
+            PlanItem(step: .lesson, title: lessonTitle, sub: "Lesson \(l.id) · \(l.minutes) min",
+                     locked: !store.hasAccess && l.id != 1, idle: false) { lesson = l },
+            PlanItem(step: .drill, title: "Train your ear", sub: "Tone Ear · 10 words · 3 min",
+                     locked: !store.hasAccess && !model.freeDrillAvailable, idle: false) {
+                if !store.hasAccess { model.useFreeDrill() }
+                drill = true
+            },
+            PlanItem(step: .review, title: "Review", sub: due > 0 ? "\(due) words due · 3 min" : "Words from lessons come back here",
+                     locked: false, idle: due == 0) { review = true },
+            PlanItem(step: .scene, title: "Speak: \(s.title)", sub: "Scene · 6 min",
+                     locked: !store.hasAccess, idle: false) { scene = s },
+        ]
+    }
+
     var body: some View {
-        ScrollView {
+        let plan = items
+        let nextIndex = plan.firstIndex { !model.isDone($0.step) && !$0.idle }
+        let doneCount = plan.filter { model.isDone($0.step) }.count
+        return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header
-                hero.padding(.top, 26)
-                HStack(alignment: .top, spacing: 12) {
-                    lettersTile
-                    VStack(spacing: 12) {
-                        mirrorTile
-                        reviewTile
+                HStack(alignment: .lastTextBaseline) {
+                    Text("Today's plan").font(Face.display(24)).foregroundStyle(Palette.ink)
+                    Spacer()
+                    Text("\(doneCount)/\(plan.count) done").font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
+                }
+                .padding(.top, 10)
+                VStack(spacing: 10) {
+                    ForEach(Array(plan.enumerated()), id: \.offset) { i, item in
+                        row(item, number: i + 1, next: i == nextIndex)
                     }
                 }
-                sceneTile
+                if nextIndex == nil {
+                    HStack(spacing: 10) {
+                        Gecko().frame(width: 44, height: 44)
+                        Text("All done for today. See you tomorrow.").font(Face.ui(15, heavy: true)).foregroundStyle(Palette.jadeShadow)
+                    }
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .slab(Palette.jadeTint, shadow: Color(hex: 0xBFE8D9), radius: 20)
+                }
+                HStack(alignment: .top, spacing: 12) {
+                    lettersTile
+                    mirrorTile
+                }
+                .padding(.top, 6)
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
@@ -44,8 +96,43 @@ struct TodayView: View {
         .paywallGate($askPaywall)
     }
 
-    private func open(_ action: () -> Void) {
-        if store.hasAccess { action() } else { askPaywall = true }
+    private func row(_ item: PlanItem, number: Int, next: Bool) -> some View {
+        let done = model.isDone(item.step)
+        return Button {
+            if item.locked { askPaywall = true } else { item.action() }
+        } label: {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle().fill(done ? Palette.jade : next ? Palette.saffron : Palette.creamLine)
+                    if done {
+                        Image(systemName: "checkmark").font(.system(size: 15, weight: .black)).foregroundStyle(.white)
+                    } else if item.locked {
+                        Image(systemName: "lock.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(next ? Palette.ink : Palette.muted)
+                    } else {
+                        Text("\(number)").font(Face.display(17)).foregroundStyle(next ? Palette.ink : Palette.muted)
+                    }
+                }
+                .frame(width: 38, height: 38)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(item.title).font(Face.display(17)).foregroundStyle(next ? Palette.cream : Palette.ink).lineLimit(1)
+                    Text(item.sub).font(Face.ui(13)).foregroundStyle(next ? Palette.lavender : Palette.muted).lineLimit(1)
+                }
+                Spacer(minLength: 4)
+                if next {
+                    Text(item.locked ? "Unlock" : "Start")
+                        .font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink)
+                        .padding(.horizontal, 16).frame(height: 38)
+                        .background(Capsule().fill(Palette.cream))
+                } else {
+                    Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Palette.muted)
+                }
+            }
+            .padding(14)
+            .opacity(item.idle && !done ? 0.7 : 1)
+            .slab(next ? Palette.night : Palette.card, shadow: next ? Color(hex: 0x120F26) : Palette.creamShadow, radius: 22, depth: next ? 5 : 4)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(number). \(item.title). \(item.sub)\(done ? ". Done" : item.locked ? ". Locked" : "")")
     }
 
     private var header: some View {
@@ -82,53 +169,6 @@ struct TodayView: View {
         }
     }
 
-    private var hero: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("TONE EAR")
-                .font(Face.ui(12, heavy: true)).tracking(0.6)
-                .foregroundStyle(Palette.lavender)
-                .padding(.horizontal, 10).padding(.vertical, 5)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Palette.nightCard))
-            HStack(alignment: .bottom) {
-                Spacer()
-                heroWord(pair.0)
-                Spacer()
-                heroWord(pair.1)
-                Spacer()
-            }
-            Button {
-                if store.hasAccess || model.freeDrillAvailable {
-                    if !store.hasAccess { model.useFreeDrill() }
-                    drill = true
-                } else {
-                    askPaywall = true
-                }
-            } label: {
-                Text("Start · 3 min")
-            }
-            .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink, radius: 16, depth: 4, height: 52))
-        }
-        .padding(.horizontal, 20).padding(.vertical, 18)
-        .background(alignment: .bottomTrailing) {
-            SoundRings(color: Palette.indigoLight, center: .bottomTrailing).clipShape(RoundedRectangle(cornerRadius: 26))
-        }
-        .slab(Palette.night, shadow: Color(hex: 0x120F26), radius: 26, depth: 6)
-        .overlay(alignment: .topTrailing) {
-            Gecko(headphones: true).frame(width: 84, height: 84).offset(x: -14, y: -46)
-        }
-    }
-
-    private func heroWord(_ w: Word) -> some View {
-        VStack(spacing: 2) {
-            Text(w.thai).font(Face.thai(42, looped: looped))
-            ToneGlyph(tone: w.tone, color: w.tone == .falling ? Palette.saffron : Palette.indigoLight, guide: Palette.nightLine, lineWidth: 2.8)
-                .frame(width: 46, height: 32)
-            if model.progress.showRomanization { Text(w.rom).font(Face.ui(16, heavy: true)) }
-            Text(w.meaning).font(Face.ui(13)).foregroundStyle(Palette.lavender)
-        }
-        .foregroundStyle(Palette.cream)
-    }
-
     private var lettersTile: some View {
         Button { tab = .script } label: {
             VStack(alignment: .leading, spacing: 10) {
@@ -137,9 +177,8 @@ struct TodayView: View {
                     Spacer()
                     Text("\(model.progress.learnedLetters.count)/44").font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
                 }
-                let order = Course.letterOrder
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 8), spacing: 4) {
-                    ForEach(order, id: \.self) { l in
+                    ForEach(Course.letterOrder, id: \.self) { l in
                         let c = ThaiScript.consonant(l)?.cls ?? .mid
                         RoundedRectangle(cornerRadius: 4)
                             .fill(model.progress.learnedLetters.contains(l) ? Palette.fill(c) : Palette.creamLine)
@@ -147,13 +186,6 @@ struct TodayView: View {
                     }
                 }
                 .accessibilityHidden(true)
-                let next = model.progress.currentLesson
-                HStack(spacing: 8) {
-                    if let first = next.letters.first {
-                        Text(first).font(Face.thai(18, looped: looped)).foregroundStyle(Palette.saffronText)
-                    }
-                    Text("Next: \(next.title)").font(Face.ui(13)).foregroundStyle(Palette.muted).lineLimit(1)
-                }
             }
             .foregroundStyle(Palette.ink)
             .padding(14)
@@ -166,61 +198,16 @@ struct TodayView: View {
         Button { tab = .tones } label: {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Tone Mirror").font(Face.display(17)).foregroundStyle(Palette.ink)
+                Text("Say it, see your pitch").font(Face.ui(13)).foregroundStyle(Palette.muted)
                 ZStack {
                     ToneGlyph(tone: .rising, color: Palette.indigo, guide: .clear, lineWidth: 3)
                     ToneGlyph(tone: .rising, color: Palette.saffronShadow, guide: .clear, lineWidth: 2).offset(y: 3).opacity(0.7)
                 }
                 .frame(height: 30)
             }
-            .frame(maxWidth: .infinity, minHeight: 86, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 120, alignment: .leading)
             .padding(14)
             .slab(Palette.indigoTint, shadow: Color(hex: 0xC9CBF6))
-        }
-        .buttonStyle(.plain)
-    }
-
-    private var reviewTile: some View {
-        Button { open { review = true } } label: {
-            HStack {
-                VStack(alignment: .leading) {
-                    Text("Review").font(Face.display(17))
-                    Text("3 min").font(Face.ui(13)).foregroundStyle(Palette.muted)
-                }
-                Spacer()
-                Text("\(model.dueCards.count)")
-                    .font(Face.display(19))
-                    .foregroundStyle(Palette.cream)
-                    .frame(width: 46, height: 46)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(Palette.night))
-                    .background(RoundedRectangle(cornerRadius: 14).fill(Palette.saffron).offset(x: 4, y: 4))
-            }
-            .foregroundStyle(Palette.ink)
-            .padding(14)
-            .frame(minHeight: 86)
-            .slab()
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Review, \(model.dueCards.count) cards due")
-    }
-
-    private var sceneTile: some View {
-        let s = Scenes.all.first { !model.progress.finishedScenes.contains($0.id) } ?? Scenes.all[0]
-        return Button { open { scene = s } } label: {
-            HStack(spacing: 14) {
-                SceneArt(compact: true).frame(width: 96, height: 72).clipShape(RoundedRectangle(cornerRadius: 16))
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(s.title).font(Face.display(17)).foregroundStyle(Palette.ink)
-                    HStack(spacing: 6) {
-                        Text("Scene").font(Face.ui(12, heavy: true)).foregroundStyle(Palette.jadeShadow)
-                            .padding(.horizontal, 9).padding(.vertical, 3).background(Capsule().fill(Palette.jadeTint))
-                        Text("6 min").font(Face.ui(12, heavy: true)).foregroundStyle(Palette.muted)
-                            .padding(.horizontal, 9).padding(.vertical, 3).background(Capsule().fill(Color(hex: 0xF3ECE1)))
-                    }
-                }
-                Spacer()
-            }
-            .padding(12)
-            .slab()
         }
         .buttonStyle(.plain)
     }

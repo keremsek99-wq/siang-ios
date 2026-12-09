@@ -19,7 +19,7 @@ struct SiangApp: App {
     }
 }
 
-/// First run: set-up → free tone test → plans. Afterwards: the four tabs.
+/// First run: set-up → hear the five tones → plans. Afterwards: the four tabs.
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var store: Store
@@ -36,7 +36,7 @@ struct RootView: View {
                 case .setup:
                     OnboardingView { stage = .test }
                 case .test:
-                    ToneDrillView(mode: .placement) { stage = .plans }
+                    ToneIntroView { stage = .plans }
                 case .plans:
                     PaywallView(showsScore: true) { model.progress.onboarded = true }
                 }

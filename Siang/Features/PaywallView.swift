@@ -30,7 +30,7 @@ struct PaywallView: View {
                     Gecko().frame(width: 108, height: 108)
                     if showsScore, model.progress.placementScore != nil {
                         VStack(spacing: 0) {
-                            Text("\(score)/10").font(Face.display(26))
+                            Text("\(score)/\(ToneIntro.pairs.count)").font(Face.display(26))
                             Text("TONE EAR").font(Face.ui(11, heavy: true)).tracking(0.4)
                         }
                         .foregroundStyle(Palette.ink)
@@ -39,7 +39,7 @@ struct PaywallView: View {
                         .overlay(Circle().strokeBorder(Palette.saffronLight, lineWidth: 6))
                         .background(Circle().fill(Palette.saffronShadow).offset(y: 5))
                         .padding(.bottom, 16)
-                        .accessibilityLabel("Tone test score \(score) out of 10")
+                        .accessibilityLabel("Tone test score \(score) out of \(ToneIntro.pairs.count)")
                     }
                 }
                 Text("Speak Thai people understand.")

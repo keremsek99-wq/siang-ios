@@ -16,6 +16,7 @@ struct ToneDrillView: View {
     @State private var picked: Tone?
     @State private var results: [Bool] = []
     @State private var showSummary = false
+    @State private var showKey = false
 
     private var current: ToneQuestion? { questions.indices.contains(index) ? questions[index] : nil }
 
@@ -31,6 +32,16 @@ struct ToneDrillView: View {
             }
         }
         .onAppear(perform: start)
+        .sheet(isPresented: $showKey) {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("The 5 tones").font(Face.display(26)).foregroundStyle(Palette.ink)
+                ToneKeyList(dark: false)
+                Spacer(minLength: 0)
+            }
+            .padding(20)
+            .background(Palette.cream.ignoresSafeArea())
+            .presentationDetents([.medium, .large])
+        }
     }
 
     private func start() {
@@ -58,6 +69,7 @@ struct ToneDrillView: View {
                             .frame(height: 10)
                     }
                 }
+                RoundIconButton(systemName: "questionmark", fill: Palette.nightCard, shadow: Palette.nightShadow, tint: Palette.lavender, label: "Hear the 5 tones") { showKey = true }
             }
 
             Text("Which tone?").font(Face.display(28)).foregroundStyle(Palette.cream)
@@ -79,20 +91,36 @@ struct ToneDrillView: View {
             .frame(height: 124)
 
             Group {
-                if picked != nil {
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(q.word.thai).font(Face.thai(30, looped: model.progress.loopedFont))
-                        if model.progress.showRomanization { Text(q.word.rom).font(Face.ui(17, heavy: true)) }
-                        Text(q.word.meaning).font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                if let picked {
+                    VStack(spacing: 8) {
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            Text(q.word.thai).font(Face.thai(30, looped: model.progress.loopedFont))
+                            if model.progress.showRomanization { Text(q.word.rom).font(Face.ui(17, heavy: true)) }
+                            Text(q.word.meaning).font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                        }
+                        .foregroundStyle(Palette.cream)
+                        .padding(.horizontal, 16).padding(.vertical, 4)
+                        .background(Capsule().fill(Palette.nightCard))
+                        if picked != q.answer, let ex = ToneIntro.example(for: q.answer) {
+                            Button { speech.speak(ex.thai) } label: {
+                                HStack(spacing: 8) {
+                                    Text("\(q.answer.title) tone, like").font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                                    Text(ex.thai).font(Face.thai(20, looped: model.progress.loopedFont)).foregroundStyle(Palette.cream)
+                                    Text(ex.meaning).font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                                    Image(systemName: "play.fill").font(.system(size: 11, weight: .bold)).foregroundStyle(Palette.saffronLight)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("\(q.answer.title) tone, like \(ex.meaning). Play")
+                        }
                     }
-                    .foregroundStyle(Palette.cream)
-                    .padding(.horizontal, 16).padding(.vertical, 4)
-                    .background(Capsule().fill(Palette.nightCard))
                 } else {
-                    Color.clear
+                    Text("Listen, then pick its shape. Tap ? to hear all five.")
+                        .font(Face.ui(14)).foregroundStyle(Palette.lavender)
+                        .multilineTextAlignment(.center)
                 }
             }
-            .frame(height: 48)
+            .frame(height: 84)
 
             VStack(spacing: 10) {
                 ForEach(Tone.allCases, id: \.self) { tone in
@@ -161,6 +189,7 @@ struct ToneDrillView: View {
             done()
         } else {
             model.progress.markPractised(Date())
+            model.markDone(.drill)
             showSummary = true
         }
     }

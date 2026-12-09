@@ -39,6 +39,26 @@ final class AppModel: ObservableObject {
 
     func useFreeDrill() { freeDrillDay = Streak.key(Date()) }
 
+    /// The four steps of Today's plan, ticked off per day.
+    enum DailyStep: String, CaseIterable { case lesson, drill, review, scene }
+
+    private var doneKeys: [String] {
+        get { UserDefaults.standard.stringArray(forKey: "doneToday") ?? [] }
+        set { UserDefaults.standard.set(newValue, forKey: "doneToday"); objectWillChange.send() }
+    }
+
+    func isDone(_ step: DailyStep) -> Bool {
+        doneKeys.contains(Streak.key(Date()) + ":" + step.rawValue)
+    }
+
+    func markDone(_ step: DailyStep) {
+        let today = Streak.key(Date())
+        var keys = doneKeys.filter { $0.hasPrefix(today) }
+        let key = today + ":" + step.rawValue
+        if !keys.contains(key) { keys.append(key) }
+        doneKeys = keys
+    }
+
     var dueCards: [ReviewCard] { ReviewScheduler.due(progress.cards, now: Date()) }
 
     func status(of letter: String) -> LetterTile.Status {

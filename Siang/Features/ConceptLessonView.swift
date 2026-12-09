@@ -39,7 +39,9 @@ struct ConceptLessonView: View {
         if page + 1 < total {
             withAnimation { page += 1 }
         } else {
+            model.progress.addCards(content.steps.flatMap(\.words), now: Date())
             model.progress.complete(lesson, now: Date())
+            model.markDone(.lesson)
             finish()
         }
     }

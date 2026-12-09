@@ -7,7 +7,7 @@ struct OnboardingView: View {
     @State private var step = 0
 
     private let bubbles: [(String, String)] = [("สวัสดี!", "sà-wàt-dii"), ("ครับ / ค่ะ", "khráp / khâ"), ("ไปกัน!", "bpai gan · let's go")]
-    private let titles = ["Why Thai?", "Your voice", "Daily goal"]
+    private let titles = ["Why Thai?", "You speak as", "Daily goal"]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -56,7 +56,7 @@ struct OnboardingView: View {
             Spacer()
 
             if step == 2 {
-                Button("Start the tone test") {
+                Button("Hear the 5 tones") {
                     done()
                 }
                 .buttonStyle(ChunkyStyle())

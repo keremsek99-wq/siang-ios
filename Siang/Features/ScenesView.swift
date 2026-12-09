@@ -110,6 +110,7 @@ struct SceneView: View {
                     mirror = false
                     if !model.progress.finishedScenes.contains(scene.id) { model.progress.finishedScenes.append(scene.id) }
                     model.progress.markPractised(Date())
+                    model.markDone(.scene)
                     close()
                 }
             }

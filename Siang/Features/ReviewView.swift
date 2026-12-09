@@ -41,7 +41,10 @@ struct ReviewView: View {
                 Text(total == 0 ? "Finish a lesson and its words come here." : "See you tomorrow.").font(Face.ui(16)).foregroundStyle(Palette.muted)
                 Spacer()
                 Button("Done") {
-                    if total > 0 { model.progress.markPractised(Date()) }
+                    if total > 0 {
+                        model.progress.markPractised(Date())
+                        model.markDone(.review)
+                    }
                     close()
                 }
                 .buttonStyle(ChunkyStyle())

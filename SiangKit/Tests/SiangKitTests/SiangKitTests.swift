@@ -165,3 +165,30 @@ final class ConceptTests: XCTestCase {
         XCTAssertFalse(Lexicon.examples(for: "อ").contains { $0.hasLeadingO })
     }
 }
+
+final class OnrampTests: XCTestCase {
+    func testToneIntroHasOneExamplePerTone() {
+        XCTAssertEqual(ToneIntro.examples.map(\.tone), Tone.allCases)
+    }
+
+    func testToneIntroPairsDifferInTone() {
+        XCTAssertEqual(ToneIntro.pairs.count, 6)
+        for p in ToneIntro.pairs {
+            XCTAssertNotEqual(p.a.tone, p.b.tone, p.id)
+        }
+    }
+
+    func testLetterCheckCoversEveryLetterLesson() {
+        for lesson in Course.lessons where lesson.kind == .letters {
+            let qs = LetterCheck.questions(for: lesson)
+            XCTAssertEqual(qs.map(\.letter), lesson.letters, "lesson \(lesson.id)")
+            let taught = Set(Course.letterOrder.prefix(through: Course.letterOrder.firstIndex(of: lesson.letters.last!)!))
+            for q in qs {
+                XCTAssertEqual(q.options.count, 3, "lesson \(lesson.id)")
+                XCTAssertEqual(Set(q.options).count, 3, "lesson \(lesson.id)")
+                XCTAssertEqual(q.options[q.answer], q.letter)
+                XCTAssertTrue(q.options.allSatisfy(taught.contains), "lesson \(lesson.id) shows an unseen letter")
+            }
+        }
+    }
+}

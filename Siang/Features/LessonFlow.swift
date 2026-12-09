@@ -10,6 +10,9 @@ struct LessonFlow: View {
 
     @State private var index = 0
     @State private var finished = false
+    @State private var checking = false
+    @State private var checkIndex = 0
+    @State private var checkPick: Int?
 
     private var looped: Bool { model.progress.loopedFont }
 
@@ -23,6 +26,8 @@ struct LessonFlow: View {
                         withAnimation { finished = true }
                     }
                 }
+            } else if checking, questions.indices.contains(checkIndex) {
+                checkPage(questions[checkIndex])
             } else if let c = ThaiScript.consonant(lesson.letters[index]) {
                 letterPage(c)
             }
@@ -30,13 +35,102 @@ struct LessonFlow: View {
         .background(Palette.cream.ignoresSafeArea())
     }
 
+    private var questions: [LetterQuestion] { LetterCheck.questions(for: lesson) }
+
     private func advance() {
         if index + 1 < lesson.letters.count {
             withAnimation { index += 1 }
+        } else if !questions.isEmpty && !checking {
+            withAnimation { checking = true; checkIndex = 0 }
         } else {
-            model.progress.complete(lesson, now: Date())
-            withAnimation { finished = true }
+            finish()
         }
+    }
+
+    private func finish() {
+        model.progress.complete(lesson, now: Date())
+        model.markDone(.lesson)
+        withAnimation { finished = true }
+    }
+
+    private func nextCheck() {
+        checkPick = nil
+        if checkIndex + 1 < questions.count {
+            withAnimation { checkIndex += 1 }
+        } else {
+            finish()
+        }
+    }
+
+    private func sayName(_ letter: String) {
+        if let c = ThaiScript.consonant(letter) { speech.speak("\(c.letter) \(c.keyWord)") }
+    }
+
+    /// Hear a letter's name, pick the letter. One question per letter in the lesson.
+    private func checkPage(_ q: LetterQuestion) -> some View {
+        let total = lesson.letters.count + questions.count
+        return VStack(spacing: 22) {
+            topBar(Double(lesson.letters.count + checkIndex + 1) / Double(total + 1))
+            Text("Which letter?").font(Face.display(28)).foregroundStyle(Palette.ink)
+            Button { sayName(q.letter) } label: {
+                Image(systemName: "speaker.wave.2.fill")
+                    .font(.system(size: 34, weight: .bold)).foregroundStyle(.white)
+                    .frame(width: 96, height: 96)
+                    .background(Circle().fill(Palette.indigo))
+                    .background(Circle().fill(Palette.indigoShadow).offset(y: 6))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Play the letter name again")
+            HStack(spacing: 12) {
+                ForEach(q.options.indices, id: \.self) { i in
+                    letterOption(q, i)
+                }
+            }
+            Group {
+                if checkPick != nil, let c = ThaiScript.consonant(q.letter) {
+                    Text("\(c.letter) \(c.keyWord) · \(model.progress.showRomanization ? c.name + " · " : "")\(c.meaning)")
+                        .font(Face.ui(16, heavy: true)).foregroundStyle(Palette.muted)
+                } else {
+                    Color.clear
+                }
+            }
+            .frame(height: 24)
+            Spacer(minLength: 0)
+            if let checkPick {
+                Button(checkPick == q.answer ? "Correct! Continue" : "Continue") { nextCheck() }
+                    .buttonStyle(ChunkyStyle(fill: checkPick == q.answer ? Palette.jade : Palette.indigo,
+                                             shadow: checkPick == q.answer ? Palette.jadeShadow : Palette.indigoShadow))
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 20)
+        .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { sayName(q.letter) } }
+        .id("check\(checkIndex)")
+    }
+
+    private func letterOption(_ q: LetterQuestion, _ i: Int) -> some View {
+        let letter = q.options[i]
+        let cls = ThaiScript.consonant(letter)?.cls ?? .mid
+        let answered = checkPick != nil
+        let isAnswer = answered && i == q.answer
+        let isWrong = answered && i == checkPick && i != q.answer
+        let bg: Color = isAnswer ? Palette.jadeTint : isWrong ? Palette.saffronTint : Palette.card
+        let border: Color? = isAnswer ? Palette.jade : isWrong ? Palette.saffron : nil
+        return Button {
+            guard checkPick == nil else { return }
+            checkPick = i
+            if i != q.answer { sayName(q.letter) }
+        } label: {
+            Text(letter)
+                .font(Face.thai(64, looped: looped))
+                .foregroundStyle(Palette.text(cls))
+                .frame(maxWidth: .infinity)
+                .frame(height: 120)
+                .slab(bg, radius: 24, border: border)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Letter \(letter)")
     }
 
     private func topBar(_ value: Double) -> some View {
