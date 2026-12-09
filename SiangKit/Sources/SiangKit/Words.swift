@@ -27,7 +27,12 @@ public struct Word: Identifiable, Hashable, Codable, Sendable {
 
 public enum Lexicon {
     private static func w(_ t: String, _ r: String, _ m: String, _ key: String, _ c: ConsonantClass,
-                          live: Bool, long: Bool, _ mark: ToneMark = .none, _ tone: Tone) -> Word {
+                          live: Bool, long: Bool, _ tone: Tone) -> Word {
+        Word(t, r, m, key: key, SyllableShape(c, live: live, long: long, mark: .none), tone)
+    }
+
+    private static func w(_ t: String, _ r: String, _ m: String, _ key: String, _ c: ConsonantClass,
+                          live: Bool, long: Bool, _ mark: ToneMark, _ tone: Tone) -> Word {
         Word(t, r, m, key: key, SyllableShape(c, live: live, long: long, mark: mark), tone)
     }
 
