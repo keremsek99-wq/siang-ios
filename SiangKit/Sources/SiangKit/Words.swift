@@ -25,6 +25,11 @@ public struct Word: Identifiable, Hashable, Codable, Sendable {
         return false
     }
 
+    /// True for the four words where a silent อ in front of ย makes it middle class (อยาก, อยู่).
+    public var hasLeadingO: Bool {
+        Array(thai.unicodeScalars.prefix(2)) == Array("อย".unicodeScalars)
+    }
+
     public init(_ thai: String, _ rom: String, _ meaning: String, key: String, _ shape: SyllableShape, _ tone: Tone) {
         self.thai = thai
         self.rom = rom
@@ -110,11 +115,38 @@ public enum Lexicon {
         w("ใหม่", "mài", "new", "ม", .high, live: true, long: false, .maiEk, .low),
         w("ไหม", "mǎi", "question word", "ม", .high, live: true, long: false, .rising),
         w("ไหม้", "mâi", "burn", "ม", .high, live: true, long: false, .maiTho, .falling),
+        // Vowel, cluster and rare-mark lessons
+        w("ปี", "bpii", "year", "ป", .mid, live: true, long: true, .mid),
+        w("ดู", "duu", "look", "ด", .mid, live: true, long: true, .mid),
+        w("มือ", "mue", "hand", "ม", .low, live: true, long: true, .mid),
+        w("แดง", "daeng", "red", "ด", .mid, live: true, long: true, .mid),
+        w("เลข", "lêek", "number", "ล", .low, live: false, long: true, .falling),
+        w("โมง", "moong", "o'clock", "ม", .low, live: true, long: true, .mid),
+        w("รอ", "ror", "wait", "ร", .low, live: true, long: true, .mid),
+        w("จะ", "jà", "will", "จ", .mid, live: false, long: false, .low),
+        w("ดุ", "dù", "fierce", "ด", .mid, live: false, long: false, .low),
+        w("มุม", "mum", "corner", "ม", .low, live: true, long: false, .mid),
+        w("ดึง", "dueng", "pull", "ด", .mid, live: true, long: false, .mid),
+        w("ถึง", "thǔeng", "arrive", "ถ", .high, live: true, long: false, .rising),
+        w("เรียน", "rian", "study", "ร", .low, live: true, long: true, .mid),
+        w("เขียว", "khǐaw", "green", "ข", .high, live: true, long: true, .rising),
+        w("เพื่อน", "phûean", "friend", "พ", .low, live: true, long: true, .maiEk, .falling),
+        w("ตัว", "dtua", "body", "ต", .mid, live: true, long: true, .mid),
+        w("วัว", "wua", "cow", "ว", .low, live: true, long: true, .mid),
+        w("กลับ", "glàp", "go back", "ก", .mid, live: false, long: false, .low),
+        w("พริก", "phrík", "chili", "พ", .low, live: false, long: false, .high),
+        w("โต๊ะ", "dtó", "table", "ต", .mid, live: false, long: false, .maiTri, .high),
+        w("เป๊ะ", "bpé", "exactly", "ป", .mid, live: false, long: false, .maiTri, .high),
+        w("ตั๋ว", "dtǔa", "ticket", "ต", .mid, live: true, long: true, .maiChattawa, .rising),
+        w("จ๋า", "jǎa", "yes, dear", "จ", .mid, live: true, long: true, .maiChattawa, .rising),
+        // Leading อ: four words where a silent อ makes ย middle class
+        w("อยาก", "yàak", "want", "อ", .mid, live: false, long: true, .low),
+        w("อยู่", "yùu", "be at", "อ", .mid, live: true, long: true, .maiEk, .low),
     ]
 
-    /// Example words for a letter lesson. Words with a leading ห wait for the ห lesson.
+    /// Example words for a letter lesson. Words with a leading ห or อ wait for that lesson.
     public static func examples(for letter: String) -> [Word] {
-        words.filter { $0.key == letter && !$0.hasLeadingH }
+        words.filter { $0.key == letter && !$0.hasLeadingH && !$0.hasLeadingO }
     }
 
     public static func words(with tone: Tone) -> [Word] {

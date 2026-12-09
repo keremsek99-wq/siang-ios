@@ -121,3 +121,47 @@ final class PracticeTests: XCTestCase {
         }
     }
 }
+
+final class ConceptTests: XCTestCase {
+    func testEveryConceptLessonHasContent() {
+        for lesson in Course.lessons where lesson.kind == .concept {
+            guard let c = Concepts.lesson(lesson.id) else { return XCTFail("lesson \(lesson.id) has no content") }
+            XCTAssertGreaterThanOrEqual(c.steps.count, 2, "lesson \(lesson.id)")
+            XCTAssertGreaterThanOrEqual(c.checks.count, 4, "lesson \(lesson.id)")
+        }
+        XCTAssertEqual(Concepts.all.count, Course.lessons.filter { $0.kind == .concept }.count)
+    }
+
+    func testEveryStepWordIsInTheLexicon() {
+        for lesson in Concepts.all {
+            for step in lesson.steps {
+                XCTAssertEqual(step.words.count, step.wordKeys.count, "lesson \(lesson.id): \(step.wordKeys)")
+                XCTAssertFalse(step.words.isEmpty && step.phrases.isEmpty, "lesson \(lesson.id) \(step.title)")
+            }
+        }
+    }
+
+    func testChecksHaveOneRightAnswer() {
+        for lesson in Concepts.all {
+            for check in lesson.checks {
+                XCTAssertTrue(check.options.indices.contains(check.answer), check.thai)
+                XCTAssertEqual(Set(check.options).count, check.options.count, check.thai)
+                XCTAssertGreaterThanOrEqual(check.options.count, 2, check.thai)
+                if check.kind == .tone {
+                    XCTAssertEqual(check.tones[check.answer], Lexicon.word(check.thai)?.tone, check.thai)
+                }
+                if check.kind == .sound {
+                    XCTAssertEqual(check.options[check.answer], check.rom, check.thai)
+                    XCTAssertEqual(check.options.count, 3, check.thai)
+                }
+            }
+        }
+    }
+
+    func testLeadingOWordsAreMiddleClassAndKeptOutOfLetterLessons() {
+        let lead = Lexicon.words.filter(\.hasLeadingO)
+        XCTAssertEqual(Set(lead.map(\.thai)), ["อยาก", "อยู่"])
+        XCTAssertTrue(lead.allSatisfy { $0.shape.cls == .mid })
+        XCTAssertFalse(Lexicon.examples(for: "อ").contains { $0.hasLeadingO })
+    }
+}

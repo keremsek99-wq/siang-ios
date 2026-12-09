@@ -40,6 +40,7 @@ The scheme runs with `Siang/Siang.storekit`, so purchases work in the simulator 
 
 - Audio is the device's Thai text-to-speech voices. The tone drills rotate through every Thai voice the device has.
   Store text must not claim native-speaker recordings until real recordings replace it.
-- Lessons 5–9, 13, 16, 17 and 19–24 (vowels, tone-rule and reading lessons) are listed but have no content yet.
+- The 15 concept lessons (vowels, tone rules, leading ห and อ, clusters, signs, menus, messages) live in
+  `SiangKit/Sources/SiangKit/Concepts.swift`; tests check every word against the tone rules.
 - Only ถ has its picture (the bag). The other 43 key-word pictures are still to be drawn.
 - All Thai lines and romanizations need a native speaker's review before release.

@@ -18,7 +18,11 @@ struct LessonFlow: View {
             if finished {
                 LessonCompleteView(lesson: lesson, close: close)
             } else if lesson.kind == .concept {
-                concept
+                if let content = Concepts.lesson(lesson.id) {
+                    ConceptLessonView(lesson: lesson, content: content, close: close) {
+                        withAnimation { finished = true }
+                    }
+                }
             } else if let c = ThaiScript.consonant(lesson.letters[index]) {
                 letterPage(c)
             }
@@ -79,28 +83,7 @@ struct LessonFlow: View {
             }
 
             VStack(spacing: 12) {
-                ForEach(Array(words)) { w in
-                    HStack(spacing: 14) {
-                        Text(w.thai).font(Face.thai(28, looped: looped)).foregroundStyle(Palette.text(c.cls)).frame(width: 76, alignment: .leading)
-                        VStack(alignment: .leading, spacing: 0) {
-                            if model.progress.showRomanization { Text(w.rom).font(Face.ui(17, heavy: true)).foregroundStyle(Palette.ink) }
-                            Text(w.meaning).font(Face.ui(13)).foregroundStyle(Palette.muted)
-                        }
-                        Spacer()
-                        ToneGlyph(tone: w.tone).frame(width: 40, height: 28)
-                        Button { speech.speak(w.thai) } label: {
-                            Image(systemName: "play.fill").font(.system(size: 13, weight: .bold)).foregroundStyle(Palette.text(c.cls))
-                                .frame(width: 40, height: 40)
-                                .background(Circle().fill(Palette.tint(c.cls)))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Play \(w.rom)")
-                    }
-                    .padding(.horizontal, 14).padding(.vertical, 10)
-                    .slab(radius: 20)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityHint(ToneRules.explain(w.shape))
-                }
+                ForEach(Array(words)) { w in WordRow(word: w) }
             }
             Spacer(minLength: 0)
             Button("Continue") { advance() }.buttonStyle(ChunkyStyle())
@@ -112,23 +95,6 @@ struct LessonFlow: View {
         .id(c.letter)
     }
 
-    private var concept: some View {
-        VStack(spacing: 20) {
-            topBar(0.5)
-            Spacer()
-            Gecko().frame(width: 150)
-            Text(lesson.title).font(Face.display(28)).multilineTextAlignment(.center).foregroundStyle(Palette.ink)
-            Text("This reading lesson arrives in the next update. Mark it done to keep going.")
-                .font(Face.ui(16)).foregroundStyle(Palette.muted).multilineTextAlignment(.center)
-            Spacer()
-            Button("Mark as done") {
-                model.progress.complete(lesson, now: Date())
-                close()
-            }
-            .buttonStyle(ChunkyStyle())
-        }
-        .padding(20)
-    }
 }
 
 /// Small pictures for the key words the letters are named after. Letters without a drawing yet show none.
@@ -192,7 +158,11 @@ struct LessonCompleteView: View {
                     }
                 }
                 HStack(spacing: 10) {
-                    stat("+\(lesson.letters.count)", "letters", Palette.saffronLight)
+                    if lesson.letters.isEmpty {
+                        stat("+\(Concepts.lesson(lesson.id)?.itemCount ?? 0)", "words", Palette.saffronLight)
+                    } else {
+                        stat("+\(lesson.letters.count)", "letters", Palette.saffronLight)
+                    }
                     stat("\(model.progress.cards.count)", "review cards", Palette.jadeLight)
                     stat("\(lesson.minutes)", "minutes", Palette.indigoLight)
                 }
