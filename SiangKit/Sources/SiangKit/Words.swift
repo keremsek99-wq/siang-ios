@@ -13,7 +13,17 @@ public struct Word: Identifiable, Hashable, Codable, Sendable {
     public let key: String
 
     /// True when a silent ห in front of the key letter lifts it to high class (หมา, ใหม่).
-    public var hasLeadingH: Bool { key != "ห" && thai.contains("ห" + key) }
+    /// Compared by Unicode scalars: a vowel or tone mark joins the key letter into one character (นู, ม่),
+    /// so a plain String search for "หน" would miss หนู.
+    public var hasLeadingH: Bool {
+        guard key != "ห" else { return false }
+        let text = Array(thai.unicodeScalars), pair = Array(("ห" + key).unicodeScalars)
+        guard text.count >= pair.count else { return false }
+        for i in 0...(text.count - pair.count) where Array(text[i..<(i + pair.count)]) == pair {
+            return true
+        }
+        return false
+    }
 
     public init(_ thai: String, _ rom: String, _ meaning: String, key: String, _ shape: SyllableShape, _ tone: Tone) {
         self.thai = thai
