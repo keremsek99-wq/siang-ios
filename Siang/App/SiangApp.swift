@@ -1,0 +1,122 @@
+import SwiftUI
+import SiangKit
+
+@main
+struct SiangApp: App {
+    @StateObject private var model = AppModel()
+    @StateObject private var store = Store()
+    @StateObject private var speech = Speech()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(model)
+                .environmentObject(store)
+                .environmentObject(speech)
+                .preferredColorScheme(.light)
+                .tint(Palette.indigo)
+        }
+    }
+}
+
+/// First run: set-up → free tone test → plans. Afterwards: the four tabs.
+struct RootView: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var store: Store
+    @State private var stage: Stage = .setup
+
+    enum Stage { case setup, test, plans }
+
+    var body: some View {
+        Group {
+            if model.progress.onboarded {
+                MainTabs()
+            } else {
+                switch stage {
+                case .setup:
+                    OnboardingView { stage = .test }
+                case .test:
+                    ToneDrillView(mode: .placement) { stage = .plans }
+                case .plans:
+                    PaywallView(showsScore: true) { model.progress.onboarded = true }
+                }
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: model.progress.onboarded)
+    }
+}
+
+enum Tab: Hashable { case today, script, tones, scenes }
+
+struct MainTabs: View {
+    @State private var tab: Tab = .today
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            Group {
+                switch tab {
+                case .today: TodayView(tab: $tab)
+                case .script: CourseView()
+                case .tones: ToneMirrorHome()
+                case .scenes: ScenesView()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            TabBar(tab: $tab)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 8)
+        }
+        .background(Palette.cream.ignoresSafeArea())
+    }
+}
+
+struct TabBar: View {
+    @Binding var tab: Tab
+
+    var body: some View {
+        HStack(spacing: 4) {
+            item(.today, "Today") { Image(systemName: "house.fill") }
+            item(.script, "Script") { Text("ก").font(Face.thai(22)) }
+            item(.tones, "Tones") { Image(systemName: "waveform.path") }
+            item(.scenes, "Scenes") { Image(systemName: "bubble.left.and.bubble.right.fill") }
+        }
+        .padding(8)
+        .frame(height: 64)
+        .slab(Palette.night, shadow: Color(hex: 0x120F26), radius: 24, depth: 5)
+    }
+
+    private func item<Icon: View>(_ t: Tab, _ title: String, @ViewBuilder icon: () -> Icon) -> some View {
+        let on = tab == t
+        return Button {
+            withAnimation(.spring(duration: 0.25)) { tab = t }
+        } label: {
+            HStack(spacing: 8) {
+                icon().font(.system(size: 19, weight: .bold))
+                if on { Text(title).font(Face.ui(14, heavy: true)) }
+            }
+            .foregroundStyle(on ? .white : Palette.lavender)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(on ? Palette.indigo : .clear))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+/// Shows the paywall when a locked feature is tapped without a subscription.
+struct Gate: ViewModifier {
+    @EnvironmentObject private var store: Store
+    @Binding var asked: Bool
+
+    func body(content: Content) -> some View {
+        content.fullScreenCover(isPresented: $asked) {
+            PaywallView(showsScore: false) { asked = false }
+        }
+    }
+}
+
+extension View {
+    func paywallGate(_ asked: Binding<Bool>) -> some View { modifier(Gate(asked: asked)) }
+}

@@ -1,0 +1,62 @@
+import SwiftUI
+import SiangKit
+
+/// The learner's progress, saved as JSON in Application Support after every change.
+@MainActor
+final class AppModel: ObservableObject {
+    @Published var progress: LearnerProgress {
+        didSet { save() }
+    }
+    /// The day the free (no subscription) tone drill was last used.
+    private var freeDrillDay: String {
+        get { UserDefaults.standard.string(forKey: "freeDrillDay") ?? "" }
+        set { UserDefaults.standard.set(newValue, forKey: "freeDrillDay"); objectWillChange.send() }
+    }
+
+    private let url: URL = {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appendingPathComponent("progress.json")
+    }()
+
+    init() {
+        if let data = try? Data(contentsOf: url), let saved = try? JSONDecoder().decode(LearnerProgress.self, from: data) {
+            progress = saved
+        } else {
+            progress = LearnerProgress()
+        }
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(progress) {
+            try? data.write(to: url, options: .atomic)
+        }
+    }
+
+    var streak: Int { Streak.length(days: progress.practiceDays, today: Date()) }
+
+    var freeDrillAvailable: Bool { freeDrillDay != Streak.key(Date()) }
+
+    func useFreeDrill() { freeDrillDay = Streak.key(Date()) }
+
+    var dueCards: [ReviewCard] { ReviewScheduler.due(progress.cards, now: Date()) }
+
+    func status(of letter: String) -> LetterTile.Status {
+        if progress.learnedLetters.contains(letter) { return .done }
+        if progress.currentLesson.letters.contains(letter) { return .current }
+        return .locked
+    }
+
+    /// Mon...Sun of this week: practised, today, or neither.
+    var week: [(label: String, practised: Bool, today: Bool)] {
+        var cal = Calendar(identifier: .gregorian)
+        cal.firstWeekday = 2
+        let today = Date()
+        guard let start = cal.dateInterval(of: .weekOfYear, for: today)?.start else { return [] }
+        let labels = ["M", "T", "W", "T", "F", "S", "S"]
+        return (0..<7).map { i in
+            let d = cal.date(byAdding: .day, value: i, to: start) ?? today
+            return (labels[i], progress.practiceDays.contains(Streak.key(d)), cal.isDate(d, inSameDayAs: today))
+        }
+    }
+}

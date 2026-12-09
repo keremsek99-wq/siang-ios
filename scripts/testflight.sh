@@ -1,0 +1,200 @@
+#!/bin/bash
+# Signed archive and TestFlight upload. Never enables xtrace. Never prints secret values.
+set -eo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+BUNDLE_ID="com.keremsekerci.siang"
+KEYCHAIN_PATH="${RUNNER_TEMP}/siang.keychain-db"
+KEYCHAIN_PASSWORD="$(openssl rand -base64 32)"
+READY=1
+REASONS=()
+
+cleanup() {
+  security delete-keychain "$KEYCHAIN_PATH" >/dev/null 2>&1 || true
+  rm -f "${RUNNER_TEMP}/dist.p12"
+  rm -rf "${HOME}/.private_keys" "${HOME}/private_keys" "${HOME}/.appstoreconnect"
+  find "${RUNNER_TEMP}" -name '*.mobileprovision' -delete 2>/dev/null || true
+  find "${RUNNER_TEMP}" -name 'AuthKey_*.p8' -delete 2>/dev/null || true
+  rm -f "${RUNNER_TEMP}"/profile-*.plist "${RUNNER_TEMP}/ExportOptions.plist"
+}
+trap cleanup EXIT
+
+mask() {
+  if [ -n "${1:-}" ]; then
+    printf '%s\n' "::add-mask::${1}"
+  fi
+}
+
+mask "${IOS_DIST_P12_PASSWORD:-}"
+mask "$KEYCHAIN_PASSWORD"
+mask "${ASC_KEY_P8_BASE64:-}"
+mask "${IOS_DIST_P12_BASE64:-}"
+
+note_missing() {
+  READY=0
+  REASONS+=("$1")
+  echo "$1"
+}
+
+# PROFILE_APP_BASE64 is no longer needed: both profiles come from the App Store Connect API (see below).
+for secret in \
+  IOS_DIST_P12_BASE64 IOS_DIST_P12_PASSWORD \
+  ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64 APPLE_TEAM_ID
+do
+  if [ -z "${!secret:-}" ]; then
+    note_missing "Missing GitHub Actions secret: ${secret}"
+  fi
+done
+
+# Run number times 100 plus the attempt, so a re-run never produces a number that a later
+# first attempt would fall below (run 16 attempt 2 was 162; run 17 would then have been 17).
+BUILD_NUMBER="$(( ${GITHUB_RUN_NUMBER:-1} * 100 + ${GITHUB_RUN_ATTEMPT:-1} ))"
+echo "Build number ${BUILD_NUMBER}"
+
+if [ "$READY" -ne 1 ]; then
+  echo "Compiling an unsigned archive so the project is proven to build."
+  xcodebuild archive \
+    -project Siang.xcodeproj \
+    -scheme Siang \
+    -configuration Release \
+    -destination 'generic/platform=iOS' \
+    -archivePath "${RUNNER_TEMP}/Siang-unsigned.xcarchive" \
+    -derivedDataPath "${RUNNER_TEMP}/DerivedDataUnsigned" \
+    CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+    CODE_SIGNING_ALLOWED=NO \
+    CODE_SIGNING_REQUIRED=NO \
+    CODE_SIGN_IDENTITY="" \
+    DEVELOPMENT_TEAM=""
+  echo "========================================"
+  echo "ARCHIVE SUCCEEDED (unsigned)."
+  echo "UPLOAD WAS NOT ATTEMPTED."
+  echo "========================================"
+  echo "Preflight failed:"
+  for reason in "${REASONS[@]}"; do
+    echo " - ${reason}"
+  done
+  echo "See README.md, section 'Secrets', then re-run this workflow."
+  exit 1
+fi
+
+printf '%s' "$IOS_DIST_P12_BASE64" | base64 --decode > "${RUNNER_TEMP}/dist.p12"
+security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+security import "${RUNNER_TEMP}/dist.p12" \
+  -k "$KEYCHAIN_PATH" \
+  -P "$IOS_DIST_P12_PASSWORD" \
+  -f pkcs12 \
+  -T /usr/bin/codesign \
+  -T /usr/bin/security
+security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH" >/dev/null
+security list-keychains -d user -s "$KEYCHAIN_PATH"
+security default-keychain -s "$KEYCHAIN_PATH"
+
+# The profile is fetched, or created the first time, with the App Store Connect key (scripts/asc_signing.py),
+# so it needs no secret.
+install_profile() {
+  local file="$1" label="$2" plist name uuid
+  plist="${RUNNER_TEMP}/profile-${label}.plist"
+  security cms -D -i "$file" > "$plist"
+  name="$(/usr/libexec/PlistBuddy -c 'Print Name' "$plist")"
+  uuid="$(/usr/libexec/PlistBuddy -c 'Print UUID' "$plist")"
+  case "$name" in
+    ""|*[!A-Za-z0-9\ ._-]*)
+      echo "The ${label} profile name is empty or has characters this workflow will not embed." >&2
+      exit 1
+      ;;
+  esac
+  mkdir -p "${HOME}/Library/MobileDevice/Provisioning Profiles"
+  cp "$file" "${HOME}/Library/MobileDevice/Provisioning Profiles/${uuid}.mobileprovision"
+  echo "$name"
+}
+
+APP_PROFILE="${RUNNER_TEMP}/app.mobileprovision"
+python3 scripts/asc_signing.py "$BUNDLE_ID" "Siang" "Siang App Store" \
+  "${RUNNER_TEMP}/dist.p12" "$APP_PROFILE"
+NAME_APP="$(install_profile "$APP_PROFILE" app)"
+echo "App profile: name='${NAME_APP}'"
+
+cat > Config/Signing.xcconfig <<XCCONFIG
+SIANG_PROFILE_APP = ${NAME_APP}
+XCCONFIG
+
+cat > "${RUNNER_TEMP}/ExportOptions.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>signingStyle</key>
+	<string>manual</string>
+	<key>teamID</key>
+	<string>${APPLE_TEAM_ID}</string>
+	<key>uploadSymbols</key>
+	<true/>
+	<key>destination</key>
+	<string>export</string>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>${BUNDLE_ID}</key>
+		<string>${NAME_APP}</string>
+	</dict>
+</dict>
+</plist>
+PLIST
+
+echo "Archiving with manual signing."
+xcodebuild archive \
+  -project Siang.xcodeproj \
+  -scheme Siang \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  -archivePath "${RUNNER_TEMP}/Siang.xcarchive" \
+  -derivedDataPath "${RUNNER_TEMP}/DerivedData" \
+  CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+  DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+  CODE_SIGN_STYLE=Manual \
+  CODE_SIGN_IDENTITY="Apple Distribution"
+
+echo "Exporting the App Store package."
+rm -rf "${RUNNER_TEMP}/export"
+xcodebuild -exportArchive \
+  -archivePath "${RUNNER_TEMP}/Siang.xcarchive" \
+  -exportPath "${RUNNER_TEMP}/export" \
+  -exportOptionsPlist "${RUNNER_TEMP}/ExportOptions.plist"
+
+IPA="$(find "${RUNNER_TEMP}/export" -name '*.ipa' -print -quit)"
+if [ -z "$IPA" ]; then
+  echo "Export did not produce an ipa."
+  exit 1
+fi
+
+if [ -z "${ASC_APP_ID:-}" ]; then
+  echo "The signed archive is built, but ASC_APP_ID is not set."
+  echo "Create the app record for ${BUNDLE_ID} in App Store Connect, add its Apple ID as the ASC_APP_ID secret, then re-run."
+  exit 1
+fi
+echo "ASC_APP_ID is set. Uploading build ${BUILD_NUMBER}."
+
+mkdir -p "${HOME}/.private_keys"
+printf '%s' "$ASC_KEY_P8_BASE64" | base64 --decode > "${HOME}/.private_keys/AuthKey_${ASC_KEY_ID}.p8"
+chmod 600 "${HOME}/.private_keys/AuthKey_${ASC_KEY_ID}.p8"
+
+# A push to a signing/ branch proves signing and Apple's checks without adding a TestFlight build.
+if [[ "${GITHUB_REF:-}" == refs/heads/signing/* ]]; then
+  echo "Signing branch: validating with App Store Connect instead of uploading."
+  xcrun altool --validate-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+  echo "Validation passed for build ${BUILD_NUMBER}. Nothing was uploaded."
+  exit 0
+fi
+
+if ! xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"; then
+  echo "Upload failed."
+  echo "If Apple reports that no application record was found, confirm the app record exists for ${BUNDLE_ID}."
+  exit 1
+fi
+
+echo "Upload accepted for build ${BUILD_NUMBER}. App Store Connect still has to finish processing before the build appears in TestFlight."
