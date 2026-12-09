@@ -25,10 +25,35 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
+      # Until App Store Connect is set up, a push to main ends here with a notice instead of a failed run.
+      - name: Check signing secrets
+        id: secrets
+        env:
+          IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
+          IOS_DIST_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          missing=""
+          for name in IOS_DIST_P12_BASE64 IOS_DIST_P12_PASSWORD ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64 ASC_APP_ID APPLE_TEAM_ID; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice title=TestFlight skipped::Missing repository secrets:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
+        if: steps.secrets.outputs.ready == 'true'
         uses: actions/checkout@v4
 
       - name: Select Xcode 26.5
+        if: steps.secrets.outputs.ready == 'true'
         run: |
           set -euo pipefail
           if [ ! -d /Applications/Xcode_26.5.app ]; then
@@ -40,12 +65,15 @@ jobs:
           xcodebuild -version
 
       - name: Install XcodeGen
+        if: steps.secrets.outputs.ready == 'true'
         run: brew install xcodegen
 
       - name: Generate project
+        if: steps.secrets.outputs.ready == 'true'
         run: xcodegen generate
 
       - name: Archive and upload
+        if: steps.secrets.outputs.ready == 'true'
         env:
           IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
           IOS_DIST_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
