@@ -1,5 +1,6 @@
 import StoreKit
 import SwiftUI
+import UserNotifications
 
 /// Subscriptions with StoreKit 2, no server. Yearly carries the free week as an introductory offer
 /// set up in App Store Connect.
@@ -71,12 +72,14 @@ final class Store: ObservableObject {
 
     func buy(_ plan: Plan) async -> Bool {
         guard let product = products[plan], phase != .purchasing else { return false }
+        let startsTrial = plan == .yearly && trialEligible
         phase = .purchasing
         do {
             switch try await product.purchase() {
             case .success(let result):
                 if case .verified(let t) = result {
                     await t.finish()
+                    if startsTrial { await TrialReminder.schedule() }
                     await refresh()
                     phase = .ready
                     return true
@@ -102,5 +105,24 @@ final class Store: ObservableObject {
 
     func price(_ plan: Plan, fallback: String) -> String {
         products[plan]?.displayPrice ?? fallback
+    }
+}
+
+/// The paywall promises a reminder on day 5 of the free week. This keeps that promise with one local notification.
+enum TrialReminder {
+    static let id = "siang.trial.day5"
+
+    static func schedule(from start: Date = Date()) async {
+        let center = UNUserNotificationCenter.current()
+        guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "Your free week ends in 2 days"
+        content.body = "Siang Premium starts on day 7. To cancel, open Settings, tap your name, then Subscriptions."
+        content.sound = .default
+        let seconds = start.addingTimeInterval(5 * 24 * 60 * 60).timeIntervalSinceNow
+        guard seconds > 60 else { return }
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+        try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
 }
