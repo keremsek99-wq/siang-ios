@@ -108,7 +108,7 @@ struct TabBar: View {
         } label: {
             HStack(spacing: 8) {
                 icon().font(.system(size: 19, weight: .bold))
-                if on { Text(title).font(Face.ui(14, heavy: true)) }
+                if on { Text(title).font(Face.ui(14, heavy: true)).lineLimit(1).minimumScaleFactor(0.7) }
             }
             .foregroundStyle(on ? .white : Palette.lavender)
             .frame(maxWidth: .infinity, maxHeight: .infinity)

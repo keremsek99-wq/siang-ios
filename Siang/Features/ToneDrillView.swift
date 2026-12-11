@@ -33,6 +33,16 @@ struct ToneDrillView: View {
                 }
             }
             .id(showSummary ? -1 : index)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !showSummary, let q = current, let picked {
+                    Button(picked == q.answer ? "Correct! Continue" : "Continue") { next() }
+                        .buttonStyle(ChunkyStyle(fill: picked == q.answer ? Palette.jade : Palette.indigo,
+                                                 shadow: picked == q.answer ? Palette.jadeShadow : Palette.indigoShadow))
+                        .padding(.horizontal, 20)
+                        .padding(.top, 8)
+                        .padding(.bottom, 20)
+                }
+            }
         }
         .onAppear(perform: start)
         .sheet(isPresented: $showKey) {
@@ -134,16 +144,10 @@ struct ToneDrillView: View {
             }
 
             Spacer(minLength: 0)
-
-            if let picked {
-                Button(picked == q.answer ? "Correct! Continue" : "Continue") { next() }
-                    .buttonStyle(ChunkyStyle(fill: picked == q.answer ? Palette.jade : Palette.indigo,
-                                             shadow: picked == q.answer ? Palette.jadeShadow : Palette.indigoShadow))
-            }
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
-        .padding(.bottom, 20)
+        .padding(.bottom, 12)
     }
 
     private func toneButton(_ tone: Tone, answer: Tone) -> some View {

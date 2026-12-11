@@ -35,6 +35,10 @@ schemes:
     run:
       config: Debug
       storeKitConfiguration: Siang/Siang.storekit
+    test:
+      config: Debug
+      targets:
+        - SiangUITests
     archive:
       config: Release
 targets:
@@ -60,3 +64,17 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1"
+  SiangUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SiangUITests
+    dependencies:
+      - target: Siang
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.keremsekerci.siang.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Siang
+        TARGETED_DEVICE_FAMILY: "1"
+        PROVISIONING_PROFILE_SPECIFIER: ""

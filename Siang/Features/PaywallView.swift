@@ -28,8 +28,9 @@ struct PaywallView: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
         }
-        // Close and Restore stay on screen however short the screen is.
+        // Close, Restore, the buy button and the legal links stay on screen however short the screen is.
         .safeAreaInset(edge: .top, spacing: 0) { topBar }
+        .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
         .background {
             ZStack(alignment: .top) {
                 Palette.night
@@ -124,8 +125,15 @@ struct PaywallView: View {
             .buttonStyle(.plain)
             .accessibilityAddTraits(plan == .lifetime ? .isSelected : [])
 
-            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 22)
+        .padding(.bottom, 12)
+        .background(UnevenRoundedRectangle(topLeadingRadius: 30, topTrailingRadius: 30).fill(Palette.cream).ignoresSafeArea(edges: .bottom))
+    }
 
+    private var purchaseBar: some View {
+        VStack(spacing: 8) {
             Button(busy ? "One moment…" : (plan == .yearly && store.trialEligible ? "Start my free week" : "Continue")) {
                 Task {
                     busy = true
@@ -135,6 +143,7 @@ struct PaywallView: View {
             }
             .buttonStyle(ChunkyStyle())
             .disabled(busy || store.products[plan] == nil)
+            .padding(.bottom, 4)
 
             Text(disclosure)
                 .font(Face.ui(12))
@@ -150,12 +159,13 @@ struct PaywallView: View {
             .foregroundStyle(Palette.indigo)
             .tint(Palette.indigo)
             .underline()
-            .frame(minHeight: 32)
+            .frame(minHeight: 30)
         }
         .padding(.horizontal, 20)
-        .padding(.top, 22)
-        .padding(.bottom, 16)
-        .background(UnevenRoundedRectangle(topLeadingRadius: 30, topTrailingRadius: 30).fill(Palette.cream).ignoresSafeArea(edges: .bottom))
+        .padding(.top, 10)
+        .padding(.bottom, 6)
+        .background(Palette.cream.ignoresSafeArea(edges: .bottom))
+        .overlay(alignment: .top) { Rectangle().fill(Palette.creamLine).frame(height: 1) }
     }
 
     private var yearlyPrice: String { store.price(.yearly, fallback: "$59.99") }
@@ -164,7 +174,7 @@ struct PaywallView: View {
 
     /// What the selected plan costs, how long it runs and how it renews.
     private var disclosure: String {
-        let renew = "Payment is charged to your Apple ID. Renews automatically unless cancelled at least 24 hours before the end of the period; manage or cancel in your App Store account settings."
+        let renew = "Renews automatically until cancelled. Cancel anytime in Settings at least 24 hours before renewal."
         switch plan {
         case .yearly where store.trialEligible:
             return "Siang Premium Yearly: 7 days free, then \(yearlyPrice) per year. " + renew
@@ -173,7 +183,7 @@ struct PaywallView: View {
         case .monthly:
             return "Siang Premium Monthly: \(monthlyPrice) per month. " + renew
         case .lifetime:
-            return "Siang Lifetime: \(lifetimePrice), paid once. Not a subscription; nothing renews."
+            return "Siang Lifetime: \(lifetimePrice), paid once. Not a subscription, nothing renews."
         }
     }
 

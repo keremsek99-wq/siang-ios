@@ -96,6 +96,29 @@ jobs:
           done
           ls -R "$OUT"
 
+      - name: Record the paywall legal links on iPad
+        run: |
+          set -uo pipefail
+          OUT="${RUNNER_TEMP}/shots"
+          UDID=$(xcrun simctl list devices -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next((x["udid"] for v in d.values() for x in v if x["name"]=="shots-ipad"), ""))')
+          [ -z "$UDID" ] && { echo "No iPad simulator"; exit 0; }
+          xcrun simctl boot "$UDID" 2>/dev/null || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/paywall-links-ipad.mp4" &
+          REC=$!
+          sleep 3
+          xcodebuild test \
+            -project Siang.xcodeproj \
+            -scheme Siang \
+            -destination "id=$UDID" \
+            -only-testing:SiangUITests \
+            -derivedDataPath "${RUNNER_TEMP}/DD" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 60
+          kill -INT "$REC" 2>/dev/null
+          wait "$REC" 2>/dev/null || true
+          ls -la "$OUT"
+
       - name: Push screenshots to ci-shots
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

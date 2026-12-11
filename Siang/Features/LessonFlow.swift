@@ -242,7 +242,7 @@ struct LessonCompleteView: View {
                     Circle().fill(Palette.nightLine).frame(width: 116, height: 116)
                     Gecko().frame(width: 150).offset(y: 6)
                 }
-                .padding(.top, 40)
+                .padding(.top, 12)
                 VStack(spacing: 4) {
                     Text("Lesson \(lesson.id) done!").font(Face.display(34)).foregroundStyle(Palette.cream)
                     Text(lesson.letters.isEmpty ? lesson.title : "\(lesson.letters.count) new letters").font(Face.ui(15)).foregroundStyle(Palette.lavender)
