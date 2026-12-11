@@ -17,21 +17,37 @@ struct ConceptLessonView: View {
     private var total: Int { content.steps.count + content.checks.count }
 
     var body: some View {
-        VStack(spacing: 18) {
-            HStack(spacing: 14) {
-                RoundIconButton(systemName: "xmark", label: "Close lesson") { close() }
-                ChunkyBar(value: Double(page + 1) / Double(total + 1))
-            }
+        Group {
             if page < content.steps.count {
-                stepPage(content.steps[page])
+                // The word list scrolls on its own, so the page always fits.
+                VStack(spacing: 18) {
+                    header
+                    stepPage(content.steps[page])
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 12)
+                .padding(.bottom, 20)
             } else {
-                checkPage(content.checks[page - content.steps.count])
+                FitScroll {
+                    VStack(spacing: 18) {
+                        header
+                        checkPage(content.checks[page - content.steps.count])
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+                    .padding(.bottom, 20)
+                }
+                .id("checkScroll\(page)")
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 12)
-        .padding(.bottom, 20)
         .background(Palette.cream.ignoresSafeArea())
+    }
+
+    private var header: some View {
+        HStack(spacing: 14) {
+            RoundIconButton(systemName: "xmark", label: "Close lesson") { close() }
+            ChunkyBar(value: Double(page + 1) / Double(total + 1))
+        }
     }
 
     private func next() {

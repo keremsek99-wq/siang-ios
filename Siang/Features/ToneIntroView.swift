@@ -7,7 +7,7 @@ struct ToneIntroView: View {
     @EnvironmentObject private var speech: Speech
     var done: () -> Void
 
-    private enum Phase: Equatable { case listen, pair(Int), result }
+    private enum Phase: Hashable { case listen, pair(Int), result }
 
     @State private var phase: Phase = .listen
     @State private var picked: Bool?
@@ -21,11 +21,14 @@ struct ToneIntroView: View {
             Palette.night.ignoresSafeArea()
             SoundRings(color: Palette.indigoLight, center: UnitPoint(x: 0.5, y: 0.25), count: 6, step: 36, opacity: 0.1)
                 .ignoresSafeArea()
-            switch phase {
-            case .listen: listen
-            case .pair(let i): pairPage(pairs[i], index: i)
-            case .result: result
+            FitScroll {
+                switch phase {
+                case .listen: listen
+                case .pair(let i): pairPage(pairs[i], index: i)
+                case .result: result
+                }
             }
+            .id(phase)
         }
         .animation(.easeInOut(duration: 0.2), value: phase)
     }
@@ -162,7 +165,7 @@ struct ToneIntroView: View {
         let score = results.filter { $0 }.count
         let first = Course.lessons[0]
         return VStack(spacing: 18) {
-            Spacer()
+            Spacer(minLength: 12)
             Gecko(headphones: true).frame(width: 140)
             Text("\(score) / \(pairs.count)").font(Face.display(46)).foregroundStyle(Palette.cream)
             Text(score >= 5 ? "Sharp ear. Let's put it to work." : "Every ear starts here. Ten minutes a day trains it.")
@@ -176,7 +179,7 @@ struct ToneIntroView: View {
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .slab(Palette.nightCard, shadow: Palette.nightShadow, radius: 22)
-            Spacer()
+            Spacer(minLength: 12)
             Button("Continue") { done() }
                 .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
         }

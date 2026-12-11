@@ -25,20 +25,25 @@ struct ToneDrillView: View {
             Palette.night.ignoresSafeArea()
             SoundRings(color: Palette.indigoLight, center: UnitPoint(x: 0.5, y: 0.3), count: 6, step: 36, opacity: 0.12)
                 .ignoresSafeArea()
-            if showSummary {
-                summary
-            } else if let q = current {
-                question(q)
+            FitScroll {
+                if showSummary {
+                    summary
+                } else if let q = current {
+                    question(q)
+                }
             }
+            .id(showSummary ? -1 : index)
         }
         .onAppear(perform: start)
         .sheet(isPresented: $showKey) {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("The 5 tones").font(Face.display(26)).foregroundStyle(Palette.ink)
-                ToneKeyList(dark: false)
-                Spacer(minLength: 0)
+            FitScroll {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("The 5 tones").font(Face.display(26)).foregroundStyle(Palette.ink)
+                    ToneKeyList(dark: false)
+                    Spacer(minLength: 0)
+                }
+                .padding(20)
             }
-            .padding(20)
             .background(Palette.cream.ignoresSafeArea())
             .presentationDetents([.medium, .large])
         }
@@ -197,11 +202,11 @@ struct ToneDrillView: View {
     private var summary: some View {
         let score = results.filter { $0 }.count
         return VStack(spacing: 20) {
-            Spacer()
+            Spacer(minLength: 12)
             Gecko(headphones: true).frame(width: 150)
             Text("\(score) / \(results.count)").font(Face.display(44)).foregroundStyle(Palette.cream)
             Text(score >= 8 ? "Sharp ear today." : "The misses come back tomorrow.").font(Face.ui(17)).foregroundStyle(Palette.lavender)
-            Spacer()
+            Spacer(minLength: 12)
             Button("Done") { done() }
                 .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
         }

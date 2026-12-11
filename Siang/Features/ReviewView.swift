@@ -14,6 +14,7 @@ struct ReviewView: View {
     private var looped: Bool { model.progress.loopedFont }
 
     var body: some View {
+        FitScroll {
         VStack(spacing: 22) {
             HStack(spacing: 14) {
                 RoundIconButton(systemName: "xmark", label: "Close review") { close() }
@@ -35,11 +36,11 @@ struct ReviewView: View {
                         .buttonStyle(ChunkyStyle(fill: Palette.night, shadow: Color(hex: 0x120F26), text: Palette.cream))
                 }
             } else {
-                Spacer()
+                Spacer(minLength: 12)
                 Gecko().frame(width: 150)
                 Text(total == 0 ? "Nothing due yet" : "All caught up").font(Face.display(28)).foregroundStyle(Palette.ink)
                 Text(total == 0 ? "Finish a lesson and its words come here." : "See you tomorrow.").font(Face.ui(16)).foregroundStyle(Palette.muted)
-                Spacer()
+                Spacer(minLength: 12)
                 Button("Done") {
                     if total > 0 {
                         model.progress.markPractised(Date())
@@ -53,6 +54,7 @@ struct ReviewView: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 20)
+        }
         .background(Palette.cream.ignoresSafeArea())
         .onAppear {
             queue = Array(model.dueCards.prefix(20))

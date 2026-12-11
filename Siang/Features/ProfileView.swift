@@ -80,6 +80,16 @@ struct ProfileView: View {
                 }
                 .padding(16)
                 .slab(Palette.indigoTint, shadow: Color(hex: 0xC9CBF6))
+
+                HStack(spacing: 16) {
+                    Link("Terms of Use (EULA)", destination: Legal.terms)
+                    Link("Privacy Policy", destination: Legal.privacy)
+                }
+                .font(Face.ui(13, heavy: true))
+                .foregroundStyle(Palette.muted)
+                .tint(Palette.muted)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 4)
             }
             .padding(20)
         }

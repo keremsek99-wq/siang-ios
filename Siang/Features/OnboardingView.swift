@@ -10,6 +10,7 @@ struct OnboardingView: View {
     private let titles = ["Why Thai?", "You speak as", "Daily goal"]
 
     var body: some View {
+        FitScroll {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 if step > 0 {
@@ -65,6 +66,7 @@ struct OnboardingView: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 20)
+        }
         .background(Palette.cream.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.2), value: step)
     }

@@ -13,46 +13,75 @@ struct PaywallView: View {
     private var score: Int { model.progress.placementScore ?? 0 }
 
     var body: some View {
-        ZStack(alignment: .top) {
-            Palette.night.ignoresSafeArea()
-            SoundRings(color: Palette.indigoLight, center: UnitPoint(x: 0.85, y: 0.18), count: 8, step: 32, opacity: 0.14)
-                .frame(height: 360)
-                .ignoresSafeArea()
-
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    RoundIconButton(systemName: "xmark", size: 36, fill: Palette.nightCard, shadow: Palette.nightShadow, tint: Palette.lavender, label: "Close") { close() }
-                    Spacer()
-                    Button("Restore") { Task { await store.restore(); if store.hasAccess { close() } } }
-                        .font(Face.ui(14)).foregroundStyle(Palette.lavender)
+        GeometryReader { geo in
+            ScrollView(.vertical) {
+                VStack(spacing: 0) {
+                    header
+                        .padding(.horizontal, 20)
+                        .padding(.top, 4)
+                        .padding(.bottom, 24)
+                    sheet
+                        .frame(maxHeight: .infinity, alignment: .top)
                 }
-                HStack(alignment: .bottom, spacing: 6) {
-                    Gecko().frame(width: 108, height: 108)
-                    if showsScore, model.progress.placementScore != nil {
-                        VStack(spacing: 0) {
-                            Text("\(score)/\(ToneIntro.pairs.count)").font(Face.display(26))
-                            Text("TONE EAR").font(Face.ui(11, heavy: true)).tracking(0.4)
-                        }
-                        .foregroundStyle(Palette.ink)
-                        .frame(width: 86, height: 86)
-                        .background(Circle().fill(Palette.saffron))
-                        .overlay(Circle().strokeBorder(Palette.saffronLight, lineWidth: 6))
-                        .background(Circle().fill(Palette.saffronShadow).offset(y: 5))
-                        .padding(.bottom, 16)
-                        .accessibilityLabel("Tone test score \(score) out of \(ToneIntro.pairs.count)")
-                    }
-                }
-                Text("Speak Thai people understand.")
-                    .font(Face.display(31))
-                    .foregroundStyle(Palette.cream)
-                    .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: geo.size.height, alignment: .top)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-
-            sheet
-                .padding(.top, 300)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
         }
+        // Close and Restore stay on screen however short the screen is.
+        .safeAreaInset(edge: .top, spacing: 0) { topBar }
+        .background {
+            ZStack(alignment: .top) {
+                Palette.night
+                VStack(spacing: 0) {
+                    Spacer()
+                    Palette.cream.frame(height: 240)
+                }
+                SoundRings(color: Palette.indigoLight, center: UnitPoint(x: 0.85, y: 0.18), count: 8, step: 32, opacity: 0.14)
+                    .frame(height: 360)
+            }
+            .ignoresSafeArea()
+        }
+    }
+
+    private var topBar: some View {
+        HStack {
+            RoundIconButton(systemName: "xmark", size: 36, fill: Palette.nightCard, shadow: Palette.nightShadow, tint: Palette.lavender, label: "Close") { close() }
+            Spacer()
+            Button("Restore") { Task { await store.restore(); if store.hasAccess { close() } } }
+                .font(Face.ui(14)).foregroundStyle(Palette.lavender)
+                .frame(minHeight: 44)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .padding(.bottom, 4)
+        .background(Palette.night.opacity(0.96).ignoresSafeArea(edges: .top))
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .bottom, spacing: 6) {
+                Gecko().frame(width: 108, height: 108)
+                if showsScore, model.progress.placementScore != nil {
+                    VStack(spacing: 0) {
+                        Text("\(score)/\(ToneIntro.pairs.count)").font(Face.display(26))
+                        Text("TONE EAR").font(Face.ui(11, heavy: true)).tracking(0.4)
+                    }
+                    .foregroundStyle(Palette.ink)
+                    .frame(width: 86, height: 86)
+                    .background(Circle().fill(Palette.saffron))
+                    .overlay(Circle().strokeBorder(Palette.saffronLight, lineWidth: 6))
+                    .background(Circle().fill(Palette.saffronShadow).offset(y: 5))
+                    .padding(.bottom, 16)
+                    .accessibilityLabel("Tone test score \(score) out of \(ToneIntro.pairs.count)")
+                }
+            }
+            Text("Speak Thai people understand.")
+                .font(Face.display(31))
+                .foregroundStyle(Palette.cream)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var sheet: some View {
@@ -79,9 +108,21 @@ struct PaywallView: View {
             }
 
             HStack(spacing: 12) {
-                planCard(.yearly, title: "Yearly", price: store.price(.yearly, fallback: "$59.99"), sub: "7 days free", badge: store.trialEligible ? "7 days free" : nil)
-                planCard(.monthly, title: "Monthly", price: store.price(.monthly, fallback: "$12.99"), sub: "per month", badge: nil)
+                planCard(.yearly, title: "Yearly", price: yearlyPrice, sub: "per year", badge: store.trialEligible ? "7 days free" : nil)
+                planCard(.monthly, title: "Monthly", price: monthlyPrice, sub: "per month", badge: nil)
             }
+
+            Button { plan = .lifetime } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: plan == .lifetime ? "checkmark.circle.fill" : "circle")
+                    Text("Lifetime · \(lifetimePrice) once")
+                }
+                .font(Face.ui(15, heavy: true))
+                .foregroundStyle(plan == .lifetime ? Palette.indigo : Palette.muted)
+                .frame(minHeight: 36)
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(plan == .lifetime ? .isSelected : [])
 
             Spacer(minLength: 0)
 
@@ -95,22 +136,45 @@ struct PaywallView: View {
             .buttonStyle(ChunkyStyle())
             .disabled(busy || store.products[plan] == nil)
 
-            HStack(spacing: 6) {
-                Button("Lifetime \(store.price(.lifetime, fallback: "$149.99"))") { plan = .lifetime }
-                Text("·")
-                Link("Terms", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-                Text("·")
-                Link("Privacy", destination: URL(string: "https://keremsek99-wq.github.io/siang-ios/privacy")!)
+            Text(disclosure)
+                .font(Face.ui(12))
+                .foregroundStyle(Palette.muted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 16) {
+                Link("Terms of Use (EULA)", destination: Legal.terms)
+                Link("Privacy Policy", destination: Legal.privacy)
             }
-            .font(Face.ui(12))
-            .foregroundStyle(Color(hex: 0x8A84A3))
-            .tint(Color(hex: 0x8A84A3))
+            .font(Face.ui(13, heavy: true))
+            .foregroundStyle(Palette.indigo)
+            .tint(Palette.indigo)
+            .underline()
+            .frame(minHeight: 32)
         }
         .padding(.horizontal, 20)
         .padding(.top, 22)
-        .padding(.bottom, 12)
-        .frame(maxHeight: .infinity, alignment: .top)
+        .padding(.bottom, 16)
         .background(UnevenRoundedRectangle(topLeadingRadius: 30, topTrailingRadius: 30).fill(Palette.cream).ignoresSafeArea(edges: .bottom))
+    }
+
+    private var yearlyPrice: String { store.price(.yearly, fallback: "$59.99") }
+    private var monthlyPrice: String { store.price(.monthly, fallback: "$12.99") }
+    private var lifetimePrice: String { store.price(.lifetime, fallback: "$149.99") }
+
+    /// What the selected plan costs, how long it runs and how it renews.
+    private var disclosure: String {
+        let renew = "Payment is charged to your Apple ID. Renews automatically unless cancelled at least 24 hours before the end of the period; manage or cancel in your App Store account settings."
+        switch plan {
+        case .yearly where store.trialEligible:
+            return "Siang Premium Yearly: 7 days free, then \(yearlyPrice) per year. " + renew
+        case .yearly:
+            return "Siang Premium Yearly: \(yearlyPrice) per year. " + renew
+        case .monthly:
+            return "Siang Premium Monthly: \(monthlyPrice) per month. " + renew
+        case .lifetime:
+            return "Siang Lifetime: \(lifetimePrice), paid once. Not a subscription; nothing renews."
+        }
     }
 
     private func benefit<I: View>(_ title: String, @ViewBuilder icon: () -> I) -> some View {
@@ -162,7 +226,8 @@ struct PaywallView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
                 Text(price).font(Face.display(24)).foregroundStyle(Palette.ink)
-                Text(p == .yearly ? perMonth : sub).font(Face.ui(12)).foregroundStyle(Palette.muted)
+                Text(p == .yearly ? "\(sub) · \(perMonth)" : sub).font(Face.ui(12)).foregroundStyle(Palette.muted)
+                    .lineLimit(1).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 14)
@@ -181,8 +246,13 @@ struct PaywallView: View {
     }
 
     private var perMonth: String {
-        guard let p = store.products[.yearly] else { return "$5.00 a month" }
+        guard let p = store.products[.yearly] else { return "$5.00/mo" }
         let monthly = p.price / 12
-        return "\(monthly.formatted(p.priceFormatStyle)) a month"
+        return "\(monthly.formatted(p.priceFormatStyle))/mo"
     }
+}
+
+enum Legal {
+    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    static let privacy = URL(string: "https://keremsek99-wq.github.io/siang-ios/privacy")!
 }

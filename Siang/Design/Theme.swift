@@ -158,3 +158,20 @@ struct ChunkyBar: View {
         .accessibilityValue("\(Int(value * 100)) percent")
     }
 }
+
+/// Lays content out to fill the screen, and scrolls it when it does not fit,
+/// as on iPhone SE or an iPhone app running on iPad.
+struct FitScroll<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        GeometryReader { geo in
+            ScrollView(.vertical) {
+                content
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .top)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
+        }
+    }
+}

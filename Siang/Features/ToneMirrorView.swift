@@ -104,6 +104,7 @@ struct ToneMirrorView: View {
     var body: some View {
         ZStack {
             Palette.night.ignoresSafeArea()
+            FitScroll {
             VStack(spacing: 18) {
                 HStack(spacing: 14) {
                     RoundIconButton(systemName: "xmark", fill: Palette.nightCard, shadow: Palette.nightShadow, tint: Palette.lavender, label: "Close") { close() }
@@ -125,12 +126,18 @@ struct ToneMirrorView: View {
                 }
                 chart
                 tip
-                Spacer(minLength: 0)
-                controls
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
-            .padding(.bottom, 28)
+            .padding(.bottom, 12)
+            }
+            // The hold-to-record button stays outside the scroll view so a drag never cancels a take.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                controls
+                    .padding(.top, 8)
+                    .padding(.bottom, 28)
+                    .background(Palette.night)
+            }
         }
         .task {
             let r = await speech.render(target.thai)

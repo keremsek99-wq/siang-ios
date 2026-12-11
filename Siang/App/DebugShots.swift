@@ -1,0 +1,56 @@
+#if DEBUG
+import SwiftUI
+import SiangKit
+
+/// Debug builds only: `-shot <name>` opens one screen straight away, with sample progress,
+/// so CI can screenshot every screen on small simulators. Never compiled into release builds.
+enum DebugShot {
+    static var name: String? { UserDefaults.standard.string(forKey: "shot") }
+}
+
+struct DebugShotView: View {
+    @EnvironmentObject private var model: AppModel
+    let name: String
+    @State private var ready = false
+
+    var body: some View {
+        Group {
+            if ready { screen } else { Palette.cream.ignoresSafeArea() }
+        }
+        .onAppear(perform: seed)
+    }
+
+    private func seed() {
+        guard !ready else { return }
+        var p = model.progress
+        p.onboarded = !["onboarding", "intro", "paywall"].contains(name)
+        p.placementScore = 4
+        if name == "review", let concept = Concepts.lesson(5) {
+            p.addCards(concept.steps.flatMap(\.words), now: Date().addingTimeInterval(-3600))
+        }
+        model.progress = p
+        ready = true
+    }
+
+    @ViewBuilder private var screen: some View {
+        switch name {
+        case "onboarding": OnboardingView {}
+        case "intro": ToneIntroView {}
+        case "paywall": PaywallView(showsScore: true) {}
+        case "today": MainTabs(initial: .today)
+        case "course": MainTabs(initial: .script)
+        case "tones": MainTabs(initial: .tones)
+        case "scenes": MainTabs(initial: .scenes)
+        case "lesson1": LessonFlow(lesson: Course.lessons[0]) {}
+        case "lesson5": LessonFlow(lesson: Course.lessons[4]) {}
+        case "complete": LessonCompleteView(lesson: Course.lessons[0]) {}
+        case "review": ReviewView {}
+        case "drill": ToneDrillView(mode: .daily) {}
+        case "scene": SceneView(scene: Scenes.all[0]) {}
+        case "mirror": ToneMirrorView(target: Scenes.all[0].opener.spoken(by: .male)) {}
+        case "profile": ProfileView()
+        default: Text("Unknown shot: \(name)")
+        }
+    }
+}
+#endif

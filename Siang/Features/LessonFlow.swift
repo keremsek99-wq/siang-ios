@@ -27,9 +27,9 @@ struct LessonFlow: View {
                     }
                 }
             } else if checking, questions.indices.contains(checkIndex) {
-                checkPage(questions[checkIndex])
+                FitScroll { checkPage(questions[checkIndex]) }.id("check\(checkIndex)")
             } else if let c = ThaiScript.consonant(lesson.letters[index]) {
-                letterPage(c)
+                FitScroll { letterPage(c) }.id(c.letter)
             }
         }
         .background(Palette.cream.ignoresSafeArea())
@@ -235,6 +235,7 @@ struct LessonCompleteView: View {
         ZStack {
             Palette.night.ignoresSafeArea()
             Confetti().ignoresSafeArea()
+            FitScroll {
             VStack(spacing: 20) {
                 ZStack {
                     Circle().fill(Palette.nightCard).frame(width: 156, height: 156)
@@ -272,11 +273,12 @@ struct LessonCompleteView: View {
                 }
                 .padding(12)
                 .background(RoundedRectangle(cornerRadius: 20).fill(Palette.nightCard))
-                Spacer()
+                Spacer(minLength: 12)
                 Button("Continue") { close() }
                     .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
             }
             .padding(20)
+            }
         }
     }
 

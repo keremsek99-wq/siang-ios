@@ -28,6 +28,18 @@ struct RootView: View {
     enum Stage { case setup, test, plans }
 
     var body: some View {
+        #if DEBUG
+        if let shot = DebugShot.name {
+            DebugShotView(name: shot)
+        } else {
+            flow
+        }
+        #else
+        flow
+        #endif
+    }
+
+    private var flow: some View {
         Group {
             if model.progress.onboarded {
                 MainTabs()
@@ -49,7 +61,11 @@ struct RootView: View {
 enum Tab: Hashable { case today, script, tones, scenes }
 
 struct MainTabs: View {
-    @State private var tab: Tab = .today
+    @State private var tab: Tab
+
+    init(initial: Tab = .today) {
+        _tab = State(initialValue: initial)
+    }
 
     var body: some View {
         ZStack(alignment: .bottom) {
