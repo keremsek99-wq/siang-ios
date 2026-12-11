@@ -24,7 +24,7 @@ final class PaywallLinksUITests: XCTestCase {
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         terms.tap()
         XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20))
-        sleep(7)
+        sleep(9)
 
         app.activate()
         sleep(2)
@@ -34,7 +34,7 @@ final class PaywallLinksUITests: XCTestCase {
         }
         privacy.tap()
         XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20))
-        sleep(7)
+        sleep(9)
 
         app.activate()
         sleep(2)
