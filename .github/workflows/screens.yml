@@ -29,7 +29,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: screens-${{ github.ref }}
+  # A manual run (other languages or devices) does not cancel the push run, and vice versa.
+  group: screens-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
