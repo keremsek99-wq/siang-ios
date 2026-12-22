@@ -384,16 +384,24 @@ struct PriceDrillView: View {
                 } label: {
                     HStack(spacing: 4) {
                         if locked { Image(systemName: "lock.fill").font(.system(size: 9, weight: .bold)) }
-                        Text(tr(l.title)).font(Face.ui(12, heavy: true)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(chip(l)).font(Face.ui(12, heavy: true)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                     .foregroundStyle(level == l ? Palette.ink : Palette.lavender)
                     .frame(maxWidth: .infinity, minHeight: 34)
                     .background(Capsule().fill(level == l ? Palette.saffron : Palette.nightCard))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(tr(l.title))
                 .accessibilityAddTraits(level == l ? .isSelected : [])
             }
         }
+    }
+
+    /// "1–10", "11–99", "100–999", "1,000+" in the app language's number format.
+    private func chip(_ l: PriceDrill.Level) -> String {
+        let style = IntegerFormatStyle<Int>.number.locale(Locale(identifier: L10n.language))
+        let lo = l.range.lowerBound.formatted(style)
+        return l == .thousands ? lo + "+" : lo + "–" + l.range.upperBound.formatted(style)
     }
 
     private func question(_ q: PriceDrill.Question) -> some View {

@@ -84,6 +84,7 @@ Feelings and small talk
 Female
 Finish a lesson or a word deck and its words come here.
 Food
+Free plan
 Friday
 Fried rice
 Friendly lines
@@ -730,7 +731,6 @@ ten thousand
 thank you
 that one
 the bill, please
-there
 thirty
 this one
 thousand

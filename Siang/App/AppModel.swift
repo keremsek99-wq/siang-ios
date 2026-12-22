@@ -73,10 +73,14 @@ final class AppModel: ObservableObject {
         cal.firstWeekday = 2
         let today = Date()
         guard let start = cal.dateInterval(of: .weekOfYear, for: today)?.start else { return [] }
-        let labels = ["M", "T", "W", "T", "F", "S", "S"]
+        // One-letter weekday names in the app's language; Calendar lists them from Sunday.
+        var names = Calendar(identifier: .gregorian)
+        names.locale = Locale(identifier: L10n.language)
+        let symbols = names.veryShortStandaloneWeekdaySymbols
         return (0..<7).map { i in
             let d = cal.date(byAdding: .day, value: i, to: start) ?? today
-            return (labels[i], progress.practiceDays.contains(Streak.key(d)), cal.isDate(d, inSameDayAs: today))
+            let label = symbols.count == 7 ? symbols[(i + 1) % 7] : ""
+            return (label, progress.practiceDays.contains(Streak.key(d)), cal.isDate(d, inSameDayAs: today))
         }
     }
 }

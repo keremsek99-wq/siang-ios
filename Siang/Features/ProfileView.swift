@@ -59,7 +59,7 @@ struct ProfileView: View {
 
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(store.hasAccess ? planName : "Free").font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
+                        Text(store.hasAccess ? planName : tr("Free plan")).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
                         if let r = store.renewal {
                             Text(tr("Renews %@", r.formatted(date: .abbreviated, time: .omitted))).font(Face.ui(13)).foregroundStyle(Palette.muted)
                         } else if !store.hasAccess {

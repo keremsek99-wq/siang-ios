@@ -263,12 +263,16 @@ struct LessonCompleteView: View {
                 }
                 HStack {
                     Text(trp("%ld days", model.streak)).font(Face.ui(14, heavy: true)).foregroundStyle(Palette.cream)
-                    Spacer()
-                    ForEach(Array(model.week.enumerated()), id: \.offset) { _, d in
-                        Text(d.label).font(Face.ui(12, heavy: true))
-                            .foregroundStyle(d.today ? Palette.ink : d.practised ? .white : Palette.muted)
-                            .frame(width: 30, height: 30)
-                            .background(Circle().fill(d.today ? Palette.saffron : d.practised ? Palette.indigo : Palette.nightCard))
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                    Spacer(minLength: 6)
+                    HStack(spacing: 4) {
+                        ForEach(Array(model.week.enumerated()), id: \.offset) { _, d in
+                            Text(d.label).font(Face.ui(12, heavy: true))
+                                .foregroundStyle(d.today ? Palette.ink : d.practised ? .white : Palette.muted)
+                                .lineLimit(1).minimumScaleFactor(0.6)
+                                .frame(width: 28, height: 28)
+                                .background(Circle().fill(d.today ? Palette.saffron : d.practised ? Palette.indigo : Palette.nightCard))
+                        }
                     }
                 }
                 .padding(12)
@@ -286,6 +290,8 @@ struct LessonCompleteView: View {
         VStack(spacing: 2) {
             Text(big).font(Face.display(26)).foregroundStyle(color)
             Text(tr(small)).font(Face.ui(13)).foregroundStyle(Palette.lavender)
+                .lineLimit(1).minimumScaleFactor(0.6)
+                .padding(.horizontal, 6)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)

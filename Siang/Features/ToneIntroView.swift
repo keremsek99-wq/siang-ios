@@ -209,18 +209,22 @@ struct ToneKeyList: View {
         VStack(spacing: 10) {
             ForEach(Array(ToneIntro.examples.enumerated()), id: \.offset) { i, w in
                 Button { speech.speak(w.thai, speaker: i) } label: {
-                    HStack(spacing: 14) {
+                    HStack(spacing: 10) {
                         ToneGlyph(tone: w.tone, color: dark ? Palette.saffronLight : Palette.indigo,
                                   guide: dark ? Palette.nightLine : Palette.creamLine, lineWidth: 3)
-                            .frame(width: 50, height: 34)
-                        Text(tr(w.tone.title)).font(Face.ui(17, heavy: true))
+                            .frame(width: 44, height: 34)
+                        Text(w.tone.title).font(Face.ui(17, heavy: true))
                             .foregroundStyle(dark ? Palette.cream : Palette.ink)
-                            .frame(width: 70, alignment: .leading)
+                            .lineLimit(1).minimumScaleFactor(0.55)
+                            .frame(width: 86, alignment: .leading)
                         Text(w.thai).font(Face.thai(26, looped: model.progress.loopedFont))
                             .foregroundStyle(dark ? Palette.cream : Palette.ink)
+                            .fixedSize()
                         VStack(alignment: .leading, spacing: 0) {
                             Text(w.rom).font(Face.ui(14, heavy: true)).foregroundStyle(dark ? Palette.lavender : Palette.ink)
+                                .lineLimit(1)
                             Text(tr(w.meaning)).font(Face.ui(12)).foregroundStyle(dark ? Palette.lavender : Palette.muted)
+                                .lineLimit(1).minimumScaleFactor(0.7)
                         }
                         Spacer(minLength: 0)
                         Image(systemName: "play.fill").font(.system(size: 13, weight: .bold))

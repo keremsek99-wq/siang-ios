@@ -115,7 +115,8 @@ struct TodayView: View {
                 }
                 .frame(width: 38, height: 38)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(tr(item.title)).font(Face.display(17)).foregroundStyle(next ? Palette.cream : Palette.ink).lineLimit(1)
+                    Text(tr(item.title)).font(Face.display(17)).foregroundStyle(next ? Palette.cream : Palette.ink)
+                        .lineLimit(2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
                     Text(tr(item.sub)).font(Face.ui(13)).foregroundStyle(next ? Palette.lavender : Palette.muted).lineLimit(1)
                 }
                 Spacer(minLength: 4)
@@ -141,7 +142,10 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 6) {
                     Text(tr("สวัสดี")).font(Face.thai(26, looped: looped))
-                    Text(tr("there")).font(Face.display(26))
+                    // "สวัสดี there" only reads naturally in English; other languages keep the Thai alone.
+                    if L10n.language == "en" {
+                        Text(verbatim: "there").font(Face.display(26))
+                    }
                 }
                 .foregroundStyle(Palette.ink)
                 if model.progress.showRomanization {
@@ -175,7 +179,8 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Text(tr("Letters")).font(Face.display(17))
-                    Spacer()
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                    Spacer(minLength: 4)
                     Text("\(model.progress.learnedLetters.count)/44").font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
                 }
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 8), spacing: 4) {

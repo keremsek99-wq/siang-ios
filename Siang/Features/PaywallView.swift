@@ -67,6 +67,8 @@ struct PaywallView: View {
                     VStack(spacing: 0) {
                         Text("\(score)/\(ToneIntro.pairs.count)").font(Face.display(26))
                         Text(tr("TONE EAR")).font(Face.ui(11, heavy: true)).tracking(0.4)
+                            .lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center)
+                            .padding(.horizontal, 10)
                     }
                     .foregroundStyle(Palette.ink)
                     .frame(width: 86, height: 86)
