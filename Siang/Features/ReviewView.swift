@@ -21,27 +21,27 @@ struct ReviewView: View {
                 ChunkyBar(value: total == 0 ? 1 : Double(total - queue.count) / Double(total), fill: Palette.jade)
                 Text("\(total - queue.count) / \(total)").font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
             }
-            if let card = queue.first, let word = Lexicon.word(card.thai) {
-                stack(word)
+            if let card = queue.first, let item = StudyItem.find(card.thai) {
+                stack(item)
                 Spacer(minLength: 0)
                 if revealed {
                     HStack(spacing: 12) {
-                        Button("Again") { answer(card, gotIt: false) }
+                        Button(tr("Again")) { answer(card, gotIt: false) }
                             .buttonStyle(ChunkyStyle(fill: Palette.saffron, shadow: Palette.saffronShadow, text: Palette.ink))
-                        Button("Got it") { answer(card, gotIt: true) }
+                        Button(tr("Got it")) { answer(card, gotIt: true) }
                             .buttonStyle(ChunkyStyle(fill: Palette.jade, shadow: Palette.jadeShadow))
                     }
                 } else {
-                    Button("Show answer") { withAnimation(.spring(duration: 0.3)) { revealed = true } }
+                    Button(tr("Show answer")) { withAnimation(.spring(duration: 0.3)) { revealed = true } }
                         .buttonStyle(ChunkyStyle(fill: Palette.night, shadow: Color(hex: 0x120F26), text: Palette.cream))
                 }
             } else {
                 Spacer(minLength: 12)
                 Gecko().frame(width: 150)
-                Text(total == 0 ? "Nothing due yet" : "All caught up").font(Face.display(28)).foregroundStyle(Palette.ink)
-                Text(total == 0 ? "Finish a lesson and its words come here." : "See you tomorrow.").font(Face.ui(16)).foregroundStyle(Palette.muted)
+                Text(tr(total == 0 ? "Nothing due yet" : "All caught up")).font(Face.display(28)).foregroundStyle(Palette.ink)
+                Text(tr(total == 0 ? "Finish a lesson or a word deck and its words come here." : "See you tomorrow.")).font(Face.ui(16)).foregroundStyle(Palette.muted)
                 Spacer(minLength: 12)
-                Button("Done") {
+                Button(tr("Done")) {
                     if total > 0 {
                         model.progress.markPractised(Date())
                         model.markDone(.review)
@@ -63,12 +63,13 @@ struct ReviewView: View {
         }
     }
 
-    private func stack(_ w: Word) -> some View {
+    private func stack(_ w: StudyItem) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 30).fill(Palette.saffronTint).rotationEffect(.degrees(6)).padding(.horizontal, 16).offset(y: 14)
             RoundedRectangle(cornerRadius: 30).fill(Palette.indigoTint).rotationEffect(.degrees(-4.5)).padding(.horizontal, 8).offset(y: 6)
             VStack(spacing: 14) {
-                Text(w.thai).font(Face.thai(72, looped: looped)).foregroundStyle(Palette.ink)
+                Text(w.thai).font(Face.thai(w.word == nil ? 48 : 72, looped: looped)).foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.center).minimumScaleFactor(0.5)
                 Button { speech.speak(w.thai) } label: {
                     Image(systemName: "play.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(Palette.indigo)
                         .frame(width: 54, height: 54)
@@ -76,13 +77,15 @@ struct ReviewView: View {
                         .background(Circle().fill(Color(hex: 0xC9CBF6)).offset(y: 4))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Play word")
+                .accessibilityLabel(tr("Play word"))
                 if revealed {
                     VStack(spacing: 6) {
                         Text(w.rom).font(Face.ui(22, heavy: true)).foregroundStyle(Palette.ink)
-                        Text(w.meaning).font(Face.ui(16)).foregroundStyle(Palette.muted)
-                        ToneGlyph(tone: w.tone).frame(width: 48, height: 34)
-                        Text(ToneRules.explain(w.shape)).font(Face.ui(13)).foregroundStyle(Palette.muted).multilineTextAlignment(.center)
+                        Text(tr(w.meaning)).font(Face.ui(16)).foregroundStyle(Palette.muted)
+                        if let word = w.word {
+                            ToneGlyph(tone: word.tone).frame(width: 48, height: 34)
+                            Text(ToneRules.explain(word.shape)).font(Face.ui(13)).foregroundStyle(Palette.muted).multilineTextAlignment(.center)
+                        }
                     }
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }

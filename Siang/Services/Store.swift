@@ -1,4 +1,5 @@
 import StoreKit
+import SiangKit
 import SwiftUI
 import UserNotifications
 
@@ -84,7 +85,7 @@ final class Store: ObservableObject {
                     phase = .ready
                     return true
                 }
-                phase = .failed("The purchase could not be verified.")
+                phase = .failed(tr("The purchase could not be verified."))
             case .pending:
                 phase = .pending
             case .userCancelled:
@@ -116,8 +117,8 @@ enum TrialReminder {
         let center = UNUserNotificationCenter.current()
         guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Your free week ends in 2 days"
-        content.body = "Siang Premium starts on day 7. To cancel, open Settings, tap your name, then Subscriptions."
+        content.title = tr("Your free week ends in 2 days")
+        content.body = tr("Siang Premium starts on day 7. To cancel, open Settings, tap your name, then Subscriptions.")
         content.sound = .default
         let seconds = start.addingTimeInterval(5 * 24 * 60 * 60).timeIntervalSinceNow
         guard seconds > 60 else { return }

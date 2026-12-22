@@ -10,9 +10,12 @@ on:
       devices:
         description: "Simulators to use: se, ipad"
         default: "se ipad"
+      langs:
+        description: "App languages (en de fr es ru ja ko zh-Hans)"
+        default: "en"
       shots:
         description: "Screens to capture (space separated)"
-        default: "onboarding intro paywall today course tones scenes lesson1 lesson5 complete review drill scene mirror profile"
+        default: "onboarding intro paywall today course words deck price tones scenes lesson1 lesson5 complete review drill scene mirror profile"
   push:
     branches:
       - "fix/**"
@@ -63,6 +66,7 @@ jobs:
           APP: ${{ runner.temp }}/DD/Build/Products/Debug-iphonesimulator/Siang.app
           SHOTS_IN: ${{ github.event.inputs.shots }}
           DEVICES_IN: ${{ github.event.inputs.devices }}
+          LANGS_IN: ${{ github.event.inputs.langs }}
         run: |
           set -uo pipefail
           OUT="${RUNNER_TEMP}/shots"
@@ -83,8 +87,10 @@ jobs:
           SE=$(pick iPhone-SE-3rd-generation iPhone-SE iPhone-16e)
           PAD=$(pick iPad-Air-11-inch-M3 iPad-Air-11-inch iPad-Air)
           echo "iPhone: $SE  iPad: $PAD"
-          SHOTS="${SHOTS_IN:-onboarding intro paywall today course tones scenes lesson1 lesson5 complete review drill scene mirror profile}"
-          DEVICES="${DEVICES_IN:-se ipad}"
+          SHOTS="${SHOTS_IN:-onboarding intro paywall today course words deck price tones scenes lesson1 lesson5 complete review drill scene mirror profile}"
+          # Pushes check the smallest iPhone in the longest (de, ru) and a CJK (ja) language.
+          DEVICES="${DEVICES_IN:-se}"
+          LANGS="${LANGS_IN:-en de ru ja}"
           for pair in "se:$SE" "ipad:$PAD"; do
             label="${pair%%:*}"; type="${pair#*:}"
             case " $DEVICES " in *" $label "*) ;; *) echo "Skipping $label"; continue;; esac
@@ -94,14 +100,17 @@ jobs:
             xcrun simctl bootstatus "$udid" -b
             xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 || true
             xcrun simctl install "$udid" "$APP"
-            mkdir -p "$OUT/$label"
-            for s in $SHOTS; do
-              xcrun simctl terminate "$udid" com.keremsekerci.siang >/dev/null 2>&1 || true
-              xcrun simctl launch "$udid" com.keremsekerci.siang -shot "$s" >/dev/null
-              sleep 5
-              xcrun simctl io "$udid" screenshot "$OUT/$label/$s.png" >/dev/null 2>&1
-              sips -Z 1100 -s format jpeg "$OUT/$label/$s.png" --out "$OUT/$label/$s.jpg" >/dev/null && rm "$OUT/$label/$s.png"
-              echo "$label/$s"
+            for lang in $LANGS; do
+              dir="$OUT/$label/$lang"
+              mkdir -p "$dir"
+              for s in $SHOTS; do
+                xcrun simctl terminate "$udid" com.keremsekerci.siang >/dev/null 2>&1 || true
+                xcrun simctl launch "$udid" com.keremsekerci.siang -shot "$s" -AppleLanguages "($lang)" >/dev/null
+                sleep 5
+                xcrun simctl io "$udid" screenshot "$dir/$s.png" >/dev/null 2>&1
+                sips -Z 1100 -s format jpeg "$dir/$s.png" --out "$dir/$s.jpg" >/dev/null && rm "$dir/$s.png"
+                echo "$label/$lang/$s"
+              done
             done
             xcrun simctl shutdown "$udid" || true
           done

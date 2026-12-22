@@ -20,10 +20,10 @@ struct ToneMirrorHome: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Tones").font(Face.display(30)).foregroundStyle(Palette.ink)
+                Text(tr("Tones")).font(Face.display(30)).foregroundStyle(Palette.ink)
                 Button { open(sentence) } label: {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("FIVE TONES, ONE SENTENCE").font(Face.ui(12, heavy: true)).tracking(0.5).foregroundStyle(Palette.lavender)
+                        Text(tr("FIVE TONES, ONE SENTENCE")).font(Face.ui(12, heavy: true)).tracking(0.5).foregroundStyle(Palette.lavender)
                         Text(sentence.thai).font(Face.thai(30, looped: model.progress.loopedFont)).foregroundStyle(Palette.cream)
                         Text(sentence.rom).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.lavender)
                     }
@@ -43,8 +43,8 @@ struct ToneMirrorHome: View {
                     HStack(spacing: 14) {
                         Gecko(headphones: true).frame(width: 56, height: 56)
                         VStack(alignment: .leading) {
-                            Text("Tone Ear drill").font(Face.display(17)).foregroundStyle(Palette.ink)
-                            Text("10 words, several voices").font(Face.ui(13)).foregroundStyle(Palette.muted)
+                            Text(tr("Tone Ear drill")).font(Face.display(17)).foregroundStyle(Palette.ink)
+                            Text(tr("10 words, several voices")).font(Face.ui(13)).foregroundStyle(Palette.muted)
                         }
                         Spacer()
                     }
@@ -53,7 +53,7 @@ struct ToneMirrorHome: View {
                 }
                 .buttonStyle(.plain)
 
-                Text("Say a word").font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink).padding(.top, 4)
+                Text(tr("Say a word")).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink).padding(.top, 4)
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 12) {
                     ForEach(picks) { w in
                         Button { open(SceneLine(w.thai, w.rom, w.meaning)) } label: {
@@ -108,13 +108,13 @@ struct ToneMirrorView: View {
             VStack(spacing: 18) {
                 HStack(spacing: 14) {
                     RoundIconButton(systemName: "xmark", fill: Palette.nightCard, shadow: Palette.nightShadow, tint: Palette.lavender, label: "Close") { close() }
-                    Text("Tone Mirror").font(Face.display(18)).foregroundStyle(Palette.cream)
+                    Text(tr("Tone Mirror")).font(Face.display(18)).foregroundStyle(Palette.cream)
                     Spacer()
-                    Button(speech.slow ? "0.65×" : "1×") { speech.slow.toggle() }
+                    Button(tr(speech.slow ? "0.65×" : "1×")) { speech.slow.toggle() }
                         .font(Face.ui(13, heavy: true)).foregroundStyle(Palette.lavender)
                         .padding(.horizontal, 12).frame(height: 36)
                         .background(Capsule().fill(Palette.nightCard))
-                        .accessibilityLabel(speech.slow ? "Slow speech on" : "Slow speech off")
+                        .accessibilityLabel(tr(speech.slow ? "Slow speech on" : "Slow speech off"))
                 }
                 VStack(spacing: 2) {
                     Text(target.thai).font(Face.thai(32, looped: model.progress.loopedFont)).foregroundStyle(Palette.cream)
@@ -122,7 +122,7 @@ struct ToneMirrorView: View {
                     if model.progress.showRomanization {
                         Text(target.rom).font(Face.ui(17, heavy: true)).foregroundStyle(Palette.lavender)
                     }
-                    Text(target.english).font(Face.ui(14)).foregroundStyle(Color(hex: 0x8A84A3))
+                    Text(tr(target.english)).font(Face.ui(14)).foregroundStyle(Color(hex: 0x8A84A3))
                 }
                 chart
                 tip
@@ -144,10 +144,10 @@ struct ToneMirrorView: View {
             model_ = PitchTrace.contour(r.samples, rate: r.rate)
             speech.speak(target.thai)
         }
-        .alert("Microphone is off", isPresented: $micDenied) {
-            Button("OK", role: .cancel) {}
+        .alert(tr("Microphone is off"), isPresented: $micDenied) {
+            Button(tr("OK"), role: .cancel) {}
         } message: {
-            Text("Turn on the microphone for Siang in Settings to use Tone Mirror.")
+            Text(tr("Turn on the microphone for Siang in Settings to use Tone Mirror."))
         }
     }
 
@@ -169,10 +169,10 @@ struct ToneMirrorView: View {
                     ProgressView().tint(Palette.lavender)
                 }
             }
-            .accessibilityLabel(mine.isEmpty ? "Pitch of the model voice" : "Your pitch drawn over the model voice")
+            .accessibilityLabel(tr(mine.isEmpty ? "Pitch of the model voice" : "Your pitch drawn over the model voice"))
             HStack(spacing: 18) {
-                legend(Palette.indigoLight, "Model voice", dashed: false)
-                legend(Palette.saffron, "You", dashed: true)
+                legend(Palette.indigoLight, tr("Model voice"), dashed: false)
+                legend(Palette.saffron, tr("You"), dashed: true)
             }
         }
         .padding(.vertical, 16)
@@ -196,20 +196,20 @@ struct ToneMirrorView: View {
     private func legend(_ c: Color, _ title: String, dashed: Bool) -> some View {
         HStack(spacing: 6) {
             Capsule().fill(c).frame(width: 18, height: 4).opacity(dashed ? 0.7 : 1)
-            Text(title).font(Face.ui(12)).foregroundStyle(Palette.lavender)
+            Text(tr(title)).font(Face.ui(12)).foregroundStyle(Palette.lavender)
         }
     }
 
     @ViewBuilder private var tip: some View {
         if mine.isEmpty {
-            Text("Listen, then hold the mic and say it. Your voice draws the dotted line.")
+            Text(tr("Listen, then hold the mic and say it. Your voice draws the dotted line."))
                 .font(Face.ui(15)).foregroundStyle(Palette.lavender)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
         } else if let text = feedback {
             HStack(alignment: .bottom, spacing: 4) {
                 Gecko().frame(width: 72, height: 72)
-                Text(text)
+                Text(tr(text))
                     .font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink)
                     .padding(.horizontal, 14).padding(.vertical, 10)
                     .background(UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 6, bottomTrailingRadius: 18, topTrailingRadius: 18).fill(Palette.cream))
@@ -221,7 +221,7 @@ struct ToneMirrorView: View {
 
     /// A plain-words nudge from the overall shape. Shown only when there is a take to compare.
     private var feedback: String? {
-        guard mine.count > 4, model_.count > 4 else { return mine.isEmpty ? nil : "Say it again, a little louder." }
+        guard mine.count > 4, model_.count > 4 else { return mine.isEmpty ? nil : tr("Say it again, a little louder.") }
         func shape(_ v: [Double]) -> (start: Double, end: Double, peak: Double) {
             let n = v.count
             let head = v.prefix(max(1, n / 4)).reduce(0, +) / Double(max(1, n / 4))
@@ -230,10 +230,10 @@ struct ToneMirrorView: View {
         }
         let a = shape(model_), b = shape(mine)
         let modelMove = a.end - a.start, myMove = b.end - b.start
-        if abs(modelMove) > 2, abs(myMove) < 1 { return modelMove < 0 ? "Let your voice drop more." : "Let your voice climb more." }
-        if modelMove < -2, myMove > 1 { return "It should fall, not rise." }
-        if modelMove > 2, myMove < -1 { return "It should rise, not fall." }
-        return "Close to the model. Try once more."
+        if abs(modelMove) > 2, abs(myMove) < 1 { return tr(modelMove < 0 ? "Let your voice drop more." : "Let your voice climb more.") }
+        if modelMove < -2, myMove > 1 { return tr("It should fall, not rise.") }
+        if modelMove > 2, myMove < -1 { return tr("It should rise, not fall.") }
+        return tr("Close to the model. Try once more.")
     }
 
     private var controls: some View {
@@ -246,7 +246,7 @@ struct ToneMirrorView: View {
                     .background(Circle().fill(Palette.nightShadow).offset(y: 4))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Play model voice")
+            .accessibilityLabel(tr("Play model voice"))
             Spacer()
             ZStack {
                 if recorder.recording { PulseRings(color: Palette.saffron) }
@@ -263,7 +263,7 @@ struct ToneMirrorView: View {
                     }
                     .onEnded { _ in endRecording() }
             )
-            .accessibilityLabel("Hold to record")
+            .accessibilityLabel(tr("Hold to record"))
             .accessibilityAddTraits(.isButton)
             Spacer()
             Button { recorder.playTake() } label: {
@@ -275,7 +275,7 @@ struct ToneMirrorView: View {
             .buttonStyle(.plain)
             .disabled(!recorder.hasTake)
             .opacity(recorder.hasTake ? 1 : 0.4)
-            .accessibilityLabel("Play my recording")
+            .accessibilityLabel(tr("Play my recording"))
             Spacer()
         }
     }

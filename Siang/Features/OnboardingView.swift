@@ -6,8 +6,8 @@ struct OnboardingView: View {
     var done: () -> Void
     @State private var step = 0
 
-    private let bubbles: [(String, String)] = [("สวัสดี!", "sà-wàt-dii"), ("ครับ / ค่ะ", "khráp / khâ"), ("ไปกัน!", "bpai gan · let's go")]
-    private let titles = ["Why Thai?", "You speak as", "Daily goal"]
+    private let bubbles: [(String, String)] = [("สวัสดี!", "sà-wàt-dii"), ("ครับ / ค่ะ", "khráp / khâ"), ("ไปกัน!", "bpai gan · " + tr("let's go"))]
+    private let titles = [tr("Why Thai?"), tr("You speak as"), tr("Daily goal")]
 
     var body: some View {
         FitScroll {
@@ -57,7 +57,7 @@ struct OnboardingView: View {
             Spacer()
 
             if step == 2 {
-                Button("Hear the 5 tones") {
+                Button(tr("Hear the 5 tones")) {
                     done()
                 }
                 .buttonStyle(ChunkyStyle())
@@ -84,7 +84,7 @@ struct OnboardingView: View {
                             .foregroundStyle(r == .live ? Palette.saffronShadow : r == .partner ? Palette.coral : Palette.indigo)
                             .frame(width: 50, height: 50)
                             .background(RoundedRectangle(cornerRadius: 15).fill(r == .live ? Palette.saffronTint : r == .partner ? Color(hex: 0xFFE6DC) : Palette.indigoTint))
-                        Text(r.title).font(Face.ui(17, heavy: true)).foregroundStyle(Palette.ink)
+                        Text(tr(r.title)).font(Face.ui(17, heavy: true)).foregroundStyle(Palette.ink)
                         Spacer()
                     }
                     .padding(12)
@@ -107,8 +107,8 @@ struct OnboardingView: View {
                             .padding(.horizontal, 18).padding(.vertical, 6)
                             .background(UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 6, bottomTrailingRadius: 18, topTrailingRadius: 18)
                                 .fill(v == .male ? Palette.indigo : Palette.coral))
-                        Text(v == .male ? "Male" : "Female").font(Face.ui(17, heavy: true)).foregroundStyle(Palette.ink)
-                        Text("ends with \(v.particle.rom)").font(Face.ui(13)).foregroundStyle(Palette.muted)
+                        Text(tr(v == .male ? "Male" : "Female")).font(Face.ui(17, heavy: true)).foregroundStyle(Palette.ink)
+                        Text(tr("ends with %@", v.particle.rom)).font(Face.ui(13)).foregroundStyle(Palette.muted)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 18)
@@ -126,7 +126,7 @@ struct OnboardingView: View {
                     VStack(spacing: 10) {
                         Spacer(minLength: 0)
                         TeaGlass().frame(height: CGFloat(40 + m * 4))
-                        Text("\(m) min").font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
+                        Text(tr("%ld min", m)).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
                     }
                     .frame(maxWidth: .infinity)
                     .frame(height: 150)

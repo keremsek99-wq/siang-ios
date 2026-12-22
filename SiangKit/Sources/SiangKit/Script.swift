@@ -6,9 +6,9 @@ public enum ConsonantClass: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .mid: return "Middle class"
-        case .high: return "High class"
-        case .low: return "Low class"
+        case .mid: return tr("Middle class")
+        case .high: return tr("High class")
+        case .low: return tr("Low class")
         }
     }
 }
@@ -17,7 +17,8 @@ public enum ConsonantClass: String, Codable, CaseIterable, Sendable {
 public enum Tone: String, Codable, CaseIterable, Sendable {
     case mid, low, falling, high, rising
 
-    public var title: String { rawValue.capitalized }
+    /// The tone's name in the app language ("Mid", "Low", "Falling", "High", "Rising" in English).
+    public var title: String { tr(rawValue.capitalized) }
 }
 
 public enum ToneMark: String, Codable, CaseIterable, Sendable {

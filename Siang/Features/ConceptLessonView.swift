@@ -72,7 +72,7 @@ struct ConceptLessonView: View {
                     .foregroundStyle(Palette.indigo)
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
-                Text(step.title)
+                Text(tr(step.title))
                     .font(Face.display(24))
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
@@ -91,7 +91,7 @@ struct ConceptLessonView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
 
-            Button("Continue") { next() }.buttonStyle(ChunkyStyle())
+            Button(tr("Continue")) { next() }.buttonStyle(ChunkyStyle())
         }
         .onAppear {
             if let first = step.words.first?.thai ?? step.phrases.first?.thai { speech.speak(first) }
@@ -120,7 +120,7 @@ struct ConceptLessonView: View {
                         .background(Circle().fill(Palette.indigoShadow).offset(y: 4))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Play")
+                .accessibilityLabel(tr("Play"))
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 18)
@@ -144,7 +144,7 @@ struct ConceptLessonView: View {
             Spacer(minLength: 0)
 
             if let picked {
-                Button(picked == check.answer ? "Correct! Continue" : "Continue") { next() }
+                Button(tr(picked == check.answer ? "Correct! Continue" : "Continue")) { next() }
                     .buttonStyle(ChunkyStyle(fill: picked == check.answer ? Palette.jade : Palette.indigo,
                                              shadow: picked == check.answer ? Palette.jadeShadow : Palette.indigoShadow))
             }
@@ -175,7 +175,7 @@ struct ConceptLessonView: View {
                 if check.kind == .tone, check.tones.indices.contains(i) {
                     ToneGlyph(tone: check.tones[i], color: fg, lineWidth: 2.8).frame(width: 46, height: 32)
                 }
-                Text(check.options[i]).font(Face.ui(18, heavy: true)).foregroundStyle(fg)
+                Text(tr(check.options[i])).font(Face.ui(18, heavy: true)).foregroundStyle(fg)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -183,7 +183,7 @@ struct ConceptLessonView: View {
             .slab(bg, radius: 18, border: border)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(check.options[i])
+        .accessibilityLabel(tr(check.options[i]))
     }
 }
 
@@ -201,7 +201,7 @@ struct WordRow: View {
                 .frame(minWidth: 76, alignment: .leading)
             VStack(alignment: .leading, spacing: 0) {
                 if model.progress.showRomanization { Text(word.rom).font(Face.ui(17, heavy: true)).foregroundStyle(Palette.ink) }
-                Text(word.meaning).font(Face.ui(13)).foregroundStyle(Palette.muted)
+                Text(tr(word.meaning)).font(Face.ui(13)).foregroundStyle(Palette.muted)
             }
             Spacer()
             ToneGlyph(tone: word.tone).frame(width: 40, height: 28)
@@ -211,7 +211,7 @@ struct WordRow: View {
                     .background(Circle().fill(Palette.tint(word.shape.cls)))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Play \(word.rom)")
+            .accessibilityLabel(tr("Play %@", word.rom))
         }
         .padding(.horizontal, 14).padding(.vertical, 10)
         .slab(radius: 20)
@@ -231,7 +231,7 @@ struct PhraseRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(phrase.thai).font(Face.thai(26, looped: model.progress.loopedFont)).foregroundStyle(Palette.ink)
                 if model.progress.showRomanization { Text(phrase.rom).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.muted) }
-                Text(phrase.meaning).font(Face.ui(13)).foregroundStyle(Palette.muted)
+                Text(tr(phrase.meaning)).font(Face.ui(13)).foregroundStyle(Palette.muted)
             }
             Spacer()
             Button { speech.speak(phrase.thai) } label: {
@@ -240,7 +240,7 @@ struct PhraseRow: View {
                     .background(Circle().fill(Palette.indigoTint))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Play \(phrase.meaning)")
+            .accessibilityLabel(tr("Play %@", tr(phrase.meaning)))
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
         .slab(radius: 20)

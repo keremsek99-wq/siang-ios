@@ -1,0 +1,797 @@
+%@ tone
+%@ tone, like
+%@ tone, like %@. Play
+%@ tone: %@
+%@/mo
+%ld baht
+%ld min
+%ld of %ld letters learned
+%ld of %ld words learned
+%ld percent
+%ld percent of letters learned
+%ld/%ld done
+%ld/44 letters
+1 to 10
+1,000 to 20,000
+10 words, several voices
+100 to 999
+11 to 99
+12 scenes
+3 minutes, new words every day
+350+ words
+44 letters
+7 days free
+7-Eleven
+A bit softer, please.
+A fruit stall at the morning market.
+A little spicy
+A rental shop near the beach.
+A street restaurant. The server comes over.
+ATM
+Again
+All caught up
+All done for today. See you tomorrow.
+All lessons
+All unlocked
+Back
+Blunt without a particle. Try ไม่เป็นไร{p} (mâi bpen rai), no thanks.
+Can you hear the difference?
+Can you lower the price?
+Close
+Close lesson
+Close review
+Close scene
+Close to the model. Try once more.
+Close. Tap both to hear the difference.
+Closed
+Coffee shop
+Coffee, tea and how sweet
+Come, eat!
+Consonant clusters
+Continue
+Continue lesson %ld
+Correct! Continue
+Count, prices and phone numbers
+Daily goal
+Day 5
+Day 7
+Dead
+Dead, long: falling
+Dead, no mark: low
+Dead, short: high
+Delicious.
+Diphthongs
+Directions, taxis and trains
+Dishes
+Do you have a booking?
+Do you need a bag?
+Does it hurt?
+Don't want it.
+Done
+Drinks and café
+Drinks and spice
+Eat more!
+Ends in k, t, p: dead
+Ends in m, n, ng, y, w: live
+Entrance
+Every ear starts here. Ten minutes a day trains it.
+Exit
+FIVE TONES, ONE SENTENCE
+FREE
+Falling
+Family and people
+Feelings and small talk
+Female
+Finish a lesson or a word deck and its words come here.
+Food
+Friday
+Fried rice
+Friendly lines
+Getting around
+Got it
+Halfway through a Thai massage.
+Have you eaten yet?
+Have you eaten?
+Have you paid this month's rent?
+He asked how many days. Answer with a number and วัน (wan), day.
+Health and pharmacy
+Hear a price in Thai, pick the number
+Hear the 5 tones
+Hello.
+Here you are.
+High
+High class
+High class I
+High class II
+High class III
+High-class tones
+Hold to record
+Home and renting
+Hotel check-in
+How are you, and what you really mean
+How many days?
+How much is this?
+How much?
+I
+I (male)
+I don't have any.
+I don't have it.
+I don't understand
+I don't want it
+I have a fever and a sore throat.
+I have a headache.
+I live in Thailand
+I travel here often
+I'll call you back
+I'll pay tomorrow.
+I'll take it
+I'm fine
+I'm fine.
+I'm full
+I'm here
+I've eaten.
+I've paid.
+It should fall, not rise.
+It should rise, not fall.
+Just right.
+Landlord
+Leading ห and อ
+Learn %@
+Learning Thai
+Left.
+Less sweet, please.
+Lesson %ld
+Lesson %ld done!
+Lesson %ld · %ld min
+Lesson 1: %@
+Let your voice climb more.
+Let your voice drop more.
+Letter %@
+Letters
+Lifetime · %@ once
+Listen, then hold the mic and say it. Your voice draws the dotted line.
+Listen, then pick its shape. Tap ? to hear all five.
+Listen, then tap the price you heard.
+Live
+Live and dead syllables
+Live or dead?
+Live, no mark: mid
+Live, no mark: rising
+Locked
+Long aa
+Long and open: live
+Long ee, long ae
+Long ii
+Long oo, long or
+Long uu, long ue
+Long vowels
+Looped Thai
+Low
+Low class
+Low pairs I
+Low pairs II
+Low sonorants I
+Low sonorants II
+Low-class tones
+Male
+Manage
+Market
+Massage
+Microphone is off
+Mid
+Middle class
+Middle class I
+Middle class II
+Middle-class tones
+Model voice
+Monday
+Monthly
+Montho
+Motorbike rental
+My partner is Thai
+Mái dtrii: high
+Mái jàt-dtà-waa: rising
+Mái thoo
+Mái thoo: falling
+Mái thoo: high
+Mái èek
+Mái èek: falling
+Mái èek: low
+New word
+Next
+No need.
+No problem
+No smoking
+No sugar.
+No trial on this plan. Cancel anytime.
+No.
+Normal sweetness?
+Not going.
+Not paying.
+Not spicy
+Not spicy, please.
+Not yet, very hungry.
+Not yet. Any rooms free?
+Nothing due yet
+Numbers
+OK
+OK.
+Okay.
+On the way
+One fried rice, please.
+One mark, a new word
+One moment, please.
+One moment.
+One moment…
+One payment. No renewal.
+One tone drill a day
+One week.
+Open
+Order what you like, the way you like it
+Pad thai
+Papaya salad
+Partner's family
+Pharmacy
+Pitch of the model voice
+Places in town
+Plain water
+Play
+Play %@
+Play again
+Play letter name
+Play line
+Play model voice
+Play my recording
+Play the letter name again
+Play the price again
+Play the word again
+Play word
+Plays the word
+Practise this deck
+Price Ear
+Prices come fast. Try this level again.
+Prices, paying and bargaining
+Privacy Policy
+Profile
+Profile and settings
+Rare low letters
+Rare tone marks
+Reading a message
+Reading menus
+Reading rules
+Reading signs
+Renews %@
+Renews automatically until cancelled. Cancel anytime in Settings at least 24 hours before renewal.
+Rent, bills and things that break
+Restaurant
+Restore
+Review
+Rising
+Romanization
+Same sound, new tone
+Saturday
+Say a word
+Say it again, a little louder.
+Say it aloud
+Say it, see your pitch
+Say what hurts and get the right medicine
+Scene · 6 min
+Scenes
+Script
+See you tomorrow.
+Shall I heat it up?
+Sharp ear today.
+Sharp ear. Let's put it to work.
+She asked about heating it. Answer อุ่น (ùn), heat it, or ไม่ต้อง (mâi dtâwng), no need.
+She asked about your booking. Answer จองไว้แล้ว (jawng wái láew), I booked.
+She asked how sweet. Say หวานน้อย (wǎan náwy), less sweet, or ปกติ (bpòk-gà-dtì), normal.
+Shop doors
+Shopping and money
+Short a
+Short and open: dead
+Short e
+Short i
+Short u, short ue
+Short vowels
+Show answer
+Siang Lifetime
+Siang Lifetime: %@, paid once. Not a subscription, nothing renews.
+Siang Monthly
+Siang Premium Monthly: %@ per month.
+Siang Premium Yearly: %@ per year.
+Siang Premium Yearly: 7 days free, then %@ per year.
+Siang Premium starts on day 7. To cancel, open Settings, tap your name, then Subscriptions.
+Siang Yearly
+Signs
+Silent ห: high class
+Silent อ: middle class
+Slow speech off
+Slow speech on
+Sounds like a refusal. Say ยัง (yang), not yet.
+Speak Thai people understand.
+Speak: %@
+Spicy shrimp soup
+Start
+Start my free week
+Sunday
+Sunday dinner. Her mother opens the door.
+Sure, no sugar.
+Sure, not spicy.
+Sure.
+Sure. Your passport, please.
+Survival Thai
+TONE EAR
+Take this after meals.
+Talk about the people around you
+Taxi and Grab
+Terms of Use (EULA)
+Thai has 5 tones
+Thai iced tea
+Thank you
+Thank you.
+That refuses to pay. Use แล้ว (láew), already, or พรุ่งนี้ (phrûng-níi), tomorrow.
+That says you are fine. Say what hurts: ปวด... (bpùat ...), ... hurts.
+That says you are not going. Name the place: ไป ... (bpai ...).
+That says you have no passport. Hand it over with นี่ (nîi), here.
+The 5 tones
+The first 24 things to say
+The first letter sets the class
+The misses come back tomorrow.
+The purchase could not be verified.
+The same sound with a new tone is a new word. Tap each one.
+Three days.
+Three times a day.
+Three words, three tones
+Thursday
+Time and days
+To the airport.
+Today
+Today's plan
+Today, tomorrow and what time
+Toilet
+Tone Ear
+Tone Ear drill
+Tone Ear · 10 words · 3 min
+Tone Mirror
+Tone marks: mái èek and mái thoo
+Tone test score %ld out of %ld
+Tones
+Train your ear
+Trial ends
+Tuesday
+Turn on the microphone for Siang in Settings to use Tone Mirror.
+Twenty baht.
+Two hundred a day.
+Two hundred baht.
+Two sounds, one start
+Unlock
+Upgrade
+Visa office
+Wait a moment
+We remind you
+Wednesday
+What does it mean?
+What does it say?
+What would you like?
+What's wrong?
+Where is the toilet?
+Where things are and how to ask
+Where to?
+Which letter?
+Which sound?
+Which tone?
+Which word did you hear?
+Why Thai?
+Wi-Fi password
+With r
+Words
+Words come back before you forget
+Words from lessons come back here
+YOUR PLAN
+Yearly
+Yes! Only the tone is different.
+Yes, 1,200 baht a night.
+Yes, I booked.
+Yes, heat it.
+You
+You already greeted. Order with ขอ ... (khǒr ...), may I have.
+You can hear a price.
+You get into a taxi on Sukhumvit.
+You order an iced latte at a small café.
+You pay for a toastie at the counter.
+You reach the front desk with your bag.
+You speak as
+You walk into a pharmacy with a headache.
+Your first letters
+Your free week ends in 2 days
+Your landlord knocks at the start of the month.
+Your passport, please.
+Your pitch drawn over the model voice
+Your turn at the immigration desk.
+Your voice
+a little
+a small discount?
+after meals
+agreed
+air conditioner
+airport
+allergic to
+allergic to peanuts
+already
+another glass
+around here
+arrive
+aunt
+bag
+baht
+bank
+barber
+basin
+be at
+beach
+beautiful
+bed sheet
+bee
+beef
+beer
+before meals
+bell
+big
+blended
+boat
+body
+bored
+bottle
+broken
+buffalo
+burn
+bus
+busy
+buy
+café
+call an ambulance
+can I pay by transfer?
+can I try it on?
+can you lower the price?
+can you speak slowly?
+can't
+can't sleep
+can, OK
+cash
+catch
+chain
+change (money back)
+charcoal
+cheap
+cheers
+chest
+chicken
+child
+chili
+clean
+cloth
+coconut water
+coffee
+cold
+cold (weather)
+colour
+come
+condo
+contract
+corner
+cough
+cow
+crossroads
+cymbals
+day
+dead, long vowel
+dead, no mark
+dead, short vowel
+delicious
+dentist
+deposit
+diarrhoea
+dizzy
+do
+do the laundry
+doctor
+dog
+don't have
+don't like
+eat
+eat here
+egg
+eight
+elder
+electricity bill
+elephant
+eleven
+ends with %@
+exactly
+expensive
+eye
+family
+far
+father
+fierce
+fish
+five
+flag
+forest
+four
+free, not busy
+friend
+fruit juice
+fun
+giant
+glad
+glass
+go
+go back
+goad
+good
+good luck
+goodbye
+grandfather (father's side)
+grandfather (mother's side)
+grandmother (father's side)
+grandmother (mother's side)
+green
+green tea
+gym
+half
+hand
+have
+have a fever
+headache
+headdress
+hello
+help!
+hermit
+hold on
+horse
+hospital
+hot
+hotel
+hour
+house
+how are you?
+how many pills each time?
+how many?
+how much to go there?
+how much?
+how old are you?
+hundred
+hundred thousand
+hungry
+husband
+ia
+ice
+iced coffee
+if
+immigration office
+in progress
+in the afternoon
+in the evening
+in the morning
+insurance
+internet
+is it far?
+junk boat
+just looking
+key
+kite
+landlord
+late
+later
+laundry shop
+leaf
+learned
+left
+leg
+less sweet
+let's go
+letters
+lid
+like
+live, no mark
+locked
+long
+look
+love
+make a U-turn
+man
+market
+married
+massage shop
+medicine
+milk
+million
+minute
+minutes
+miss (someone)
+monkey
+month
+mosquito
+mother
+motorbike taxi
+mouse
+move out
+near
+neighbour
+new
+news
+niece, nephew, grandchild
+night
+nine
+no MSG
+no bag, thanks
+no ice
+no problem
+no running water
+no straw
+no sugar
+no, that's not it
+noodle soup
+not
+not cooling
+not spicy
+not sure
+novice monk
+now
+number
+o'clock
+older sibling
+one
+one more plate
+orange juice
+owl
+park
+partner
+pavilion
+pay by card
+pedestal
+per month
+per year
+person
+petrol station
+pharmacy
+phone number
+pier
+plain water
+plate
+police station
+polite (female)
+polite (male)
+pork
+post office
+power cut
+price
+pull
+question word
+really?
+receipt
+red
+rent
+repair
+repairman
+restaurant
+review cards
+rice
+rice field
+right
+right now
+ring
+road
+room
+room for rent
+rubbish
+sad, sorry
+salty
+scan to pay
+school
+sea
+sell
+seven
+shop
+shopping mall
+shrimp
+side street
+single
+six
+size
+skytrain
+sleepy
+small
+snake
+soda
+soldier
+son, daughter
+sore throat
+sorry, excuse me
+sour
+spicy
+station
+sticky rice
+stomach ache
+stop here
+straight on
+straw
+study
+subway
+sugar
+sweet
+sà-wàt-dii
+table
+teeth
+temple
+ten
+ten thousand
+thank you
+that one
+the bill, please
+there
+thirty
+this one
+thousand
+three
+three times a day
+ticket
+tiger
+tired
+to take away
+today
+toilet
+tomorrow
+too expensive
+tray
+tree
+turn left
+turn right
+turtle
+twenty
+twenty-one
+two
+ua
+uea
+uncle
+unwell
+up ahead
+use the meter
+vegetable
+vegetarian
+very
+very good at it
+very hot
+very tasty
+wait
+want
+water
+water bill
+week
+weekend market
+what time?
+what's your name?
+what?
+where?
+wife
+will
+woman
+wood
+words
+workplace
+wound
+year
+yes, dear
+yes, that's right
+yesterday
+you speak Thai well
+younger sibling
+zero
+อร่อย is for food. Say เบาหน่อย (bao nàwy), softer, or แรงหน่อย (raeng nàwy), harder.
+%ld days#plural
+%ld new letters#plural
+%ld words due · 3 min#plural
+%ld words go into review#plural
+%ld-day streak#plural
+Learn %ld new words#plural

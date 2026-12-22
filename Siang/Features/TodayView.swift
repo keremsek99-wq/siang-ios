@@ -33,18 +33,18 @@ struct TodayView: View {
         let l = model.progress.currentLesson
         let due = model.dueCards.count
         let s = nextScene
-        let lessonTitle = l.kind == .letters ? "Learn " + l.letters.joined(separator: " ") : l.title
+        let lessonTitle = l.kind == .letters ? tr("Learn %@", l.letters.joined(separator: " ")) : tr(l.title)
         return [
-            PlanItem(step: .lesson, title: lessonTitle, sub: "Lesson \(l.id) · \(l.minutes) min",
+            PlanItem(step: .lesson, title: lessonTitle, sub: tr("Lesson %ld · %ld min", l.id, l.minutes),
                      locked: !store.hasAccess && l.id != 1, idle: false) { lesson = l },
-            PlanItem(step: .drill, title: "Train your ear", sub: "Tone Ear · 10 words · 3 min",
+            PlanItem(step: .drill, title: tr("Train your ear"), sub: tr("Tone Ear · 10 words · 3 min"),
                      locked: !store.hasAccess && !model.freeDrillAvailable, idle: false) {
                 if !store.hasAccess { model.useFreeDrill() }
                 drill = true
             },
-            PlanItem(step: .review, title: "Review", sub: due > 0 ? "\(due) words due · 3 min" : "Words from lessons come back here",
+            PlanItem(step: .review, title: tr("Review"), sub: due > 0 ? trp("%ld words due · 3 min", due) : tr("Words from lessons come back here"),
                      locked: false, idle: due == 0) { review = true },
-            PlanItem(step: .scene, title: "Speak: \(s.title)", sub: "Scene · 6 min",
+            PlanItem(step: .scene, title: tr("Speak: %@", tr(s.title)), sub: tr("Scene · 6 min"),
                      locked: !store.hasAccess, idle: false) { scene = s },
         ]
     }
@@ -57,9 +57,9 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: 14) {
                 header
                 HStack(alignment: .lastTextBaseline) {
-                    Text("Today's plan").font(Face.display(24)).foregroundStyle(Palette.ink)
+                    Text(tr("Today's plan")).font(Face.display(24)).foregroundStyle(Palette.ink)
                     Spacer()
-                    Text("\(doneCount)/\(plan.count) done").font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
+                    Text(tr("%ld/%ld done", doneCount, plan.count)).font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
                 }
                 .padding(.top, 10)
                 VStack(spacing: 10) {
@@ -70,7 +70,7 @@ struct TodayView: View {
                 if nextIndex == nil {
                     HStack(spacing: 10) {
                         Gecko().frame(width: 44, height: 44)
-                        Text("All done for today. See you tomorrow.").font(Face.ui(15, heavy: true)).foregroundStyle(Palette.jadeShadow)
+                        Text(tr("All done for today. See you tomorrow.")).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.jadeShadow)
                     }
                     .padding(12)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -81,6 +81,7 @@ struct TodayView: View {
                     mirrorTile
                 }
                 .padding(.top, 6)
+                wordsTile
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
@@ -114,12 +115,12 @@ struct TodayView: View {
                 }
                 .frame(width: 38, height: 38)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(item.title).font(Face.display(17)).foregroundStyle(next ? Palette.cream : Palette.ink).lineLimit(1)
-                    Text(item.sub).font(Face.ui(13)).foregroundStyle(next ? Palette.lavender : Palette.muted).lineLimit(1)
+                    Text(tr(item.title)).font(Face.display(17)).foregroundStyle(next ? Palette.cream : Palette.ink).lineLimit(1)
+                    Text(tr(item.sub)).font(Face.ui(13)).foregroundStyle(next ? Palette.lavender : Palette.muted).lineLimit(1)
                 }
                 Spacer(minLength: 4)
                 if next {
-                    Text(item.locked ? "Unlock" : "Start")
+                    Text(tr(item.locked ? "Unlock" : "Start"))
                         .font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink)
                         .padding(.horizontal, 16).frame(height: 38)
                         .background(Capsule().fill(Palette.cream))
@@ -132,19 +133,19 @@ struct TodayView: View {
             .slab(next ? Palette.night : Palette.card, shadow: next ? Color(hex: 0x120F26) : Palette.creamShadow, radius: 22, depth: next ? 5 : 4)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(number). \(item.title). \(item.sub)\(done ? ". Done" : item.locked ? ". Locked" : "")")
+        .accessibilityLabel("\(number). \(tr(item.title)). \(tr(item.sub))\(done ? ". " + tr("Done") : item.locked ? ". " + tr("Locked") : "")")
     }
 
     private var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 6) {
-                    Text("สวัสดี").font(Face.thai(26, looped: looped))
-                    Text("there").font(Face.display(26))
+                    Text(tr("สวัสดี")).font(Face.thai(26, looped: looped))
+                    Text(tr("there")).font(Face.display(26))
                 }
                 .foregroundStyle(Palette.ink)
                 if model.progress.showRomanization {
-                    Text("sà-wàt-dii").font(Face.ui(13)).foregroundStyle(Palette.muted)
+                    Text(tr("sà-wàt-dii")).font(Face.ui(13)).foregroundStyle(Palette.muted)
                 }
             }
             Spacer()
@@ -155,7 +156,7 @@ struct TodayView: View {
             .padding(.leading, 4).padding(.trailing, 14)
             .frame(height: 40)
             .slab(radius: 20, depth: 3)
-            .accessibilityLabel("\(model.streak)-day streak")
+            .accessibilityLabel(trp("%ld-day streak", model.streak))
             Button { profile = true } label: {
                 Image(systemName: "person.fill")
                     .font(.system(size: 16, weight: .bold))
@@ -165,7 +166,7 @@ struct TodayView: View {
                     .background(Circle().fill(Color(hex: 0x120F26)).offset(y: 3))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Profile and settings")
+            .accessibilityLabel(tr("Profile and settings"))
         }
     }
 
@@ -173,7 +174,7 @@ struct TodayView: View {
         Button { tab = .script } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("Letters").font(Face.display(17))
+                    Text(tr("Letters")).font(Face.display(17))
                     Spacer()
                     Text("\(model.progress.learnedLetters.count)/44").font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
                 }
@@ -194,11 +195,32 @@ struct TodayView: View {
         .buttonStyle(.plain)
     }
 
+    private var wordsTile: some View {
+        let learned = Decks.all.reduce(0) { $0 + model.progress.learned(in: $1) }
+        return Button { tab = .words } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "rectangle.stack.fill")
+                    .font(.system(size: 20, weight: .bold)).foregroundStyle(Palette.indigo)
+                    .frame(width: 46, height: 46)
+                    .background(Circle().fill(Palette.indigoTint))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(tr("Words")).font(Face.display(17)).foregroundStyle(Palette.ink)
+                    Text(tr("%ld of %ld words learned", learned, Decks.itemCount)).font(Face.ui(13)).foregroundStyle(Palette.muted)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .heavy)).foregroundStyle(Palette.muted)
+            }
+            .padding(14)
+            .slab()
+        }
+        .buttonStyle(.plain)
+    }
+
     private var mirrorTile: some View {
         Button { tab = .tones } label: {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Tone Mirror").font(Face.display(17)).foregroundStyle(Palette.ink)
-                Text("Say it, see your pitch").font(Face.ui(13)).foregroundStyle(Palette.muted)
+                Text(tr("Tone Mirror")).font(Face.display(17)).foregroundStyle(Palette.ink)
+                Text(tr("Say it, see your pitch")).font(Face.ui(13)).foregroundStyle(Palette.muted)
                 ZStack {
                     ToneGlyph(tone: .rising, color: Palette.indigo, guide: .clear, lineWidth: 3)
                     ToneGlyph(tone: .rising, color: Palette.saffronShadow, guide: .clear, lineWidth: 2).offset(y: 3).opacity(0.7)

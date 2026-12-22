@@ -37,10 +37,10 @@ public struct ConceptCheck: Identifiable, Hashable, Sendable {
 
     public var prompt: String {
         switch kind {
-        case .tone: return "Which tone?"
-        case .sound: return "Which sound?"
-        case .liveDead: return "Live or dead?"
-        case .meaning: return "What does it say?"
+        case .tone: return tr("Which tone?")
+        case .sound: return tr("Which sound?")
+        case .liveDead: return tr("Live or dead?")
+        case .meaning: return tr("What does it say?")
         }
     }
 

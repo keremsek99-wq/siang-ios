@@ -102,7 +102,7 @@ struct ToneGlyph: View {
             ctx.stroke(Self.path(tone, in: r), with: .color(color), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
         }
         .aspectRatio(28 / 20, contentMode: .fit)
-        .accessibilityLabel("\(tone.title) tone")
+        .accessibilityLabel(tr("%@ tone", tone.title))
     }
 }
 
@@ -173,6 +173,6 @@ struct LetterTile: View {
             }
             .background(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
                 .fill(state == .locked ? .clear : Palette.shadow(cls)).offset(y: 3))
-            .accessibilityLabel("\(letter), \(cls.title), \(state == .done ? "learned" : state == .current ? "in progress" : "locked")")
+            .accessibilityLabel("\(letter), \(cls.title), \(tr(state == .done ? "learned" : state == .current ? "in progress" : "locked"))")
     }
 }

@@ -32,6 +32,13 @@ jobs:
       - name: Unit tests
         run: swift test --package-path SiangKit
 
+      - name: Check translations
+        run: |
+          set -euo pipefail
+          python3 scripts/l10n.py build
+          git diff --exit-code -- SiangKit/Sources/SiangKit/Resources/l10n || { echo "::error::Run scripts/l10n.py build and commit the JSON tables."; exit 1; }
+          python3 scripts/l10n.py check
+
       - name: Install XcodeGen
         run: brew install xcodegen
 

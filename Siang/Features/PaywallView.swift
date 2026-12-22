@@ -49,7 +49,7 @@ struct PaywallView: View {
         HStack {
             RoundIconButton(systemName: "xmark", size: 36, fill: Palette.nightCard, shadow: Palette.nightShadow, tint: Palette.lavender, label: "Close") { close() }
             Spacer()
-            Button("Restore") { Task { await store.restore(); if store.hasAccess { close() } } }
+            Button(tr("Restore")) { Task { await store.restore(); if store.hasAccess { close() } } }
                 .font(Face.ui(14)).foregroundStyle(Palette.lavender)
                 .frame(minHeight: 44)
         }
@@ -66,7 +66,7 @@ struct PaywallView: View {
                 if showsScore, model.progress.placementScore != nil {
                     VStack(spacing: 0) {
                         Text("\(score)/\(ToneIntro.pairs.count)").font(Face.display(26))
-                        Text("TONE EAR").font(Face.ui(11, heavy: true)).tracking(0.4)
+                        Text(tr("TONE EAR")).font(Face.ui(11, heavy: true)).tracking(0.4)
                     }
                     .foregroundStyle(Palette.ink)
                     .frame(width: 86, height: 86)
@@ -74,10 +74,10 @@ struct PaywallView: View {
                     .overlay(Circle().strokeBorder(Palette.saffronLight, lineWidth: 6))
                     .background(Circle().fill(Palette.saffronShadow).offset(y: 5))
                     .padding(.bottom, 16)
-                    .accessibilityLabel("Tone test score \(score) out of \(ToneIntro.pairs.count)")
+                    .accessibilityLabel(tr("Tone test score %ld out of %ld", score, ToneIntro.pairs.count))
                 }
             }
-            Text("Speak Thai people understand.")
+            Text(tr("Speak Thai people understand."))
                 .font(Face.display(31))
                 .foregroundStyle(Palette.cream)
                 .fixedSize(horizontal: false, vertical: true)
@@ -88,14 +88,16 @@ struct PaywallView: View {
     private var sheet: some View {
         VStack(spacing: 16) {
             HStack(spacing: 10) {
-                benefit("44 letters") {
+                benefit(tr("44 letters")) {
                     ZStack {
                         RoundedRectangle(cornerRadius: 7).fill(Palette.indigo).frame(width: 22, height: 22).rotationEffect(.degrees(-8)).offset(x: -6, y: -2)
                         RoundedRectangle(cornerRadius: 7).fill(Palette.saffron).frame(width: 22, height: 22).rotationEffect(.degrees(7)).offset(x: 6, y: 3)
                     }
                 }
-                benefit("5 tones") { ToneGlyph(tone: .rising, color: Palette.indigo, lineWidth: 3).frame(width: 46, height: 34) }
-                benefit("Real scenes") {
+                benefit(tr("350+ words")) {
+                    Image(systemName: "rectangle.stack.fill").font(.system(size: 26)).foregroundStyle(Palette.indigo)
+                }
+                benefit(tr("12 scenes")) {
                     Image(systemName: "bubble.left.and.bubble.right.fill").font(.system(size: 26)).foregroundStyle(Palette.jade)
                 }
             }
@@ -103,20 +105,20 @@ struct PaywallView: View {
             if plan == .yearly && store.trialEligible {
                 timeline
             } else {
-                Text(plan == .lifetime ? "One payment. No renewal." : "No trial on this plan. Cancel anytime.")
+                Text(tr(plan == .lifetime ? "One payment. No renewal." : "No trial on this plan. Cancel anytime."))
                     .font(Face.ui(14)).foregroundStyle(Palette.muted)
                     .frame(height: 64)
             }
 
             HStack(spacing: 12) {
-                planCard(.yearly, title: "Yearly", price: yearlyPrice, sub: "per year", badge: store.trialEligible ? "7 days free" : nil)
-                planCard(.monthly, title: "Monthly", price: monthlyPrice, sub: "per month", badge: nil)
+                planCard(.yearly, title: tr("Yearly"), price: yearlyPrice, sub: tr("per year"), badge: store.trialEligible ? tr("7 days free") : nil)
+                planCard(.monthly, title: tr("Monthly"), price: monthlyPrice, sub: tr("per month"), badge: nil)
             }
 
             Button { plan = .lifetime } label: {
                 HStack(spacing: 8) {
                     Image(systemName: plan == .lifetime ? "checkmark.circle.fill" : "circle")
-                    Text("Lifetime · \(lifetimePrice) once")
+                    Text(tr("Lifetime · %@ once", lifetimePrice))
                 }
                 .font(Face.ui(15, heavy: true))
                 .foregroundStyle(plan == .lifetime ? Palette.indigo : Palette.muted)
@@ -134,7 +136,7 @@ struct PaywallView: View {
 
     private var purchaseBar: some View {
         VStack(spacing: 8) {
-            Button(busy ? "One moment…" : (plan == .yearly && store.trialEligible ? "Start my free week" : "Continue")) {
+            Button(tr(busy ? "One moment…" : (plan == .yearly && store.trialEligible ? "Start my free week" : "Continue"))) {
                 Task {
                     busy = true
                     if await store.buy(plan) { close() }
@@ -152,8 +154,8 @@ struct PaywallView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 16) {
-                Link("Terms of Use (EULA)", destination: Legal.terms)
-                Link("Privacy Policy", destination: Legal.privacy)
+                Link(tr("Terms of Use (EULA)"), destination: Legal.terms)
+                Link(tr("Privacy Policy"), destination: Legal.privacy)
             }
             .font(Face.ui(13, heavy: true))
             .foregroundStyle(Palette.indigo)
@@ -174,23 +176,23 @@ struct PaywallView: View {
 
     /// What the selected plan costs, how long it runs and how it renews.
     private var disclosure: String {
-        let renew = "Renews automatically until cancelled. Cancel anytime in Settings at least 24 hours before renewal."
+        let renew = tr("Renews automatically until cancelled. Cancel anytime in Settings at least 24 hours before renewal.")
         switch plan {
         case .yearly where store.trialEligible:
-            return "Siang Premium Yearly: 7 days free, then \(yearlyPrice) per year. " + renew
+            return tr("Siang Premium Yearly: 7 days free, then %@ per year.", yearlyPrice) + " " + renew
         case .yearly:
-            return "Siang Premium Yearly: \(yearlyPrice) per year. " + renew
+            return tr("Siang Premium Yearly: %@ per year.", yearlyPrice) + " " + renew
         case .monthly:
-            return "Siang Premium Monthly: \(monthlyPrice) per month. " + renew
+            return tr("Siang Premium Monthly: %@ per month.", monthlyPrice) + " " + renew
         case .lifetime:
-            return "Siang Lifetime: \(lifetimePrice), paid once. Not a subscription, nothing renews."
+            return tr("Siang Lifetime: %@, paid once. Not a subscription, nothing renews.", lifetimePrice)
         }
     }
 
     private func benefit<I: View>(_ title: String, @ViewBuilder icon: () -> I) -> some View {
         VStack(spacing: 6) {
             icon().frame(height: 40)
-            Text(title).font(Face.ui(13, heavy: true)).foregroundStyle(Palette.ink)
+            Text(tr(title)).font(Face.ui(13, heavy: true)).foregroundStyle(Palette.ink)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
@@ -199,9 +201,9 @@ struct PaywallView: View {
 
     private var timeline: some View {
         HStack(alignment: .top, spacing: 0) {
-            step("Today", "All unlocked", state: 2)
-            step("Day 5", "We remind you", state: 1)
-            step("Day 7", "Trial ends", state: 0)
+            step(tr("Today"), tr("All unlocked"), state: 2)
+            step(tr("Day 5"), tr("We remind you"), state: 1)
+            step(tr("Day 7"), tr("Trial ends"), state: 0)
         }
         .background(alignment: .top) {
             GeometryReader { g in
@@ -224,8 +226,8 @@ struct PaywallView: View {
                 if state == 2 { Image(systemName: "checkmark").font(.system(size: 11, weight: .black)).foregroundStyle(.white) }
                 if state == 1 { Image(systemName: "bell.fill").font(.system(size: 11, weight: .bold)).foregroundStyle(Palette.indigo) }
             }
-            Text(title).font(Face.ui(13, heavy: true)).foregroundStyle(Palette.ink)
-            Text(sub).font(Face.ui(12)).foregroundStyle(Palette.muted)
+            Text(tr(title)).font(Face.ui(13, heavy: true)).foregroundStyle(Palette.ink)
+            Text(tr(sub)).font(Face.ui(12)).foregroundStyle(Palette.muted)
         }
         .frame(maxWidth: .infinity)
     }
@@ -234,7 +236,7 @@ struct PaywallView: View {
         let on = plan == p
         return Button { plan = p } label: {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
+                Text(tr(title)).font(Face.ui(14, heavy: true)).foregroundStyle(Palette.muted)
                 Text(price).font(Face.display(24)).foregroundStyle(Palette.ink)
                 Text(p == .yearly ? "\(sub) · \(perMonth)" : sub).font(Face.ui(12)).foregroundStyle(Palette.muted)
                     .lineLimit(1).minimumScaleFactor(0.8)
@@ -244,7 +246,7 @@ struct PaywallView: View {
             .slab(on ? Palette.indigoTint : Palette.card, shadow: on ? Palette.indigo : Palette.creamShadow, radius: 20, border: on ? Palette.indigo : nil)
             .overlay(alignment: .topTrailing) {
                 if let badge {
-                    Text(badge).font(Face.ui(12, heavy: true)).foregroundStyle(Palette.ink)
+                    Text(tr(badge)).font(Face.ui(12, heavy: true)).foregroundStyle(Palette.ink)
                         .padding(.horizontal, 9).padding(.vertical, 3)
                         .background(Capsule().fill(Palette.coral))
                         .offset(x: -12, y: -12)
@@ -256,9 +258,9 @@ struct PaywallView: View {
     }
 
     private var perMonth: String {
-        guard let p = store.products[.yearly] else { return "$5.00/mo" }
+        guard let p = store.products[.yearly] else { return tr("%@/mo", "$5.00") }
         let monthly = p.price / 12
-        return "\(monthly.formatted(p.priceFormatStyle))/mo"
+        return tr("%@/mo", monthly.formatted(p.priceFormatStyle))
     }
 }
 

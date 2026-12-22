@@ -71,7 +71,7 @@ struct LessonFlow: View {
         let total = lesson.letters.count + questions.count
         return VStack(spacing: 22) {
             topBar(Double(lesson.letters.count + checkIndex + 1) / Double(total + 1))
-            Text("Which letter?").font(Face.display(28)).foregroundStyle(Palette.ink)
+            Text(tr("Which letter?")).font(Face.display(28)).foregroundStyle(Palette.ink)
             Button { sayName(q.letter) } label: {
                 Image(systemName: "speaker.wave.2.fill")
                     .font(.system(size: 34, weight: .bold)).foregroundStyle(.white)
@@ -80,7 +80,7 @@ struct LessonFlow: View {
                     .background(Circle().fill(Palette.indigoShadow).offset(y: 6))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Play the letter name again")
+            .accessibilityLabel(tr("Play the letter name again"))
             HStack(spacing: 12) {
                 ForEach(q.options.indices, id: \.self) { i in
                     letterOption(q, i)
@@ -88,7 +88,7 @@ struct LessonFlow: View {
             }
             Group {
                 if checkPick != nil, let c = ThaiScript.consonant(q.letter) {
-                    Text("\(c.letter) \(c.keyWord) · \(model.progress.showRomanization ? c.name + " · " : "")\(c.meaning)")
+                    Text("\(c.letter) \(c.keyWord) · \(model.progress.showRomanization ? c.name + " · " : "")\(tr(c.meaning))")
                         .font(Face.ui(16, heavy: true)).foregroundStyle(Palette.muted)
                 } else {
                     Color.clear
@@ -97,7 +97,7 @@ struct LessonFlow: View {
             .frame(height: 24)
             Spacer(minLength: 0)
             if let checkPick {
-                Button(checkPick == q.answer ? "Correct! Continue" : "Continue") { nextCheck() }
+                Button(tr(checkPick == q.answer ? "Correct! Continue" : "Continue")) { nextCheck() }
                     .buttonStyle(ChunkyStyle(fill: checkPick == q.answer ? Palette.jade : Palette.indigo,
                                              shadow: checkPick == q.answer ? Palette.jadeShadow : Palette.indigoShadow))
             }
@@ -130,7 +130,7 @@ struct LessonFlow: View {
                 .slab(bg, radius: 24, border: border)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Letter \(letter)")
+        .accessibilityLabel(tr("Letter %@", letter))
     }
 
     private func topBar(_ value: Double) -> some View {
@@ -148,11 +148,11 @@ struct LessonFlow: View {
                 Text(c.letter)
                     .font(Face.thai(150, looped: looped))
                     .foregroundStyle(Palette.text(c.cls))
-                    .accessibilityLabel("Letter \(c.letter)")
+                    .accessibilityLabel(tr("Letter %@", c.letter))
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text("\(c.letter) \(c.keyWord)").font(Face.thai(22, looped: looped)).foregroundStyle(Palette.ink)
-                        Text("\(model.progress.showRomanization ? c.name + " · " : "")\(c.meaning)").font(Face.ui(15, heavy: true)).foregroundStyle(Palette.muted)
+                        Text("\(model.progress.showRomanization ? c.name + " · " : "")\(tr(c.meaning))").font(Face.ui(15, heavy: true)).foregroundStyle(Palette.muted)
                     }
                     Button { speech.speak("\(c.letter) \(c.keyWord)") } label: {
                         Image(systemName: "play.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(Palette.ink)
@@ -161,7 +161,7 @@ struct LessonFlow: View {
                             .background(Circle().fill(Palette.shadow(c.cls)).offset(y: 4))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Play letter name")
+                    .accessibilityLabel(tr("Play letter name"))
                 }
                 Text("\(c.cls.title) · \(c.initial)")
                     .font(Face.ui(13, heavy: true))
@@ -180,7 +180,7 @@ struct LessonFlow: View {
                 ForEach(Array(words)) { w in WordRow(word: w) }
             }
             Spacer(minLength: 0)
-            Button("Continue") { advance() }.buttonStyle(ChunkyStyle())
+            Button(tr("Continue")) { advance() }.buttonStyle(ChunkyStyle())
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
@@ -244,8 +244,8 @@ struct LessonCompleteView: View {
                 }
                 .padding(.top, 12)
                 VStack(spacing: 4) {
-                    Text("Lesson \(lesson.id) done!").font(Face.display(34)).foregroundStyle(Palette.cream)
-                    Text(lesson.letters.isEmpty ? lesson.title : "\(lesson.letters.count) new letters").font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                    Text(tr("Lesson %ld done!", lesson.id)).font(Face.display(34)).foregroundStyle(Palette.cream)
+                    Text(lesson.letters.isEmpty ? tr(lesson.title) : trp("%ld new letters", lesson.letters.count)).font(Face.ui(15)).foregroundStyle(Palette.lavender)
                 }
                 HStack(spacing: 12) {
                     ForEach(lesson.letters.prefix(5), id: \.self) { l in
@@ -254,15 +254,15 @@ struct LessonCompleteView: View {
                 }
                 HStack(spacing: 10) {
                     if lesson.letters.isEmpty {
-                        stat("+\(Concepts.lesson(lesson.id)?.itemCount ?? 0)", "words", Palette.saffronLight)
+                        stat("+\(Concepts.lesson(lesson.id)?.itemCount ?? 0)", tr("words"), Palette.saffronLight)
                     } else {
-                        stat("+\(lesson.letters.count)", "letters", Palette.saffronLight)
+                        stat("+\(lesson.letters.count)", tr("letters"), Palette.saffronLight)
                     }
-                    stat("\(model.progress.cards.count)", "review cards", Palette.jadeLight)
-                    stat("\(lesson.minutes)", "minutes", Palette.indigoLight)
+                    stat("\(model.progress.cards.count)", tr("review cards"), Palette.jadeLight)
+                    stat("\(lesson.minutes)", tr("minutes"), Palette.indigoLight)
                 }
                 HStack {
-                    Text("\(model.streak) days").font(Face.ui(14, heavy: true)).foregroundStyle(Palette.cream)
+                    Text(trp("%ld days", model.streak)).font(Face.ui(14, heavy: true)).foregroundStyle(Palette.cream)
                     Spacer()
                     ForEach(Array(model.week.enumerated()), id: \.offset) { _, d in
                         Text(d.label).font(Face.ui(12, heavy: true))
@@ -274,7 +274,7 @@ struct LessonCompleteView: View {
                 .padding(12)
                 .background(RoundedRectangle(cornerRadius: 20).fill(Palette.nightCard))
                 Spacer(minLength: 12)
-                Button("Continue") { close() }
+                Button(tr("Continue")) { close() }
                     .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
             }
             .padding(20)
@@ -285,7 +285,7 @@ struct LessonCompleteView: View {
     private func stat(_ big: String, _ small: String, _ color: Color) -> some View {
         VStack(spacing: 2) {
             Text(big).font(Face.display(26)).foregroundStyle(color)
-            Text(small).font(Face.ui(13)).foregroundStyle(Palette.lavender)
+            Text(tr(small)).font(Face.ui(13)).foregroundStyle(Palette.lavender)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)

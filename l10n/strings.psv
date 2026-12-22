@@ -1,0 +1,836 @@
+# Siang translations. One row per English key:  en | de | fr | es | ru | ja | ko | zh-Hans
+# Plural rows: "key#one" (and #few, #many for Russian). An optional second cell "=..." gives the English form.
+# "-" leaves a language out (it then uses the base row). Run: python3 scripts/l10n.py build && python3 scripts/l10n.py check
+#
+# ── Formats and counts
+%@ tone | Ton: %@ | Ton %@ | Tono %@ | Тон: %@ | %@ | %@ 성조 | %@
+%@ tone, like | Ton: %@, wie in | Ton %@, comme dans | Tono %@, como en | Тон: %@, как в | %@。例: | %@ 성조, 예: | %@,例如
+%@ tone, like %@. Play | Ton: %@, wie in „%@“. Abspielen | Ton %@, comme dans « %@ ». Écouter | Tono %@, como en «%@». Reproducir | Тон: %@, как в «%@». Воспроизвести | %@、例:%@。再生 | %@ 성조, 예: %@. 재생 | %@,例如“%@”。播放
+%@ tone: %@ | Ton %@: %@ | Ton %@ : %@ | Tono %@: %@ | Тон %@: %@ | %@:%@ | %@ 성조: %@ | %@:%@
+%@/mo | %@/Monat | %@/mois | %@/mes | %@/мес. | %@/月 | 월 %@ | %@/月
+%ld baht | %ld Baht | %ld bahts | %ld bahts | %ld бат | %ldバーツ | %ld바트 | %ld泰铢
+%ld min | %ld Min. | %ld min | %ld min | %ld мин | %ld分 | %ld분 | %ld分钟
+%ld of %ld words learned | %ld von %ld Wörtern gelernt | %ld mots appris sur %ld | %ld de %ld palabras aprendidas | Выучено слов: %ld из %ld | %ld / %ld 語を習得 | %ld / %ld 단어 학습 | 已学 %ld / %ld 个单词
+%ld percent | %ld Prozent | %ld pour cent | %ld por ciento | %ld процентов | %ldパーセント | %ld퍼센트 | 百分之%ld
+%ld percent of letters learned | %ld Prozent der Buchstaben gelernt | %ld pour cent des lettres apprises | %ld por ciento de las letras aprendidas | Выучено %ld процентов букв | 文字の%ldパーセントを習得 | 글자의 %ld퍼센트 학습 | 已学会百分之%ld的字母
+%ld/%ld done | %ld/%ld erledigt | %ld/%ld fait | %ld/%ld hecho | Готово: %ld/%ld | %ld/%ld 完了 | %ld/%ld 완료 | 已完成 %ld/%ld
+%ld/44 letters | %ld/44 Buchstaben | %ld/44 lettres | %ld/44 letras | Буквы: %ld/44 | %ld/44 文字 | %ld/44 글자 | %ld/44 个字母
+1 to 10 | 1 bis 10 | 1 à 10 | 1 a 10 | 1–10 | 1〜10 | 1~10 | 1–10
+11 to 99 | 11 bis 99 | 11 à 99 | 11 a 99 | 11–99 | 11〜99 | 11~99 | 11–99
+100 to 999 | 100 bis 999 | 100 à 999 | 100 a 999 | 100–999 | 100〜999 | 100~999 | 100–999
+1,000 to 20,000 | 1.000 bis 20.000 | 1 000 à 20 000 | 1000 a 20 000 | 1000–20 000 | 1,000〜20,000 | 1,000~20,000 | 1,000–20,000
+10 words, several voices | 10 Wörter, mehrere Stimmen | 10 mots, plusieurs voix | 10 palabras, varias voces | 10 слов, разные голоса | 10語、複数の声 | 10단어, 여러 목소리 | 10个词,多种声音
+12 scenes | 12 Szenen | 12 scènes | 12 escenas | 12 сцен | 12のシーン | 12개 장면 | 12个场景
+3 minutes, new words every day | 3 Minuten, jeden Tag neue Wörter | 3 minutes, de nouveaux mots chaque jour | 3 minutos, palabras nuevas cada día | 3 минуты, каждый день новые слова | 3分、毎日新しい単語 | 3분, 매일 새로운 단어 | 3分钟,每天新单词
+350+ words | 350+ Wörter | 350+ mots | 350+ palabras | 350+ слов | 350語以上 | 350+ 단어 | 350+ 单词
+44 letters | 44 Buchstaben | 44 lettres | 44 letras | 44 буквы | 44文字 | 44 글자 | 44个字母
+7 days free | 7 Tage gratis | 7 jours offerts | 7 días gratis | 7 дней бесплатно | 7日間無料 | 7일 무료 | 免费7天
+#
+# ── Plurals
+%ld days | %ld Tage | %ld jours | %ld días | %ld дней | %ld日 | %ld일 | %ld天
+%ld days#one | =%ld day | %ld Tag | %ld jour | %ld día | %ld день | - | - | -
+%ld days#few | - | - | - | %ld дня | - | - | -
+%ld days#many | - | - | - | %ld дней | - | - | -
+%ld new letters | %ld neue Buchstaben | %ld nouvelles lettres | %ld letras nuevas | %ld новых букв | 新しい文字 %ld | 새 글자 %ld개 | %ld个新字母
+%ld new letters#one | =%ld new letter | %ld neuer Buchstabe | %ld nouvelle lettre | %ld letra nueva | %ld новая буква | - | - | -
+%ld new letters#few | - | - | - | %ld новые буквы | - | - | -
+%ld new letters#many | - | - | - | %ld новых букв | - | - | -
+%ld words due · 3 min | %ld Wörter fällig · 3 Min. | %ld mots à revoir · 3 min | %ld palabras pendientes · 3 min | %ld слов к повторению · 3 мин | 復習 %ld語 · 3分 | 복습할 단어 %ld개 · 3분 | %ld个词待复习 · 3分钟
+%ld words due · 3 min#one | =%ld word due · 3 min | %ld Wort fällig · 3 Min. | %ld mot à revoir · 3 min | %ld palabra pendiente · 3 min | %ld слово к повторению · 3 мин | - | - | -
+%ld words due · 3 min#few | - | - | - | %ld слова к повторению · 3 мин | - | - | -
+%ld words due · 3 min#many | - | - | - | %ld слов к повторению · 3 мин | - | - | -
+%ld words go into review | %ld Wörter kommen in die Wiederholung | %ld mots passent en révision | %ld palabras pasan al repaso | %ld слов уходят в повторение | %ld語が復習に入ります | 단어 %ld개가 복습에 추가됩니다 | %ld个词进入复习
+%ld words go into review#one | =%ld word goes into review | %ld Wort kommt in die Wiederholung | %ld mot passe en révision | %ld palabra pasa al repaso | %ld слово уходит в повторение | - | - | -
+%ld words go into review#few | - | - | - | %ld слова уходят в повторение | - | - | -
+%ld words go into review#many | - | - | - | %ld слов уходят в повторение | - | - | -
+%ld-day streak | %ld Tage in Folge | %ld jours d'affilée | %ld días seguidos | %ld дней подряд | %ld日連続 | %ld일 연속 | 连续%ld天
+%ld-day streak#one | =%ld-day streak | %ld Tag in Folge | %ld jour d'affilée | %ld día seguido | %ld день подряд | - | - | -
+%ld-day streak#few | - | - | - | %ld дня подряд | - | - | -
+%ld-day streak#many | - | - | - | %ld дней подряд | - | - | -
+Learn %ld new words | %ld neue Wörter lernen | Apprendre %ld nouveaux mots | Aprender %ld palabras nuevas | Выучить %ld новых слов | 新しい単語を%ld語学ぶ | 새 단어 %ld개 배우기 | 学习%ld个新单词
+Learn %ld new words#one | =Learn %ld new word | %ld neues Wort lernen | Apprendre %ld nouveau mot | Aprender %ld palabra nueva | Выучить %ld новое слово | - | - | -
+Learn %ld new words#few | - | - | - | Выучить %ld новых слова | - | - | -
+Learn %ld new words#many | - | - | - | Выучить %ld новых слов | - | - | -
+#
+# ── App UI
+7-Eleven | 7-Eleven | 7-Eleven | 7-Eleven | 7-Eleven | セブン-イレブン | 세븐일레븐 | 7-Eleven
+Again | Nochmal | Encore | Otra vez | Ещё раз | もう一度 | 다시 | 再来
+All caught up | Alles erledigt | Tout est à jour | Todo al día | Всё повторено | すべて完了 | 모두 완료 | 全部完成
+All done for today. See you tomorrow. | Für heute alles erledigt. Bis morgen. | Tout est fait pour aujourd'hui. À demain. | Todo listo por hoy. Hasta mañana. | На сегодня всё. До завтра. | 今日はすべて完了。また明日。 | 오늘은 모두 끝났어요. 내일 만나요. | 今天全部完成。明天见。
+All lessons | Alle Lektionen | Toutes les leçons | Todas las lecciones | Все уроки | すべてのレッスン | 모든 레슨 | 全部课程
+All unlocked | Alles freigeschaltet | Tout débloqué | Todo desbloqueado | Всё открыто | すべて解放 | 모두 잠금 해제 | 全部解锁
+Back | Zurück | Retour | Atrás | Назад | 戻る | 뒤로 | 返回
+Can you hear the difference? | Hörst du den Unterschied? | Entends-tu la différence ? | ¿Oyes la diferencia? | Слышишь разницу? | 違いが聞こえますか? | 차이가 들리나요? | 你听得出区别吗?
+Close | Schließen | Fermer | Cerrar | Закрыть | 閉じる | 닫기 | 关闭
+Close lesson | Lektion schließen | Fermer la leçon | Cerrar lección | Закрыть урок | レッスンを閉じる | 레슨 닫기 | 关闭课程
+Close review | Wiederholung schließen | Fermer la révision | Cerrar repaso | Закрыть повторение | 復習を閉じる | 복습 닫기 | 关闭复习
+Close scene | Szene schließen | Fermer la scène | Cerrar escena | Закрыть сцену | シーンを閉じる | 장면 닫기 | 关闭场景
+Close to the model. Try once more. | Nah am Vorbild. Noch einmal. | Proche du modèle. Encore une fois. | Cerca del modelo. Una vez más. | Близко к образцу. Ещё раз. | お手本に近いです。もう一度。 | 거의 비슷해요. 한 번 더. | 很接近示范了。再来一次。
+Close. Tap both to hear the difference. | Knapp. Tippe beide an, um den Unterschied zu hören. | Presque. Touche les deux pour entendre la différence. | Casi. Toca las dos para oír la diferencia. | Почти. Нажми на оба, чтобы услышать разницу. | 惜しい。両方をタップして違いを聞いて。 | 아까워요. 둘 다 눌러 차이를 들어 보세요. | 差一点。点两个听听区别。
+Continue | Weiter | Continuer | Continuar | Далее | 続ける | 계속 | 继续
+Continue lesson %ld | Lektion %ld fortsetzen | Continuer la leçon %ld | Continuar la lección %ld | Продолжить урок %ld | レッスン%ldを続ける | 레슨 %ld 계속 | 继续第%ld课
+Correct! Continue | Richtig! Weiter | Correct ! Continuer | ¡Correcto! Continuar | Верно! Далее | 正解!続ける | 정답! 계속 | 答对了!继续
+Daily goal | Tagesziel | Objectif quotidien | Meta diaria | Цель на день | 1日の目標 | 하루 목표 | 每日目标
+Day 5 | Tag 5 | Jour 5 | Día 5 | День 5 | 5日目 | 5일째 | 第5天
+Day 7 | Tag 7 | Jour 7 | Día 7 | День 7 | 7日目 | 7일째 | 第7天
+Done | Fertig | Terminé | Listo | Готово | 完了 | 완료 | 完成
+FIVE TONES, ONE SENTENCE | FÜNF TÖNE, EIN SATZ | CINQ TONS, UNE PHRASE | CINCO TONOS, UNA FRASE | ПЯТЬ ТОНОВ, ОДНА ФРАЗА | 5つの声調、1つの文 | 다섯 성조, 한 문장 | 五个声调,一句话
+FREE | GRATIS | GRATUIT | GRATIS | БЕСПЛАТНО | 無料 | 무료 | 免费
+Female | Weiblich | Femme | Mujer | Женский | 女性 | 여성 | 女声
+Finish a lesson or a word deck and its words come here. | Schließe eine Lektion oder ein Wortdeck ab, dann landen die Wörter hier. | Termine une leçon ou un paquet de mots : ses mots arrivent ici. | Termina una lección o un mazo de palabras y sus palabras vendrán aquí. | Пройди урок или набор слов, и слова появятся здесь. | レッスンか単語デッキを終えると、ここに単語が来ます。 | 레슨이나 단어 덱을 끝내면 단어가 여기로 와요. | 完成一课或一组单词,单词就会出现在这里。
+Got it | Gewusst | Je sais | Lo sé | Помню | 覚えた | 알아요 | 记住了
+Hear a price in Thai, pick the number | Höre einen Preis auf Thai, wähle die Zahl | Écoute un prix en thaï, choisis le nombre | Escucha un precio en tailandés y elige el número | Услышь цену на тайском, выбери число | タイ語の値段を聞いて数字を選ぶ | 태국어 가격을 듣고 숫자를 고르세요 | 听泰语价格,选出数字
+Hear the 5 tones | Hör die 5 Töne | Écoute les 5 tons | Escucha los 5 tonos | Послушай 5 тонов | 5つの声調を聞く | 5개 성조 듣기 | 听5个声调
+Hold to record | Zum Aufnehmen halten | Maintiens pour enregistrer | Mantén pulsado para grabar | Удерживай для записи | 長押しで録音 | 길게 눌러 녹음 | 按住录音
+How much? | Wie viel? | Combien ? | ¿Cuánto? | Сколько? | いくら? | 얼마예요? | 多少钱?
+Learn %@ | Lerne %@ | Apprends %@ | Aprende %@ | Учим %@ | %@ を学ぶ | %@ 배우기 | 学习 %@
+Learning Thai | Lerne Thai | J'apprends le thaï | Aprendiendo tailandés | Учу тайский | タイ語学習中 | 태국어 공부 중 | 正在学泰语
+Lesson %ld done! | Lektion %ld geschafft! | Leçon %ld terminée ! | ¡Lección %ld completada! | Урок %ld пройден! | レッスン%ld完了! | 레슨 %ld 완료! | 第%ld课完成!
+Lesson %ld · %ld min | Lektion %ld · %ld Min. | Leçon %ld · %ld min | Lección %ld · %ld min | Урок %ld · %ld мин | レッスン%ld · %ld分 | 레슨 %ld · %ld분 | 第%ld课 · %ld分钟
+Lesson 1: %@ | Lektion 1: %@ | Leçon 1 : %@ | Lección 1: %@ | Урок 1: %@ | レッスン1:%@ | 레슨 1: %@ | 第1课:%@
+Let your voice climb more. | Lass die Stimme mehr steigen. | Fais monter davantage ta voix. | Deja que tu voz suba más. | Подними голос сильнее. | もっと声を上げて。 | 목소리를 더 올려 보세요. | 让声音再升高一些。
+Let your voice drop more. | Lass die Stimme mehr fallen. | Fais descendre davantage ta voix. | Deja que tu voz baje más. | Опусти голос сильнее. | もっと声を下げて。 | 목소리를 더 내려 보세요. | 让声音再降低一些。
+Letter %@ | Buchstabe %@ | Lettre %@ | Letra %@ | Буква %@ | 文字 %@ | 글자 %@ | 字母 %@
+Letters | Buchstaben | Lettres | Letras | Буквы | 文字 | 글자 | 字母
+Lifetime · %@ once | Lebenslang · einmalig %@ | À vie · %@ une seule fois | De por vida · %@ una vez | Навсегда · %@ один раз | 買い切り · %@ | 평생 · %@ 한 번 결제 | 终身 · 一次性%@
+Listen, then hold the mic and say it. Your voice draws the dotted line. | Hör zu, halte dann das Mikro und sprich nach. Deine Stimme zeichnet die gepunktete Linie. | Écoute, puis maintiens le micro et répète. Ta voix trace la ligne pointillée. | Escucha, luego mantén el micro y dilo. Tu voz dibuja la línea punteada. | Послушай, затем удерживай микрофон и повтори. Твой голос рисует пунктир. | 聞いてからマイクを長押しして言ってみよう。あなたの声が点線を描きます。 | 듣고 마이크를 길게 누른 채 말해 보세요. 목소리가 점선을 그려요. | 先听,再按住麦克风说出来。你的声音会画出虚线。
+Listen, then pick its shape. Tap ? to hear all five. | Hör zu und wähle die Form. Tippe auf ?, um alle fünf zu hören. | Écoute, puis choisis sa forme. Touche ? pour entendre les cinq. | Escucha y elige su forma. Toca ? para oír los cinco. | Послушай и выбери форму. Нажми ?, чтобы услышать все пять. | 聞いて形を選ぼう。?で5つすべて聞けます。 | 듣고 모양을 고르세요. ?를 누르면 다섯 개 모두 들을 수 있어요. | 听一听,选出它的形状。点 ? 听全部五个。
+Listen, then tap the price you heard. | Hör zu und tippe auf den Preis, den du gehört hast. | Écoute, puis touche le prix entendu. | Escucha y toca el precio que oíste. | Послушай и нажми на услышанную цену. | 聞いて、聞こえた値段をタップ。 | 듣고 들린 가격을 누르세요. | 听完后点你听到的价格。
+Locked | Gesperrt | Verrouillé | Bloqueado | Закрыто | ロック中 | 잠김 | 已锁定
+Looped Thai | Thai mit Schleifen | Thaï à boucles | Tailandés con bucles | Тайский с петлями | ループ付きタイ文字 | 고리 있는 태국 문자 | 带圈泰文
+Male | Männlich | Homme | Hombre | Мужской | 男性 | 남성 | 男声
+Manage | Verwalten | Gérer | Gestionar | Управлять | 管理 | 관리 | 管理
+Microphone is off | Mikrofon ist aus | Micro désactivé | El micrófono está desactivado | Микрофон выключен | マイクがオフです | 마이크가 꺼져 있어요 | 麦克风已关闭
+Model voice | Vorbildstimme | Voix modèle | Voz modelo | Образец | お手本の声 | 원어민 목소리 | 示范声音
+Monthly | Monatlich | Mensuel | Mensual | Месяц | 月額 | 월간 | 月度
+New word | Neues Wort | Nouveau mot | Palabra nueva | Новое слово | 新しい単語 | 새 단어 | 新单词
+Next | Weiter | Suivant | Siguiente | Далее | 次へ | 다음 | 下一个
+No trial on this plan. Cancel anytime. | Keine Testphase bei diesem Abo. Jederzeit kündbar. | Pas d'essai avec cette offre. Résiliable à tout moment. | Este plan no tiene prueba. Cancela cuando quieras. | Без пробного периода. Отменить можно в любое время. | このプランに無料体験はありません。いつでも解約できます。 | 이 요금제는 무료 체험이 없어요. 언제든 해지할 수 있어요. | 此方案无试用期。可随时取消。
+Nothing due yet | Noch nichts fällig | Rien à revoir | Nada pendiente | Пока нечего повторять | まだ復習はありません | 아직 복습할 게 없어요 | 暂无待复习内容
+One moment… | Einen Moment … | Un instant… | Un momento… | Секунду… | 少々お待ちください… | 잠시만요… | 请稍候…
+One payment. No renewal. | Einmal zahlen. Keine Verlängerung. | Un seul paiement. Aucun renouvellement. | Un solo pago. Sin renovación. | Один платёж. Без продления. | 1回払い。更新なし。 | 한 번 결제. 갱신 없음. | 一次付费,不续订。
+One tone drill a day | Eine Tonübung pro Tag | Un exercice de tons par jour | Un ejercicio de tonos al día | Одно упражнение на тоны в день | 1日1回の声調ドリル | 하루 한 번 성조 연습 | 每天一次声调练习
+Play | Abspielen | Écouter | Reproducir | Воспроизвести | 再生 | 재생 | 播放
+Play %@ | %@ abspielen | Écouter %@ | Reproducir %@ | Воспроизвести %@ | %@ を再生 | %@ 재생 | 播放 %@
+Play again | Nochmal abspielen | Réécouter | Reproducir otra vez | Ещё раз | もう一度再生 | 다시 재생 | 再播放
+Play letter name | Buchstabennamen abspielen | Écouter le nom de la lettre | Reproducir el nombre de la letra | Произнести название буквы | 文字の名前を再生 | 글자 이름 재생 | 播放字母名称
+Play line | Satz abspielen | Écouter la réplique | Reproducir la frase | Воспроизвести фразу | セリフを再生 | 대사 재생 | 播放这句
+Play model voice | Vorbildstimme abspielen | Écouter la voix modèle | Reproducir la voz modelo | Воспроизвести образец | お手本を再生 | 원어민 목소리 재생 | 播放示范
+Play my recording | Meine Aufnahme abspielen | Écouter mon enregistrement | Reproducir mi grabación | Воспроизвести мою запись | 自分の録音を再生 | 내 녹음 재생 | 播放我的录音
+Play the letter name again | Buchstabennamen nochmal abspielen | Réécouter le nom de la lettre | Reproducir otra vez el nombre de la letra | Ещё раз произнести название буквы | 文字の名前をもう一度再生 | 글자 이름 다시 재생 | 再播放字母名称
+Play the price again | Preis nochmal abspielen | Réécouter le prix | Reproducir otra vez el precio | Повторить цену | 値段をもう一度再生 | 가격 다시 재생 | 再播放价格
+Play the word again | Wort nochmal abspielen | Réécouter le mot | Reproducir otra vez la palabra | Повторить слово | 単語をもう一度再生 | 단어 다시 재생 | 再播放单词
+Play word | Wort abspielen | Écouter le mot | Reproducir la palabra | Воспроизвести слово | 単語を再生 | 단어 재생 | 播放单词
+Plays the word | Spielt das Wort ab | Fait entendre le mot | Reproduce la palabra | Воспроизводит слово | 単語を再生します | 단어를 재생해요 | 播放该单词
+Practise this deck | Dieses Deck üben | Réviser ce paquet | Practicar este mazo | Повторить этот набор | このデッキを練習 | 이 덱 연습하기 | 练习这组单词
+Price Ear | Preis-Ohr | Oreille des prix | Oído para precios | Слух на цены | 値段リスニング | 가격 듣기 | 价格听力
+Prices come fast. Try this level again. | Preise kommen schnell. Versuch die Stufe nochmal. | Les prix vont vite. Refais ce niveau. | Los precios van rápido. Repite este nivel. | Цены звучат быстро. Пройди уровень ещё раз. | 値段は速いです。このレベルをもう一度。 | 가격은 빨리 지나가요. 이 단계를 다시 해 보세요. | 价格说得很快。再练一次这个级别。
+Privacy Policy | Datenschutzerklärung | Politique de confidentialité | Política de privacidad | Политика конфиденциальности | プライバシーポリシー | 개인정보 처리방침 | 隐私政策
+Profile | Profil | Profil | Perfil | Профиль | プロフィール | 프로필 | 个人资料
+Profile and settings | Profil und Einstellungen | Profil et réglages | Perfil y ajustes | Профиль и настройки | プロフィールと設定 | 프로필 및 설정 | 个人资料和设置
+Renews %@ | Verlängert sich am %@ | Renouvellement le %@ | Se renueva el %@ | Продление %@ | %@に更新 | %@에 갱신 | %@续订
+Renews automatically until cancelled. Cancel anytime in Settings at least 24 hours before renewal. | Verlängert sich automatisch bis zur Kündigung. Kündige jederzeit in den Einstellungen, mindestens 24 Stunden vor der Verlängerung. | Se renouvelle automatiquement jusqu'à résiliation. Résilie à tout moment dans Réglages, au moins 24 heures avant le renouvellement. | Se renueva automáticamente hasta que canceles. Cancela cuando quieras en Ajustes, al menos 24 horas antes de la renovación. | Продлевается автоматически до отмены. Отменить можно в Настройках не позднее чем за 24 часа до продления. | 解約するまで自動更新されます。更新の24時間前までに設定からいつでも解約できます。 | 해지할 때까지 자동 갱신돼요. 갱신 24시간 전까지 설정에서 언제든 해지할 수 있어요. | 自动续订,直到取消。可随时在“设置”中取消,须在续订前至少24小时操作。
+Restore | Wiederherstellen | Restaurer | Restaurar | Восстановить | 復元 | 복원 | 恢复购买
+Review | Wiederholen | Révision | Repaso | Повторение | 復習 | 복습 | 复习
+Romanization | Umschrift | Romanisation | Romanización | Транслитерация | ローマ字表記 | 로마자 표기 | 罗马拼音
+Say a word | Sag ein Wort | Dis un mot | Di una palabra | Скажи слово | 単語を言ってみよう | 단어를 말해 보세요 | 说一个词
+Say it again, a little louder. | Sag es nochmal, etwas lauter. | Redis-le, un peu plus fort. | Dilo otra vez, un poco más alto. | Скажи ещё раз, чуть громче. | もう一度、少し大きな声で。 | 조금 더 크게 다시 말해 보세요. | 再说一遍,大声一点。
+Say it aloud | Sprich es laut | Dis-le à voix haute | Dilo en voz alta | Скажи вслух | 声に出して言おう | 소리 내어 말해 보세요 | 大声说出来
+Say it, see your pitch | Sprich, sieh deine Tonhöhe | Parle, vois ta hauteur de voix | Dilo y mira tu tono | Скажи и увидь свою интонацию | 話して音の高さを見よう | 말하고 음높이를 확인하세요 | 说出来,看你的音高
+Scene · 6 min | Szene · 6 Min. | Scène · 6 min | Escena · 6 min | Сцена · 6 мин | シーン · 6分 | 장면 · 6분 | 场景 · 6分钟
+Scenes | Szenen | Scènes | Escenas | Сцены | シーン | 장면 | 场景
+Script | Schrift | Écriture | Escritura | Письмо | 文字 | 문자 | 文字
+See you tomorrow. | Bis morgen. | À demain. | Hasta mañana. | До завтра. | また明日。 | 내일 만나요. | 明天见。
+Sharp ear today. | Heute ein scharfes Ohr. | Oreille fine aujourd'hui. | Buen oído hoy. | Сегодня отличный слух. | 今日は耳が冴えてます。 | 오늘 귀가 아주 좋네요. | 今天耳朵很灵。
+Sharp ear. Let's put it to work. | Gutes Ohr. Jetzt geht's los. | Bonne oreille. Mettons-la au travail. | Buen oído. Pongámoslo a trabajar. | Хороший слух. Давай применим его. | いい耳です。さあ使ってみよう。 | 귀가 좋네요. 이제 써 봐요. | 耳朵很灵。开始用起来吧。
+Show answer | Antwort zeigen | Voir la réponse | Ver respuesta | Показать ответ | 答えを見る | 정답 보기 | 显示答案
+Siang Lifetime | Siang Lebenslang | Siang à vie | Siang de por vida | Siang навсегда | Siang 買い切り | Siang 평생 | Siang 终身版
+Siang Lifetime: %@, paid once. Not a subscription, nothing renews. | Siang Lebenslang: %@, einmalig bezahlt. Kein Abo, nichts verlängert sich. | Siang à vie : %@, payé une seule fois. Pas d'abonnement, rien ne se renouvelle. | Siang de por vida: %@, un solo pago. No es una suscripción, nada se renueva. | Siang навсегда: %@, разовый платёж. Это не подписка, ничего не продлевается. | Siang 買い切り:%@、1回払い。サブスクではなく、更新はありません。 | Siang 평생: %@, 한 번만 결제. 구독이 아니며 갱신되지 않아요. | Siang 终身版:%@,一次性付费。不是订阅,不会续订。
+Siang Monthly | Siang Monatlich | Siang Mensuel | Siang Mensual | Siang на месяц | Siang 月額 | Siang 월간 | Siang 月度
+Siang Premium Monthly: %@ per month. | Siang Premium Monatlich: %@ pro Monat. | Siang Premium Mensuel : %@ par mois. | Siang Premium Mensual: %@ al mes. | Siang Premium на месяц: %@ в месяц. | Siang Premium 月額:月%@。 | Siang Premium 월간: 월 %@. | Siang Premium 月度:每月%@。
+Siang Premium Yearly: %@ per year. | Siang Premium Jährlich: %@ pro Jahr. | Siang Premium Annuel : %@ par an. | Siang Premium Anual: %@ al año. | Siang Premium на год: %@ в год. | Siang Premium 年額:年%@。 | Siang Premium 연간: 연 %@. | Siang Premium 年度:每年%@。
+Siang Premium Yearly: 7 days free, then %@ per year. | Siang Premium Jährlich: 7 Tage gratis, danach %@ pro Jahr. | Siang Premium Annuel : 7 jours offerts, puis %@ par an. | Siang Premium Anual: 7 días gratis, después %@ al año. | Siang Premium на год: 7 дней бесплатно, затем %@ в год. | Siang Premium 年額:7日間無料、その後年%@。 | Siang Premium 연간: 7일 무료, 이후 연 %@. | Siang Premium 年度:免费7天,之后每年%@。
+Siang Premium starts on day 7. To cancel, open Settings, tap your name, then Subscriptions. | Siang Premium beginnt an Tag 7. Zum Kündigen: Einstellungen öffnen, auf deinen Namen tippen, dann Abonnements. | Siang Premium commence au jour 7. Pour résilier, ouvre Réglages, touche ton nom, puis Abonnements. | Siang Premium empieza el día 7. Para cancelar, abre Ajustes, toca tu nombre y luego Suscripciones. | Siang Premium начнётся на 7-й день. Чтобы отменить, открой Настройки, нажми на своё имя, затем «Подписки». | Siang Premiumは7日目に始まります。解約するには、設定を開いて名前をタップし、サブスクリプションへ。 | Siang Premium은 7일째에 시작돼요. 해지하려면 설정에서 이름을 누른 뒤 구독으로 가세요. | Siang Premium 将在第7天开始。如需取消,请打开“设置”,点你的名字,然后点“订阅”。
+Siang Yearly | Siang Jährlich | Siang Annuel | Siang Anual | Siang на год | Siang 年額 | Siang 연간 | Siang 年度
+Slow speech off | Langsame Sprache aus | Voix lente désactivée | Habla lenta desactivada | Медленная речь выкл. | ゆっくり再生オフ | 느린 말하기 끄기 | 慢速朗读关闭
+Slow speech on | Langsame Sprache an | Voix lente activée | Habla lenta activada | Медленная речь вкл. | ゆっくり再生オン | 느린 말하기 켜기 | 慢速朗读开启
+Speak Thai people understand. | Sprich Thai, das man versteht. | Parle un thaï qu'on comprend. | Habla un tailandés que se entienda. | Говори по-тайски так, чтобы тебя понимали. | 通じるタイ語を話そう。 | 알아듣는 태국어로 말하세요. | 说泰国人听得懂的泰语。
+Speak: %@ | Sprechen: %@ | Parler : %@ | Hablar: %@ | Говорим: %@ | 会話:%@ | 말하기: %@ | 开口说:%@
+Start | Los | Commencer | Empezar | Начать | 開始 | 시작 | 开始
+Start my free week | Gratiswoche starten | Commencer ma semaine gratuite | Empezar mi semana gratis | Начать бесплатную неделю | 無料の1週間を始める | 무료 1주일 시작하기 | 开始免费一周
+TONE EAR | TONOHR | OREILLE DES TONS | OÍDO TONAL | СЛУХ НА ТОНЫ | トーン聞き取り | 성조 듣기 | 声调听力
+Terms of Use (EULA) | Nutzungsbedingungen (EULA) | Conditions d'utilisation (CLUF) | Condiciones de uso (EULA) | Условия использования (EULA) | 利用規約(EULA) | 이용약관(EULA) | 使用条款(EULA)
+The 5 tones | Die 5 Töne | Les 5 tons | Los 5 tonos | 5 тонов | 5つの声調 | 5개 성조 | 5个声调
+The purchase could not be verified. | Der Kauf konnte nicht bestätigt werden. | L'achat n'a pas pu être vérifié. | No se pudo verificar la compra. | Не удалось подтвердить покупку. | 購入を確認できませんでした。 | 구매를 확인할 수 없어요. | 无法验证购买。
+Today | Heute | Aujourd'hui | Hoy | Сегодня | 今日 | 오늘 | 今天
+Today's plan | Plan für heute | Programme du jour | Plan de hoy | План на сегодня | 今日のプラン | 오늘의 계획 | 今日计划
+Tone Ear | Tonohr | Oreille des tons | Oído tonal | Слух на тоны | トーン聞き取り | 성조 듣기 | 声调听力
+Tone Ear drill | Tonohr-Übung | Exercice Oreille des tons | Ejercicio de oído tonal | Упражнение на слух | トーン聞き取りドリル | 성조 듣기 연습 | 声调听力练习
+Tone Ear · 10 words · 3 min | Tonohr · 10 Wörter · 3 Min. | Oreille des tons · 10 mots · 3 min | Oído tonal · 10 palabras · 3 min | Слух на тоны · 10 слов · 3 мин | トーン聞き取り · 10語 · 3分 | 성조 듣기 · 10단어 · 3분 | 声调听力 · 10个词 · 3分钟
+Tone Mirror | Tonspiegel | Miroir des tons | Espejo tonal | Зеркало тонов | トーンミラー | 성조 거울 | 声调镜
+Tone test score %ld out of %ld | Tontest: %ld von %ld | Test des tons : %ld sur %ld | Prueba de tonos: %ld de %ld | Тест тонов: %ld из %ld | 声調テスト %ld / %ld | 성조 테스트 %ld/%ld | 声调测试 %ld/%ld
+Tones | Töne | Tons | Tonos | Тоны | 声調 | 성조 | 声调
+Train your ear | Trainiere dein Ohr | Entraîne ton oreille | Entrena tu oído | Тренируй слух | 耳を鍛えよう | 귀를 훈련하세요 | 训练你的耳朵
+Trial ends | Test endet | Fin de l'essai | Termina la prueba | Конец пробного периода | 体験終了 | 체험 종료 | 试用结束
+Turn on the microphone for Siang in Settings to use Tone Mirror. | Erlaube Siang in den Einstellungen das Mikrofon, um den Tonspiegel zu nutzen. | Active le micro pour Siang dans Réglages pour utiliser le Miroir des tons. | Activa el micrófono para Siang en Ajustes para usar el Espejo tonal. | Разреши Siang доступ к микрофону в Настройках, чтобы пользоваться Зеркалом тонов. | トーンミラーを使うには、設定でSiangのマイクをオンにしてください。 | 성조 거울을 쓰려면 설정에서 Siang의 마이크를 켜 주세요. | 请在“设置”中为 Siang 打开麦克风,即可使用声调镜。
+Unlock | Freischalten | Débloquer | Desbloquear | Открыть | 解放 | 잠금 해제 | 解锁
+Upgrade | Upgrade | Passer à Premium | Mejorar | Улучшить | アップグレード | 업그레이드 | 升级
+We remind you | Wir erinnern dich | On te le rappelle | Te avisamos | Мы напомним | お知らせします | 알려 드려요 | 我们会提醒你
+What does it mean? | Was bedeutet das? | Qu'est-ce que ça veut dire ? | ¿Qué significa? | Что это значит? | どういう意味? | 무슨 뜻일까요? | 这是什么意思?
+Which letter? | Welcher Buchstabe? | Quelle lettre ? | ¿Qué letra? | Какая буква? | どの文字? | 어떤 글자일까요? | 哪个字母?
+Which word did you hear? | Welches Wort hast du gehört? | Quel mot as-tu entendu ? | ¿Qué palabra oíste? | Какое слово ты услышал? | どの単語が聞こえた? | 어떤 단어를 들었나요? | 你听到的是哪个词?
+Why Thai? | Warum Thai? | Pourquoi le thaï ? | ¿Por qué tailandés? | Зачем тебе тайский? | なぜタイ語? | 왜 태국어인가요? | 为什么学泰语?
+Words | Wörter | Mots | Palabras | Слова | 単語 | 단어 | 单词
+Words come back before you forget | Wörter kommen wieder, bevor du sie vergisst | Les mots reviennent avant que tu les oublies | Las palabras vuelven antes de que las olvides | Слова возвращаются, пока ты их не забыл | 忘れる前に単語が戻ってきます | 잊기 전에 단어가 다시 나와요 | 单词会在你忘记之前回来
+Words from lessons come back here | Wörter aus den Lektionen kommen hierher zurück | Les mots des leçons reviennent ici | Las palabras de las lecciones vuelven aquí | Слова из уроков возвращаются сюда | レッスンの単語がここに戻ってきます | 레슨의 단어가 여기로 돌아와요 | 课程里的单词会回到这里
+YOUR PLAN | DEIN PLAN | TON PROGRAMME | TU PLAN | ТВОЙ ПЛАН | あなたのプラン | 나의 계획 | 你的计划
+Yearly | Jährlich | Annuel | Anual | Год | 年額 | 연간 | 年度
+Yes! Only the tone is different. | Ja! Nur der Ton ist anders. | Oui ! Seul le ton change. | ¡Sí! Solo cambia el tono. | Да! Отличается только тон. | 正解!違うのは声調だけ。 | 맞아요! 성조만 달라요. | 对!只有声调不同。
+You | Du | Toi | Tú | Ты | あなた | 나 | 你
+You can hear a price. | Du verstehst Preise. | Tu sais entendre un prix. | Ya entiendes un precio. | Ты различаешь цены на слух. | 値段が聞き取れます。 | 가격을 알아들을 수 있어요. | 你能听懂价格了。
+You speak as | Du sprichst als | Tu parles en tant que | Hablas como | Ты говоришь как | あなたの話し方 | 말하는 사람 | 你的身份
+Your first letters | Deine ersten Buchstaben | Tes premières lettres | Tus primeras letras | Твои первые буквы | 最初の文字 | 첫 글자들 | 你的第一批字母
+Your free week ends in 2 days | Deine Gratiswoche endet in 2 Tagen | Ta semaine gratuite se termine dans 2 jours | Tu semana gratis termina en 2 días | Бесплатная неделя закончится через 2 дня | 無料期間はあと2日で終わります | 무료 1주일이 2일 후 끝나요 | 你的免费周还剩2天
+Your pitch drawn over the model voice | Deine Tonhöhe über der Vorbildstimme | Ta hauteur de voix tracée sur la voix modèle | Tu tono dibujado sobre la voz modelo | Твоя интонация поверх образца | お手本に重ねたあなたの音の高さ | 원어민 목소리 위에 그린 내 음높이 | 你的音高叠在示范声音上
+Your voice | Deine Stimme | Ta voix | Tu voz | Твой голос | あなたの声 | 내 목소리 | 你的声音
+Pitch of the model voice | Tonhöhe der Vorbildstimme | Hauteur de la voix modèle | Tono de la voz modelo | Интонация образца | お手本の音の高さ | 원어민 목소리의 음높이 | 示范声音的音高
+It should fall, not rise. | Es sollte fallen, nicht steigen. | Ça doit descendre, pas monter. | Debe bajar, no subir. | Должно понижаться, а не повышаться. | 上げずに下げてください。 | 올리지 말고 내려야 해요. | 应该下降,不是上升。
+It should rise, not fall. | Es sollte steigen, nicht fallen. | Ça doit monter, pas descendre. | Debe subir, no bajar. | Должно повышаться, а не понижаться. | 下げずに上げてください。 | 내리지 말고 올려야 해요. | 应该上升,不是下降。
+I live in Thailand | Ich lebe in Thailand | Je vis en Thaïlande | Vivo en Tailandia | Я живу в Таиланде | タイに住んでいる | 태국에 살아요 | 我住在泰国
+My partner is Thai | Mein Partner ist Thai | Mon/ma partenaire est thaï | Mi pareja es tailandesa | Мой партнёр — таец | パートナーがタイ人 | 파트너가 태국인이에요 | 我的伴侣是泰国人
+I travel here often | Ich reise oft hierher | Je viens souvent ici | Viajo aquí a menudo | Я часто сюда езжу | よくタイに来る | 태국에 자주 와요 | 我常来这里旅行
+ends with %@ | endet mit %@ | finit par %@ | termina en %@ | заканчиваешь на %@ | 語尾は %@ | %@로 끝나요 | 句尾用 %@
+let's go | los geht's | c'est parti | vamos | поехали | 行こう | 가자 | 走吧
+learned | gelernt | appris | aprendida | выучена | 習得済み | 학습 완료 | 已学会
+in progress | in Arbeit | en cours | en curso | в процессе | 学習中 | 진행 중 | 学习中
+locked | gesperrt | verrouillée | bloqueada | закрыта | ロック中 | 잠김 | 已锁定
+letters | Buchstaben | lettres | letras | буквы | 文字 | 글자 | 字母
+words | Wörter | mots | palabras | слова | 単語 | 단어 | 单词
+minutes | Minuten | minutes | minutos | минут | 分 | 분 | 分钟
+review cards | Wiederholungskarten | cartes à revoir | tarjetas de repaso | карточек | 復習カード | 복습 카드 | 复习卡片
+per month | pro Monat | par mois | al mes | в месяц | 月額 | 매월 | 每月
+per year | pro Jahr | par an | al año | в год | 年額 | 매년 | 每年
+#
+# ── Course: tones, classes, lessons, concept steps
+Mid | Mittel | Moyen | Medio | Средний | 平声 | 중간 | 中调
+Low | Tief | Bas | Bajo | Низкий | 低声 | 낮음 | 低调
+Falling | Fallend | Descendant | Descendente | Нисходящий | 下声 | 하강 | 降调
+High | Hoch | Haut | Alto | Высокий | 高声 | 높음 | 高调
+Rising | Steigend | Montant | Ascendente | Восходящий | 上声 | 상승 | 升调
+Middle class | Mittelklasse | Classe moyenne | Clase media | Средний класс | 中子音 | 중자음 | 中辅音
+High class | Hochklasse | Classe haute | Clase alta | Высокий класс | 高子音 | 고자음 | 高辅音
+Low class | Tiefklasse | Classe basse | Clase baja | Низкий класс | 低子音 | 저자음 | 低辅音
+live, no mark | lebend, ohne Zeichen | vive, sans marque | viva, sin marca | живой, без знака | 平音節、記号なし | 생음절, 부호 없음 | 活音节,无声调符号
+dead, long vowel | tot, langer Vokal | morte, voyelle longue | muerta, vocal larga | мёртвый, долгая гласная | 促音節、長母音 | 사음절, 장모음 | 死音节,长元音
+dead, short vowel | tot, kurzer Vokal | morte, voyelle courte | muerta, vocal corta | мёртвый, краткая гласная | 促音節、短母音 | 사음절, 단모음 | 死音节,短元音
+dead, no mark | tot, ohne Zeichen | morte, sans marque | muerta, sin marca | мёртвый, без знака | 促音節、記号なし | 사음절, 부호 없음 | 死音节,无声调符号
+Which tone? | Welcher Ton? | Quel ton ? | ¿Qué tono? | Какой тон? | どの声調? | 어떤 성조일까요? | 哪个声调?
+Which sound? | Welcher Laut? | Quel son ? | ¿Qué sonido? | Какой звук? | どの音? | 어떤 소리일까요? | 哪个音?
+Live or dead? | Lebend oder tot? | Vive ou morte ? | ¿Viva o muerta? | Живой или мёртвый? | 平音節?促音節? | 생음절일까요, 사음절일까요? | 活音节还是死音节?
+What does it say? | Was steht da? | Qu'est-ce qui est écrit ? | ¿Qué dice? | Что здесь написано? | 何と書いてある? | 뭐라고 쓰여 있나요? | 上面写的是什么?
+Live | Lebend | Vive | Viva | Живой | 平音節 | 생음절 | 活音节
+Dead | Tot | Morte | Muerta | Мёртвый | 促音節 | 사음절 | 死音节
+Middle class I | Mittelklasse I | Classe moyenne I | Clase media I | Средний класс I | 中子音 I | 중자음 I | 中辅音 I
+Middle class II | Mittelklasse II | Classe moyenne II | Clase media II | Средний класс II | 中子音 II | 중자음 II | 中辅音 II
+Low sonorants I | Tiefe Sonoranten I | Sonantes basses I | Sonantes bajas I | Низкие сонорные I | 低子音・鼻音と流音 I | 저자음 유성음 I | 低辅音响音 I
+Low sonorants II | Tiefe Sonoranten II | Sonantes basses II | Sonantes bajas II | Низкие сонорные II | 低子音・鼻音と流音 II | 저자음 유성음 II | 低辅音响音 II
+Long vowels | Lange Vokale | Voyelles longues | Vocales largas | Долгие гласные | 長母音 | 장모음 | 长元音
+Short vowels | Kurze Vokale | Voyelles courtes | Vocales cortas | Краткие гласные | 短母音 | 단모음 | 短元音
+Live and dead syllables | Lebende und tote Silben | Syllabes vives et mortes | Sílabas vivas y muertas | Живые и мёртвые слоги | 平音節と促音節 | 생음절과 사음절 | 活音节与死音节
+Tone marks: mái èek and mái thoo | Tonzeichen: mái èek und mái thoo | Marques de ton : mái èek et mái thoo | Marcas de tono: mái èek y mái thoo | Знаки тона: mái èek и mái thoo | 声調記号:mái èek と mái thoo | 성조 부호: mái èek와 mái thoo | 声调符号:mái èek 和 mái thoo
+Middle-class tones | Töne der Mittelklasse | Tons de la classe moyenne | Tonos de la clase media | Тоны среднего класса | 中子音の声調 | 중자음의 성조 | 中辅音的声调
+High class I | Hochklasse I | Classe haute I | Clase alta I | Высокий класс I | 高子音 I | 고자음 I | 高辅音 I
+High class II | Hochklasse II | Classe haute II | Clase alta II | Высокий класс II | 高子音 II | 고자음 II | 高辅音 II
+High class III | Hochklasse III | Classe haute III | Clase alta III | Высокий класс III | 高子音 III | 고자음 III | 高辅音 III
+High-class tones | Töne der Hochklasse | Tons de la classe haute | Tonos de la clase alta | Тоны высокого класса | 高子音の声調 | 고자음의 성조 | 高辅音的声调
+Low pairs I | Tiefe Paare I | Paires basses I | Pares bajos I | Низкие пары I | 低子音ペア I | 저자음 짝 I | 低辅音对 I
+Low pairs II | Tiefe Paare II | Paires basses II | Pares bajos II | Низкие пары II | 低子音ペア II | 저자음 짝 II | 低辅音对 II
+Low-class tones | Töne der Tiefklasse | Tons de la classe basse | Tonos de la clase baja | Тоны низкого класса | 低子音の声調 | 저자음의 성조 | 低辅音的声调
+Leading ห and อ | Vorangestelltes ห und อ | ห et อ en tête | ห y อ iniciales | Начальные ห и อ | 前置の ห と อ | 앞에 오는 ห와 อ | 前置的 ห 和 อ
+Rare low letters | Seltene tiefe Buchstaben | Lettres basses rares | Letras bajas poco comunes | Редкие низкие буквы | 珍しい低子音 | 드문 저자음 | 少见的低辅音
+Diphthongs | Diphthonge | Diphtongues | Diptongos | Дифтонги | 二重母音 | 이중모음 | 双元音
+Consonant clusters | Konsonantenverbindungen | Groupes de consonnes | Grupos consonánticos | Сочетания согласных | 子音連結 | 자음군 | 复辅音
+Rare tone marks | Seltene Tonzeichen | Marques de ton rares | Marcas de tono poco comunes | Редкие знаки тона | 珍しい声調記号 | 드문 성조 부호 | 少见的声调符号
+Reading signs | Schilder lesen | Lire les panneaux | Leer carteles | Читаем вывески | 看板を読む | 표지판 읽기 | 读标牌
+Reading menus | Speisekarten lesen | Lire les menus | Leer menús | Читаем меню | メニューを読む | 메뉴 읽기 | 读菜单
+Reading a message | Eine Nachricht lesen | Lire un message | Leer un mensaje | Читаем сообщение | メッセージを読む | 메시지 읽기 | 读一条消息
+Long aa | Langes aa | aa long | aa larga | Долгое aa | 長母音 aa | 장모음 aa | 长元音 aa
+Long ii | Langes ii | ii long | ii larga | Долгое ii | 長母音 ii | 장모음 ii | 长元音 ii
+Long uu, long ue | Langes uu, langes ue | uu long, ue long | uu larga, ue larga | Долгие uu и ue | 長母音 uu、ue | 장모음 uu, ue | 长元音 uu、ue
+Long ee, long ae | Langes ee, langes ae | ee long, ae long | ee larga, ae larga | Долгие ee и ae | 長母音 ee、ae | 장모음 ee, ae | 长元音 ee、ae
+Long oo, long or | Langes oo, langes or | oo long, or long | oo larga, or larga | Долгие oo и or | 長母音 oo、or | 장모음 oo, or | 长元音 oo、or
+Short a | Kurzes a | a court | a corta | Краткое a | 短母音 a | 단모음 a | 短元音 a
+Short i | Kurzes i | i court | i corta | Краткое i | 短母音 i | 단모음 i | 短元音 i
+Short e | Kurzes e | e court | e corta | Краткое e | 短母音 e | 단모음 e | 短元音 e
+Short u, short ue | Kurzes u, kurzes ue | u court, ue court | u corta, ue corta | Краткие u и ue | 短母音 u、ue | 단모음 u, ue | 短元音 u、ue
+Long and open: live | Lang und offen: lebend | Longue et ouverte : vive | Larga y abierta: viva | Долгий и открытый: живой | 長くて開いている:平音節 | 길고 열린 음절: 생음절 | 长且开音节:活音节
+Short and open: dead | Kurz und offen: tot | Courte et ouverte : morte | Corta y abierta: muerta | Краткий и открытый: мёртвый | 短くて開いている:促音節 | 짧고 열린 음절: 사음절 | 短且开音节:死音节
+Ends in m, n, ng, y, w: live | Endet auf m, n, ng, y, w: lebend | Finit par m, n, ng, y, w : vive | Termina en m, n, ng, y, w: viva | Конец на m, n, ng, y, w: живой | m, n, ng, y, w で終わる:平音節 | m, n, ng, y, w로 끝남: 생음절 | 以 m、n、ng、y、w 结尾:活音节
+Ends in k, t, p: dead | Endet auf k, t, p: tot | Finit par k, t, p : morte | Termina en k, t, p: muerta | Конец на k, t, p: мёртвый | k, t, p で終わる:促音節 | k, t, p로 끝남: 사음절 | 以 k、t、p 结尾:死音节
+Mái èek | Mái èek | Mái èek | Mái èek | Mái èek | Mái èek | Mái èek | Mái èek
+Mái thoo | Mái thoo | Mái thoo | Mái thoo | Mái thoo | Mái thoo | Mái thoo | Mái thoo
+Mái èek: low | Mái èek: tief | Mái èek : bas | Mái èek: bajo | Mái èek: низкий | Mái èek:低声 | Mái èek: 낮음 | Mái èek:低调
+Mái èek: falling | Mái èek: fallend | Mái èek : descendant | Mái èek: descendente | Mái èek: нисходящий | Mái èek:下声 | Mái èek: 하강 | Mái èek:降调
+Mái thoo: falling | Mái thoo: fallend | Mái thoo : descendant | Mái thoo: descendente | Mái thoo: нисходящий | Mái thoo:下声 | Mái thoo: 하강 | Mái thoo:降调
+Mái thoo: high | Mái thoo: hoch | Mái thoo : haut | Mái thoo: alto | Mái thoo: высокий | Mái thoo:高声 | Mái thoo: 높음 | Mái thoo:高调
+Mái dtrii: high | Mái dtrii: hoch | Mái dtrii : haut | Mái dtrii: alto | Mái dtrii: высокий | Mái dtrii:高声 | Mái dtrii: 높음 | Mái dtrii:高调
+Mái jàt-dtà-waa: rising | Mái jàt-dtà-waa: steigend | Mái jàt-dtà-waa : montant | Mái jàt-dtà-waa: ascendente | Mái jàt-dtà-waa: восходящий | Mái jàt-dtà-waa:上声 | Mái jàt-dtà-waa: 상승 | Mái jàt-dtà-waa:升调
+Live, no mark: mid | Lebend, ohne Zeichen: mittel | Vive, sans marque : moyen | Viva, sin marca: medio | Живой, без знака: средний | 平音節・記号なし:平声 | 생음절, 부호 없음: 중간 | 活音节无符号:中调
+Live, no mark: rising | Lebend, ohne Zeichen: steigend | Vive, sans marque : montant | Viva, sin marca: ascendente | Живой, без знака: восходящий | 平音節・記号なし:上声 | 생음절, 부호 없음: 상승 | 活音节无符号:升调
+Dead, no mark: low | Tot, ohne Zeichen: tief | Morte, sans marque : bas | Muerta, sin marca: bajo | Мёртвый, без знака: низкий | 促音節・記号なし:低声 | 사음절, 부호 없음: 낮음 | 死音节无符号:低调
+Dead, short: high | Tot, kurz: hoch | Morte, courte : haut | Muerta, corta: alto | Мёртвый, краткий: высокий | 促音節・短母音:高声 | 사음절, 단모음: 높음 | 死音节短元音:高调
+Dead, long: falling | Tot, lang: fallend | Morte, longue : descendant | Muerta, larga: descendente | Мёртвый, долгий: нисходящий | 促音節・長母音:下声 | 사음절, 장모음: 하강 | 死音节长元音:降调
+Silent ห: high class | Stummes ห: Hochklasse | ห muet : classe haute | ห muda: clase alta | Немое ห: высокий класс | 黙字の ห:高子音 | 묵음 ห: 고자음 | 不发音的 ห:高辅音
+Silent อ: middle class | Stummes อ: Mittelklasse | อ muet : classe moyenne | อ muda: clase media | Немое อ: средний класс | 黙字の อ:中子音 | 묵음 อ: 중자음 | 不发音的 อ:中辅音
+With r | Mit r | Avec r | Con r | С r | r と | r와 함께 | 带 r
+Two sounds, one start | Zwei Laute, ein Anfang | Deux sons, un seul début | Dos sonidos, un solo inicio | Два звука, одно начало | 2つの音、1つの始まり | 두 소리, 하나의 시작 | 两个音,一个开头
+One mark, a new word | Ein Zeichen, ein neues Wort | Une marque, un nouveau mot | Una marca, una palabra nueva | Один знак — новое слово | 記号ひとつで別の単語 | 부호 하나, 새로운 단어 | 一个符号,一个新词
+Same sound, new tone | Gleicher Laut, neuer Ton | Même son, nouveau ton | Mismo sonido, nuevo tono | Тот же звук, новый тон | 同じ音、違う声調 | 같은 소리, 다른 성조 | 同样的音,不同的声调
+Three words, three tones | Drei Wörter, drei Töne | Trois mots, trois tons | Tres palabras, tres tonos | Три слова, три тона | 3つの単語、3つの声調 | 세 단어, 세 성조 | 三个词,三个声调
+Reading rules | Leseregeln | Règles de lecture | Reglas de lectura | Правила чтения | 読み方のルール | 읽기 규칙 | 拼读规则
+Thai has 5 tones | Thai hat 5 Töne | Le thaï a 5 tons | El tailandés tiene 5 tonos | В тайском 5 тонов | タイ語には5つの声調がある | 태국어에는 성조가 5개 있어요 | 泰语有5个声调
+The first letter sets the class | Der erste Buchstabe bestimmt die Klasse | La première lettre fixe la classe | La primera letra marca la clase | Первая буква задаёт класс | 最初の文字がクラスを決める | 첫 글자가 자음 등급을 정해요 | 第一个字母决定类别
+The same sound with a new tone is a new word. Tap each one. | Gleicher Laut mit neuem Ton ist ein neues Wort. Tippe jedes an. | Le même son avec un autre ton donne un autre mot. Touche chacun. | El mismo sonido con otro tono es otra palabra. Toca cada una. | Тот же звук с другим тоном — другое слово. Нажми на каждое. | 同じ音でも声調が違えば別の単語。それぞれタップしてみよう。 | 같은 소리라도 성조가 다르면 다른 단어예요. 하나씩 눌러 보세요. | 同样的音换个声调就是另一个词。逐个点一点。
+Every ear starts here. Ten minutes a day trains it. | Jedes Ohr fängt hier an. Zehn Minuten am Tag trainieren es. | Toute oreille commence ici. Dix minutes par jour l'entraînent. | Todo oído empieza aquí. Diez minutos al día lo entrenan. | Любой слух начинается здесь. Десять минут в день его тренируют. | 誰でもここから。1日10分で耳は鍛えられます。 | 누구나 여기서 시작해요. 하루 10분이면 귀가 트여요. | 每个人都从这里开始。每天十分钟就能练出来。
+The misses come back tomorrow. | Die Fehler kommen morgen wieder. | Les erreurs reviendront demain. | Los fallos vuelven mañana. | Ошибки вернутся завтра. | 間違えた音は明日また出ます。 | 틀린 건 내일 다시 나와요. | 答错的明天会再出现。
+Signs | Schilder | Panneaux | Carteles | Вывески | 看板 | 표지판 | 标牌
+Shop doors | Ladentüren | Portes de magasin | Puertas de tienda | Двери магазинов | 店のドア | 가게 문 | 店门
+Dishes | Gerichte | Plats | Platos | Блюда | 料理 | 요리 | 菜品
+Drinks and spice | Getränke und Schärfe | Boissons et piment | Bebidas y picante | Напитки и острота | 飲み物と辛さ | 음료와 매운 정도 | 饮料和辣度
+On the way | Unterwegs | En chemin | De camino | В пути | 移動中 | 가는 길 | 在路上
+Friendly lines | Freundliche Sätze | Phrases amicales | Frases amables | Дружелюбные фразы | 親しみのある一言 | 다정한 말 | 友好的话
+ia | ia | ia | ia | ia | ia | ia | ia
+ua | ua | ua | ua | ua | ua | ua | ua
+uea | uea | uea | uea | uea | uea | uea | uea
+sà-wàt-dii | sà-wàt-dii | sà-wàt-dii | sà-wàt-dii | sà-wàt-dii | sà-wàt-dii | sà-wàt-dii | sà-wàt-dii
+#
+# ── Reading phrases
+Entrance | Eingang | Entrée | Entrada | Вход | 入口 | 입구 | 入口
+Exit | Ausgang | Sortie | Salida | Выход | 出口 | 출구 | 出口
+Toilet | Toilette | Toilettes | Baño | Туалет | トイレ | 화장실 | 厕所
+Open | Geöffnet | Ouvert | Abierto | Открыто | 営業中 | 영업 중 | 营业中
+Closed | Geschlossen | Fermé | Cerrado | Закрыто | 閉店 | 영업 종료 | 已关门
+No smoking | Rauchen verboten | Interdit de fumer | Prohibido fumar | Не курить | 禁煙 | 금연 | 禁止吸烟
+Fried rice | Gebratener Reis | Riz sauté | Arroz frito | Жареный рис | チャーハン | 볶음밥 | 炒饭
+Pad thai | Pad Thai | Pad thaï | Pad thai | Пад-тай | パッタイ | 팟타이 | 泰式炒河粉
+Spicy shrimp soup | Scharfe Garnelensuppe | Soupe épicée aux crevettes | Sopa picante de gambas | Острый суп с креветками | エビの辛いスープ | 매운 새우 수프 | 酸辣虾汤
+Papaya salad | Papayasalat | Salade de papaye | Ensalada de papaya | Салат из папайи | パパイヤサラダ | 파파야 샐러드 | 青木瓜沙拉
+Plain water | Stilles Wasser | Eau plate | Agua natural | Обычная вода | 水 | 생수 | 白开水
+Not spicy | Nicht scharf | Pas épicé | No picante | Не острое | 辛くない | 안 맵게 | 不辣
+A little spicy | Ein bisschen scharf | Un peu épicé | Un poco picante | Чуть остро | 少し辛く | 조금 맵게 | 微辣
+I'm here | Ich bin da | Je suis arrivé | Ya llegué | Я на месте | 着いたよ | 도착했어 | 我到了
+Wait a moment | Warte kurz | Attends un instant | Espera un momento | Подожди минутку | ちょっと待って | 잠깐만 기다려 | 等一下
+I'll call you back | Ich rufe zurück | Je te rappelle | Te llamo luego | Я перезвоню | 折り返すね | 다시 전화할게 | 我回头打给你
+Have you eaten? | Hast du gegessen? | Tu as mangé ? | ¿Ya comiste? | Ты поел? | ご飯食べた? | 밥 먹었어? | 吃了吗?
+Thank you | Danke | Merci | Gracias | Спасибо | ありがとう | 고마워 | 谢谢
+No problem | Kein Problem | Pas de souci | No pasa nada | Ничего страшного | 大丈夫 | 괜찮아 | 没关系
+#
+# ── Scenes
+Partner's family | Die Familie deines Partners | La famille de ton/ta partenaire | La familia de tu pareja | Семья партнёра | パートナーの家族 | 파트너의 가족 | 伴侣的家人
+Taxi and Grab | Taxi und Grab | Taxi et Grab | Taxi y Grab | Такси и Grab | タクシーとGrab | 택시와 그랩 | 出租车和Grab
+Restaurant | Restaurant | Restaurant | Restaurante | Ресторан | レストラン | 식당 | 餐厅
+Landlord | Vermieter | Propriétaire | Casero | Хозяин квартиры | 大家さん | 집주인 | 房东
+Visa office | Visabüro | Bureau des visas | Oficina de visados | Визовый офис | ビザオフィス | 비자 사무소 | 签证处
+Market | Markt | Marché | Mercado | Рынок | 市場 | 시장 | 市场
+Pharmacy | Apotheke | Pharmacie | Farmacia | Аптека | 薬局 | 약국 | 药店
+Massage | Massage | Massage | Masaje | Массаж | マッサージ | 마사지 | 按摩
+Hotel check-in | Hotel-Check-in | Arrivée à l'hôtel | Check-in en el hotel | Заселение в отель | ホテルのチェックイン | 호텔 체크인 | 酒店入住
+Motorbike rental | Rollerverleih | Location de scooter | Alquiler de moto | Аренда байка | バイクのレンタル | 오토바이 대여 | 租摩托车
+Coffee shop | Café | Café | Cafetería | Кофейня | カフェ | 카페 | 咖啡店
+Sunday dinner. Her mother opens the door. | Sonntagsessen. Ihre Mutter öffnet die Tür. | Dîner du dimanche. Sa mère ouvre la porte. | Cena del domingo. Su madre abre la puerta. | Воскресный ужин. Дверь открывает её мама. | 日曜の夕食。彼女のお母さんがドアを開けます。 | 일요일 저녁. 그녀의 어머니가 문을 열어요. | 周日晚饭。她妈妈来开门。
+You get into a taxi on Sukhumvit. | Du steigst auf der Sukhumvit in ein Taxi. | Tu montes dans un taxi sur Sukhumvit. | Subes a un taxi en Sukhumvit. | Ты садишься в такси на Сукхумвит. | スクンビット通りでタクシーに乗ります。 | 수쿰윗에서 택시를 타요. | 你在素坤逸路上了一辆出租车。
+A street restaurant. The server comes over. | Ein Straßenrestaurant. Die Bedienung kommt. | Un restaurant de rue. Le serveur arrive. | Un restaurante callejero. Llega el camarero. | Уличное кафе. Подходит официант. | 屋台レストラン。店員さんが来ます。 | 길거리 식당. 종업원이 와요. | 一家路边餐馆。服务员走过来。
+Your landlord knocks at the start of the month. | Dein Vermieter klopft am Monatsanfang. | Ton propriétaire frappe en début de mois. | Tu casero llama a la puerta a principios de mes. | В начале месяца стучит хозяин квартиры. | 月初めに大家さんがノックします。 | 월초에 집주인이 문을 두드려요. | 月初,房东来敲门。
+Your turn at the immigration desk. | Du bist an der Reihe am Einwanderungsschalter. | C'est ton tour au guichet de l'immigration. | Es tu turno en la ventanilla de inmigración. | Твоя очередь у окна иммиграционной службы. | 入国管理の窓口であなたの番です。 | 출입국 창구에서 당신 차례예요. | 轮到你在移民局窗口办理了。
+A fruit stall at the morning market. | Ein Obststand auf dem Morgenmarkt. | Un étal de fruits au marché du matin. | Un puesto de fruta en el mercado de la mañana. | Фруктовый прилавок на утреннем рынке. | 朝市の果物屋さん。 | 아침 시장의 과일 가판대. | 早市上的水果摊。
+You walk into a pharmacy with a headache. | Du gehst mit Kopfschmerzen in eine Apotheke. | Tu entres dans une pharmacie avec mal à la tête. | Entras en una farmacia con dolor de cabeza. | Ты заходишь в аптеку с головной болью. | 頭痛で薬局に入ります。 | 머리가 아파서 약국에 들어가요. | 你头疼,走进一家药店。
+You pay for a toastie at the counter. | Du bezahlst an der Kasse ein Sandwich. | Tu paies un croque à la caisse. | Pagas un sándwich en la caja. | Ты оплачиваешь сэндвич на кассе. | レジでホットサンドを買います。 | 계산대에서 토스트를 계산해요. | 你在收银台买一个三明治。
+Halfway through a Thai massage. | Mitten in einer Thai-Massage. | Au milieu d'un massage thaï. | A mitad de un masaje tailandés. | Середина тайского массажа. | タイマッサージの途中。 | 타이 마사지를 받는 중이에요. | 泰式按摩做到一半。
+You reach the front desk with your bag. | Du kommst mit deiner Tasche an die Rezeption. | Tu arrives à la réception avec ton sac. | Llegas a la recepción con tu maleta. | Ты подходишь к стойке регистрации с сумкой. | 荷物を持ってフロントに着きます。 | 가방을 들고 프런트에 도착해요. | 你拎着行李来到前台。
+A rental shop near the beach. | Ein Verleih in Strandnähe. | Un loueur près de la plage. | Una tienda de alquiler cerca de la playa. | Прокат у пляжа. | ビーチ近くのレンタル店。 | 해변 근처의 대여점. | 海滩附近的一家租车店。
+You order an iced latte at a small café. | Du bestellst in einem kleinen Café einen Eis-Latte. | Tu commandes un latte glacé dans un petit café. | Pides un latte con hielo en una cafetería pequeña. | Ты заказываешь латте со льдом в маленькой кофейне. | 小さなカフェでアイスラテを注文します。 | 작은 카페에서 아이스 라테를 주문해요. | 你在一家小咖啡店点冰拿铁。
+Have you eaten yet? | Hast du schon gegessen? | Tu as déjà mangé ? | ¿Ya has comido? | Ты уже поел? | もうご飯食べた? | 밥 먹었어요? | 吃饭了吗?
+I've eaten. | Ich habe schon gegessen. | J'ai déjà mangé. | Ya he comido. | Я уже поел. | 食べました。 | 먹었어요. | 吃过了。
+Eat more! | Iss noch was! | Mange encore ! | ¡Come más! | Ешь ещё! | もっと食べて! | 더 먹어요! | 再吃点!
+Not yet, very hungry. | Noch nicht, ich habe großen Hunger. | Pas encore, j'ai très faim. | Todavía no, tengo mucha hambre. | Ещё нет, очень голоден. | まだです、すごくお腹すいた。 | 아직이요, 너무 배고파요. | 还没,很饿。
+Come, eat! | Komm, iss! | Viens, mange ! | ¡Ven, come! | Иди, ешь! | さあ、食べて! | 어서 먹어요! | 来,吃吧!
+No. | Nein. | Non. | No. | Нет. | いいえ。 | 아니요. | 不。
+Where to? | Wohin? | Où allez-vous ? | ¿Adónde? | Куда? | どちらまで? | 어디로 가세요? | 去哪儿?
+To the airport. | Zum Flughafen. | À l'aéroport. | Al aeropuerto. | В аэропорт. | 空港まで。 | 공항이요. | 去机场。
+Okay. | Okay. | D'accord. | Vale. | Хорошо. | わかりました。 | 알겠습니다. | 好的。
+Not going. | Ich fahre nicht. | Je n'y vais pas. | No voy. | Не еду. | 行きません。 | 안 가요. | 不去。
+What would you like? | Was möchtest du? | Qu'est-ce que vous prenez ? | ¿Qué le pongo? | Что будете? | 何にしますか? | 뭐 드릴까요? | 您要点什么?
+One fried rice, please. | Einmal gebratenen Reis, bitte. | Un riz sauté, s'il vous plaît. | Un arroz frito, por favor. | Один жареный рис, пожалуйста. | チャーハンをひとつください。 | 볶음밥 하나 주세요. | 请来一份炒饭。
+Sure. | Klar. | Bien sûr. | Claro. | Конечно. | かしこまりました。 | 네. | 好的。
+Not spicy, please. | Bitte nicht scharf. | Pas épicé, s'il vous plaît. | Sin picante, por favor. | Не остро, пожалуйста. | 辛くしないでください。 | 안 맵게 해 주세요. | 请不要辣。
+Sure, not spicy. | Klar, nicht scharf. | D'accord, pas épicé. | Claro, sin picante. | Хорошо, не остро. | かしこまりました、辛くなしで。 | 네, 안 맵게요. | 好的,不辣。
+Hello. | Hallo. | Bonjour. | Hola. | Здравствуйте. | こんにちは。 | 안녕하세요. | 你好。
+Have you paid this month's rent? | Hast du die Miete für diesen Monat bezahlt? | Tu as payé le loyer de ce mois ? | ¿Has pagado el alquiler de este mes? | Ты заплатил за аренду в этом месяце? | 今月の家賃は払った? | 이번 달 월세 냈어요? | 这个月的房租付了吗?
+I've paid. | Ich habe bezahlt. | J'ai payé. | Ya he pagado. | Я заплатил. | 払いました。 | 냈어요. | 付了。
+Thank you. | Danke. | Merci. | Gracias. | Спасибо. | ありがとうございます。 | 감사합니다. | 谢谢。
+I'll pay tomorrow. | Ich zahle morgen. | Je paie demain. | Pago mañana. | Заплачу завтра. | 明日払います。 | 내일 낼게요. | 我明天付。
+OK. | OK. | OK. | Vale. | Ладно. | OK。 | 좋아요. | 好。
+Not paying. | Ich zahle nicht. | Je ne paie pas. | No pago. | Не буду платить. | 払いません。 | 안 낼 거예요. | 我不付。
+Your passport, please. | Ihren Pass, bitte. | Votre passeport, s'il vous plaît. | Su pasaporte, por favor. | Ваш паспорт, пожалуйста. | パスポートをお願いします。 | 여권 주세요. | 请出示护照。
+Here you are. | Bitte schön. | Voilà. | Aquí tiene. | Вот, пожалуйста. | どうぞ。 | 여기 있어요. | 给您。
+One moment, please. | Einen Moment, bitte. | Un instant, s'il vous plaît. | Un momento, por favor. | Минутку, пожалуйста. | 少々お待ちください。 | 잠시만요. | 请稍等。
+I don't have it. | Ich habe ihn nicht. | Je ne l'ai pas. | No lo tengo. | У меня его нет. | 持っていません。 | 없어요. | 我没有。
+How much is this? | Was kostet das? | C'est combien ? | ¿Cuánto cuesta esto? | Сколько это стоит? | これはいくら? | 이거 얼마예요? | 这个多少钱?
+Twenty baht. | Zwanzig Baht. | Vingt bahts. | Veinte bahts. | Двадцать бат. | 20バーツです。 | 20바트예요. | 二十泰铢。
+Can you lower the price? | Geht es billiger? | Vous pouvez baisser le prix ? | ¿Me lo deja más barato? | Можно подешевле? | 安くしてもらえますか? | 깎아 주실 수 있어요? | 能便宜点吗?
+Don't want it. | Will ich nicht. | J'en veux pas. | No lo quiero. | Не надо. | いらない。 | 안 사요. | 不要。
+What's wrong? | Was fehlt Ihnen? | Qu'est-ce qui ne va pas ? | ¿Qué le pasa? | Что вас беспокоит? | どうしましたか? | 어디가 불편하세요? | 哪里不舒服?
+I have a headache. | Ich habe Kopfschmerzen. | J'ai mal à la tête. | Me duele la cabeza. | У меня болит голова. | 頭が痛いです。 | 머리가 아파요. | 我头疼。
+Take this after meals. | Nehmen Sie das nach dem Essen. | Prenez-le après les repas. | Tómelo después de las comidas. | Принимайте после еды. | 食後に飲んでください。 | 식후에 드세요. | 饭后服用。
+I have a fever and a sore throat. | Ich habe Fieber und Halsschmerzen. | J'ai de la fièvre et mal à la gorge. | Tengo fiebre y me duele la garganta. | У меня температура и болит горло. | 熱があって喉が痛いです。 | 열이 나고 목이 아파요. | 我发烧,喉咙疼。
+Three times a day. | Dreimal täglich. | Trois fois par jour. | Tres veces al día. | Три раза в день. | 1日3回です。 | 하루 세 번이요. | 一天三次。
+I'm fine. | Mir geht es gut. | Je vais bien. | Estoy bien. | У меня всё хорошо. | 元気です。 | 괜찮아요. | 我很好。
+Shall I heat it up? | Soll ich es aufwärmen? | Je vous le réchauffe ? | ¿Se lo caliento? | Подогреть? | 温めますか? | 데워 드릴까요? | 要加热吗?
+Yes, heat it. | Ja, bitte aufwärmen. | Oui, réchauffez-le. | Sí, caliéntelo. | Да, подогрейте. | はい、温めてください。 | 네, 데워 주세요. | 要,加热吧。
+One moment. | Einen Moment. | Un instant. | Un momento. | Минутку. | 少々お待ちください。 | 잠시만요. | 稍等。
+No need. | Nicht nötig. | Pas la peine. | No hace falta. | Не нужно. | 結構です。 | 괜찮아요. | 不用了。
+Do you need a bag? | Brauchen Sie eine Tüte? | Il vous faut un sac ? | ¿Necesita bolsa? | Пакет нужен? | 袋はいりますか? | 봉투 필요하세요? | 要袋子吗?
+Two hundred baht. | Zweihundert Baht. | Deux cents bahts. | Doscientos bahts. | Двести бат. | 200バーツです。 | 200바트요. | 两百泰铢。
+Does it hurt? | Tut es weh? | Ça fait mal ? | ¿Le duele? | Больно? | 痛いですか? | 아프세요? | 疼吗?
+A bit softer, please. | Etwas sanfter, bitte. | Un peu plus doux, s'il vous plaît. | Un poco más suave, por favor. | Чуть слабее, пожалуйста. | もう少し弱めでお願いします。 | 조금 살살 해 주세요. | 请轻一点。
+Just right. | Genau richtig. | C'est parfait. | Así está bien. | В самый раз. | ちょうどいいです。 | 딱 좋아요. | 刚刚好。
+Delicious. | Lecker. | Délicieux. | Delicioso. | Вкусно. | おいしい。 | 맛있어요. | 好吃。
+Do you have a booking? | Haben Sie reserviert? | Vous avez une réservation ? | ¿Tiene reserva? | У вас есть бронь? | ご予約はありますか? | 예약하셨어요? | 您有预订吗?
+Yes, I booked. | Ja, ich habe reserviert. | Oui, j'ai réservé. | Sí, tengo reserva. | Да, я бронировал. | はい、予約しています。 | 네, 예약했어요. | 有,我预订了。
+Not yet. Any rooms free? | Noch nicht. Haben Sie ein Zimmer frei? | Pas encore. Vous avez une chambre libre ? | Todavía no. ¿Hay habitaciones libres? | Ещё нет. Есть свободные номера? | まだです。空いている部屋はありますか? | 아직이요. 빈방 있어요? | 还没有。有空房吗?
+Yes, 1,200 baht a night. | Ja, 1.200 Baht pro Nacht. | Oui, 1 200 bahts la nuit. | Sí, 1200 bahts la noche. | Да, 1200 бат за ночь. | はい、1泊1,200バーツです。 | 네, 1박에 1,200바트예요. | 有,一晚1,200泰铢。
+Where is the toilet? | Wo ist die Toilette? | Où sont les toilettes ? | ¿Dónde está el baño? | Где туалет? | トイレはどこですか? | 화장실이 어디예요? | 厕所在哪里?
+How many days? | Wie viele Tage? | Combien de jours ? | ¿Cuántos días? | На сколько дней? | 何日間ですか? | 며칠이요? | 租几天?
+Three days. | Drei Tage. | Trois jours. | Tres días. | Три дня. | 3日間です。 | 3일이요. | 三天。
+Two hundred a day. | Zweihundert pro Tag. | Deux cents par jour. | Doscientos al día. | Двести в день. | 1日200です。 | 하루에 200이요. | 一天两百。
+One week. | Eine Woche. | Une semaine. | Una semana. | Неделю. | 1週間です。 | 일주일이요. | 一个星期。
+Sure. Your passport, please. | Gern. Ihren Pass, bitte. | D'accord. Votre passeport, s'il vous plaît. | Claro. Su pasaporte, por favor. | Хорошо. Ваш паспорт, пожалуйста. | いいですよ。パスポートをお願いします。 | 네. 여권 주세요. | 好的。请给我护照。
+Left. | Links. | À gauche. | Izquierda. | Налево. | 左です。 | 왼쪽이요. | 左边。
+Normal sweetness? | Normal süß? | Sucré normal ? | ¿Dulzor normal? | Обычная сладость? | 甘さは普通でいいですか? | 단맛 보통으로요? | 正常甜度吗?
+Less sweet, please. | Bitte weniger süß. | Moins sucré, s'il vous plaît. | Menos dulce, por favor. | Поменьше сладкого, пожалуйста. | 甘さ控えめでお願いします。 | 덜 달게 해 주세요. | 请少甜。
+No sugar. | Ohne Zucker. | Sans sucre. | Sin azúcar. | Без сахара. | 砂糖なしで。 | 설탕 빼 주세요. | 不加糖。
+Sure, no sugar. | Klar, ohne Zucker. | D'accord, sans sucre. | Claro, sin azúcar. | Хорошо, без сахара. | かしこまりました、砂糖なしで。 | 네, 설탕 없이요. | 好的,不加糖。
+I don't have any. | Ich habe keins. | Je n'en ai pas. | No tengo. | У меня нет. | ありません。 | 없어요. | 我没有。
+Sounds like a refusal. Say ยัง (yang), not yet. | Klingt wie eine Ablehnung. Sag ยัง (yang), noch nicht. | Ça sonne comme un refus. Dis ยัง (yang), pas encore. | Suena a rechazo. Di ยัง (yang), todavía no. | Звучит как отказ. Скажи ยัง (yang) — ещё нет. | 断っているように聞こえます。ยัง (yang)「まだ」と言おう。 | 거절처럼 들려요. ยัง (yang), "아직"이라고 하세요. | 听起来像拒绝。说 ยัง (yang),“还没”。
+That says you are not going. Name the place: ไป ... (bpai ...). | Das heißt, du fährst nicht. Nenne den Ort: ไป ... (bpai ...). | Ça veut dire que tu n'y vas pas. Dis le lieu : ไป ... (bpai ...). | Eso dice que no vas. Di el lugar: ไป ... (bpai ...). | Это значит «не еду». Назови место: ไป ... (bpai ...). | 「行かない」という意味です。行き先を言おう:ไป ... (bpai ...)。 | "안 간다"는 뜻이에요. 장소를 말하세요: ไป ... (bpai ...). | 这是说你不去。说出地点:ไป ... (bpai ...)。
+You already greeted. Order with ขอ ... (khǒr ...), may I have. | Du hast schon gegrüßt. Bestelle mit ขอ ... (khǒr ...), ich hätte gern. | Tu as déjà salué. Commande avec ขอ ... (khǒr ...), je voudrais. | Ya saludaste. Pide con ขอ ... (khǒr ...), me pone. | Ты уже поздоровался. Заказывай с ขอ ... (khǒr ...) — можно мне. | もう挨拶しました。ขอ ... (khǒr ...)「〜ください」で注文しよう。 | 이미 인사했어요. ขอ ... (khǒr ...), "~ 주세요"로 주문하세요. | 你已经打过招呼了。用 ขอ ... (khǒr ...)“请给我……”点餐。
+That refuses to pay. Use แล้ว (láew), already, or พรุ่งนี้ (phrûng-níi), tomorrow. | Das verweigert die Zahlung. Sag แล้ว (láew), schon, oder พรุ่งนี้ (phrûng-níi), morgen. | C'est un refus de payer. Dis แล้ว (láew), déjà, ou พรุ่งนี้ (phrûng-níi), demain. | Eso es negarte a pagar. Usa แล้ว (láew), ya, o พรุ่งนี้ (phrûng-níi), mañana. | Это отказ платить. Скажи แล้ว (láew) — уже, или พรุ่งนี้ (phrûng-níi) — завтра. | 支払いを断っています。แล้ว (láew)「もう」か พรุ่งนี้ (phrûng-níi)「明日」を使おう。 | 돈을 안 내겠다는 말이에요. แล้ว (láew) "이미"나 พรุ่งนี้ (phrûng-níi) "내일"을 쓰세요. | 这是拒绝付钱。用 แล้ว (láew)“已经”或 พรุ่งนี้ (phrûng-níi)“明天”。
+That says you have no passport. Hand it over with นี่ (nîi), here. | Das heißt, du hast keinen Pass. Gib ihn mit นี่ (nîi), hier. | Ça veut dire que tu n'as pas de passeport. Tends-le avec นี่ (nîi), voici. | Eso dice que no tienes pasaporte. Dáselo con นี่ (nîi), aquí. | Это значит «паспорта нет». Протяни его со словом นี่ (nîi) — вот. | パスポートがないという意味です。นี่ (nîi)「どうぞ」と渡そう。 | 여권이 없다는 뜻이에요. นี่ (nîi), "여기요"라며 건네세요. | 这是说你没有护照。用 นี่ (nîi)“给你”递过去。
+Blunt without a particle. Try ไม่เป็นไร{p} (mâi bpen rai), no thanks. | Ohne Höflichkeitspartikel ist das schroff. Sag ไม่เป็นไร{p} (mâi bpen rai), nein danke. | Sec sans particule de politesse. Dis ไม่เป็นไร{p} (mâi bpen rai), non merci. | Brusco sin partícula de cortesía. Prueba ไม่เป็นไร{p} (mâi bpen rai), no, gracias. | Грубовато без вежливой частицы. Скажи ไม่เป็นไร{p} (mâi bpen rai) — нет, спасибо. | 丁寧語がないとぶっきらぼうです。ไม่เป็นไร{p} (mâi bpen rai)「結構です」と言おう。 | 높임 표현이 없으면 퉁명스러워요. ไม่เป็นไร{p} (mâi bpen rai), "괜찮아요"라고 하세요. | 不加礼貌语气词显得生硬。说 ไม่เป็นไร{p} (mâi bpen rai),“不用了”。
+That says you are fine. Say what hurts: ปวด... (bpùat ...), ... hurts. | Das heißt, dir geht es gut. Sag, was wehtut: ปวด... (bpùat ...), ... tut weh. | Ça veut dire que tu vas bien. Dis ce qui fait mal : ปวด... (bpùat ...), mal à .... | Eso dice que estás bien. Di qué te duele: ปวด... (bpùat ...), me duele .... | Это значит «всё хорошо». Скажи, что болит: ปวด... (bpùat ...) — болит .... | 「元気です」という意味です。痛いところを言おう:ปวด... (bpùat ...)「〜が痛い」。 | "괜찮다"는 뜻이에요. 아픈 곳을 말하세요: ปวด... (bpùat ...), ~이 아파요. | 这是说你很好。说哪里疼:ปวด... (bpùat ...),……疼。
+She asked about heating it. Answer อุ่น (ùn), heat it, or ไม่ต้อง (mâi dtâwng), no need. | Sie hat gefragt, ob sie es aufwärmen soll. Antworte อุ่น (ùn), aufwärmen, oder ไม่ต้อง (mâi dtâwng), nicht nötig. | Elle demande s'il faut le réchauffer. Réponds อุ่น (ùn), réchauffer, ou ไม่ต้อง (mâi dtâwng), pas la peine. | Te preguntó si lo calienta. Responde อุ่น (ùn), caliéntelo, o ไม่ต้อง (mâi dtâwng), no hace falta. | Она спросила, подогреть ли. Ответь อุ่น (ùn) — подогреть, или ไม่ต้อง (mâi dtâwng) — не нужно. | 温めるか聞かれました。อุ่น (ùn)「温めて」か ไม่ต้อง (mâi dtâwng)「結構です」と答えよう。 | 데울지 물었어요. อุ่น (ùn) "데워 주세요"나 ไม่ต้อง (mâi dtâwng) "괜찮아요"로 답하세요. | 她问要不要加热。回答 อุ่น (ùn)“加热”或 ไม่ต้อง (mâi dtâwng)“不用”。
+อร่อย is for food. Say เบาหน่อย (bao nàwy), softer, or แรงหน่อย (raeng nàwy), harder. | อร่อย sagt man über Essen. Sag เบาหน่อย (bao nàwy), sanfter, oder แรงหน่อย (raeng nàwy), fester. | อร่อย se dit pour la nourriture. Dis เบาหน่อย (bao nàwy), plus doux, ou แรงหน่อย (raeng nàwy), plus fort. | อร่อย es para la comida. Di เบาหน่อย (bao nàwy), más suave, o แรงหน่อย (raeng nàwy), más fuerte. | อร่อย говорят о еде. Скажи เบาหน่อย (bao nàwy) — слабее, или แรงหน่อย (raeng nàwy) — сильнее. | อร่อย は食べ物に使います。เบาหน่อย (bao nàwy)「弱めに」か แรงหน่อย (raeng nàwy)「強めに」と言おう。 | อร่อย는 음식에 써요. เบาหน่อย (bao nàwy) "살살"이나 แรงหน่อย (raeng nàwy) "세게"라고 하세요. | อร่อย 是形容食物的。说 เบาหน่อย (bao nàwy)“轻一点”或 แรงหน่อย (raeng nàwy)“重一点”。
+She asked about your booking. Answer จองไว้แล้ว (jawng wái láew), I booked. | Sie hat nach deiner Reservierung gefragt. Antworte จองไว้แล้ว (jawng wái láew), ich habe reserviert. | Elle demande ta réservation. Réponds จองไว้แล้ว (jawng wái láew), j'ai réservé. | Te preguntó por la reserva. Responde จองไว้แล้ว (jawng wái láew), tengo reserva. | Она спросила о брони. Ответь จองไว้แล้ว (jawng wái láew) — я бронировал. | 予約について聞かれました。จองไว้แล้ว (jawng wái láew)「予約しました」と答えよう。 | 예약에 대해 물었어요. จองไว้แล้ว (jawng wái láew), "예약했어요"라고 답하세요. | 她问你有没有预订。回答 จองไว้แล้ว (jawng wái láew),“我预订了”。
+He asked how many days. Answer with a number and วัน (wan), day. | Er hat gefragt, wie viele Tage. Antworte mit einer Zahl und วัน (wan), Tag. | Il demande combien de jours. Réponds avec un nombre et วัน (wan), jour. | Te preguntó cuántos días. Responde con un número y วัน (wan), día. | Он спросил, на сколько дней. Ответь числом и словом วัน (wan) — день. | 何日か聞かれました。数字と วัน (wan)「日」で答えよう。 | 며칠인지 물었어요. 숫자와 วัน (wan), "일"로 답하세요. | 他问几天。用数字加 วัน (wan)“天”来回答。
+She asked how sweet. Say หวานน้อย (wǎan náwy), less sweet, or ปกติ (bpòk-gà-dtì), normal. | Sie hat gefragt, wie süß. Sag หวานน้อย (wǎan náwy), weniger süß, oder ปกติ (bpòk-gà-dtì), normal. | Elle demande le niveau de sucre. Dis หวานน้อย (wǎan náwy), moins sucré, ou ปกติ (bpòk-gà-dtì), normal. | Te preguntó qué tan dulce. Di หวานน้อย (wǎan náwy), menos dulce, o ปกติ (bpòk-gà-dtì), normal. | Она спросила про сладость. Скажи หวานน้อย (wǎan náwy) — поменьше сладкого, или ปกติ (bpòk-gà-dtì) — обычно. | 甘さを聞かれました。หวานน้อย (wǎan náwy)「控えめ」か ปกติ (bpòk-gà-dtì)「普通」と言おう。 | 단맛을 물었어요. หวานน้อย (wǎan náwy) "덜 달게"나 ปกติ (bpòk-gà-dtì) "보통"이라고 하세요. | 她问甜度。说 หวานน้อย (wǎan náwy)“少甜”或 ปกติ (bpòk-gà-dtì)“正常”。
+#
+# ── Decks
+Survival Thai | Thai zum Überleben | Thaï de survie | Tailandés básico | Тайский для выживания | サバイバルタイ語 | 생존 태국어 | 生存泰语
+The first 24 things to say | Die ersten 24 Dinge, die man sagt | Les 24 premières choses à dire | Las primeras 24 cosas que decir | Первые 24 фразы | 最初に言いたい24のこと | 처음 말할 24가지 | 最先要会说的24句
+Numbers | Zahlen | Nombres | Números | Числа | 数字 | 숫자 | 数字
+Count, prices and phone numbers | Zählen, Preise und Telefonnummern | Compter, prix et numéros de téléphone | Contar, precios y teléfonos | Счёт, цены и номера телефонов | 数え方、値段、電話番号 | 숫자 세기, 가격, 전화번호 | 数数、价格和电话号码
+Shopping and money | Einkaufen und Geld | Achats et argent | Compras y dinero | Покупки и деньги | 買い物とお金 | 쇼핑과 돈 | 购物和钱
+Prices, paying and bargaining | Preise, Bezahlen und Handeln | Prix, paiement et marchandage | Precios, pagar y regatear | Цены, оплата и торг | 値段、支払い、値切り | 가격, 결제, 흥정 | 价格、付款和讲价
+Food | Essen | Nourriture | Comida | Еда | 食べ物 | 음식 | 食物
+Order what you like, the way you like it | Bestelle, was du magst, wie du es magst | Commande ce que tu aimes, comme tu l'aimes | Pide lo que te gusta, como te gusta | Заказывай что хочешь и как хочешь | 好きなものを好きな味で注文 | 원하는 음식을 원하는 대로 주문 | 想吃什么,就按你的口味点
+Drinks and café | Getränke und Café | Boissons et café | Bebidas y cafetería | Напитки и кофейня | 飲み物とカフェ | 음료와 카페 | 饮品和咖啡店
+Coffee, tea and how sweet | Kaffee, Tee und wie süß | Café, thé et niveau de sucre | Café, té y cuánto azúcar | Кофе, чай и сколько сахара | コーヒー、お茶、甘さ | 커피, 차, 단맛 조절 | 咖啡、茶和甜度
+Getting around | Unterwegs | Se déplacer | Moverse | Транспорт и дорога | 移動 | 이동하기 | 出行
+Directions, taxis and trains | Wegbeschreibungen, Taxis und Bahnen | Directions, taxis et trains | Direcciones, taxis y trenes | Направления, такси и поезда | 道案内、タクシー、電車 | 길 찾기, 택시, 전철 | 方向、出租车和列车
+Time and days | Zeit und Tage | Heures et jours | Hora y días | Время и дни | 時間と曜日 | 시간과 요일 | 时间和日子
+Today, tomorrow and what time | Heute, morgen und wie spät | Aujourd'hui, demain et l'heure | Hoy, mañana y qué hora | Сегодня, завтра и который час | 今日、明日、何時 | 오늘, 내일, 몇 시 | 今天、明天和几点
+Family and people | Familie und Menschen | Famille et gens | Familia y personas | Семья и люди | 家族と人 | 가족과 사람 | 家人和身边的人
+Talk about the people around you | Sprich über die Menschen um dich herum | Parle des gens autour de toi | Habla de la gente que te rodea | Говори о людях вокруг тебя | 身の回りの人について話そう | 주변 사람들에 대해 말해요 | 谈谈你身边的人
+Home and renting | Wohnen und Mieten | Logement et location | Casa y alquiler | Жильё и аренда | 住まいと賃貸 | 집과 임대 | 住房和租房
+Rent, bills and things that break | Miete, Rechnungen und Dinge, die kaputtgehen | Loyer, factures et choses qui cassent | Alquiler, facturas y cosas que se rompen | Аренда, счета и поломки | 家賃、光熱費、壊れたもの | 월세, 공과금, 고장 난 것 | 房租、账单和坏掉的东西
+Health and pharmacy | Gesundheit und Apotheke | Santé et pharmacie | Salud y farmacia | Здоровье и аптека | 健康と薬局 | 건강과 약국 | 健康和药店
+Say what hurts and get the right medicine | Sag, was wehtut, und bekomm das richtige Mittel | Dis ce qui fait mal et obtiens le bon médicament | Di qué te duele y consigue la medicina adecuada | Скажи, что болит, и получи нужное лекарство | どこが痛いか伝えて、合う薬をもらおう | 어디가 아픈지 말하고 맞는 약을 받아요 | 说出哪里疼,拿到对症的药
+Feelings and small talk | Gefühle und Smalltalk | Émotions et bavardage | Sentimientos y charla | Чувства и разговоры | 気持ちと雑談 | 감정과 가벼운 대화 | 感受和闲聊
+How are you, and what you really mean | Wie geht's, und was du wirklich meinst | Comment ça va, et ce que tu veux vraiment dire | Cómo estás, y lo que de verdad quieres decir | Как дела и что ты на самом деле имеешь в виду | 元気?と本当に言いたいこと | 안부 인사와 진짜 하고 싶은 말 | 你好吗,以及你真正想说的
+Places in town | Orte in der Stadt | Lieux en ville | Lugares de la ciudad | Места в городе | 街の場所 | 동네의 장소 | 城里的地方
+Where things are and how to ask | Wo was ist und wie man fragt | Où sont les choses et comment demander | Dónde está cada cosa y cómo preguntar | Где что находится и как спросить | 場所と尋ね方 | 어디에 있는지, 어떻게 묻는지 | 东西在哪儿,怎么问
+#
+# ── Word meanings (course words, letter key words, deck items) A–L
+ATM | Geldautomat | distributeur | cajero automático | банкомат | ATM | ATM | 自动取款机
+Friday | Freitag | vendredi | viernes | пятница | 金曜日 | 금요일 | 星期五
+I | ich | je | yo | я | 私 | 나 | 我
+I (male) | ich (Mann) | je (homme) | yo (hombre) | я (мужчина) | 僕(男性) | 나(남성) | 我(男性用)
+I don't understand | ich verstehe nicht | je ne comprends pas | no entiendo | я не понимаю | わかりません | 이해 못 해요 | 我听不懂
+I don't want it | ich will es nicht | je n'en veux pas | no lo quiero | не надо | いりません | 필요 없어요 | 我不要
+I'll take it | ich nehme es | je le prends | me lo llevo | беру | それにします | 이걸로 할게요 | 我要这个
+I'm fine | mir geht's gut | je vais bien | estoy bien | всё хорошо | 元気です | 잘 지내요 | 我很好
+I'm full | ich bin satt | je n'ai plus faim | estoy lleno | я сыт | お腹いっぱい | 배불러요 | 我吃饱了
+Monday | Montag | lundi | lunes | понедельник | 月曜日 | 월요일 | 星期一
+Montho | Montho | Montho | Montho | Монтхо | モントー | 몬토 | 蒙陀
+OK | OK | d'accord | vale | ладно | OK | 좋아요 | 好
+Saturday | Samstag | samedi | sábado | суббота | 土曜日 | 토요일 | 星期六
+Sunday | Sonntag | dimanche | domingo | воскресенье | 日曜日 | 일요일 | 星期日
+Thai iced tea | Thai-Eistee | thé glacé thaï | té tailandés con hielo | тайский чай со льдом | タイティー | 타이 아이스티 | 泰式冰茶
+Thursday | Donnerstag | jeudi | jueves | четверг | 木曜日 | 목요일 | 星期四
+Tuesday | Dienstag | mardi | martes | вторник | 火曜日 | 화요일 | 星期二
+Wednesday | Mittwoch | mercredi | miércoles | среда | 水曜日 | 수요일 | 星期三
+Wi-Fi password | WLAN-Passwort | mot de passe Wi-Fi | contraseña del wifi | пароль от Wi-Fi | Wi-Fiのパスワード | 와이파이 비밀번호 | Wi-Fi密码
+a little | ein bisschen | un peu | un poco | немного | 少し | 조금 | 一点
+a small discount? | ein kleiner Rabatt? | une petite remise ? | ¿un pequeño descuento? | небольшую скидку? | 少し安くなる? | 조금 깎아 줄 수 있어요? | 能便宜一点吗?
+after meals | nach dem Essen | après les repas | después de las comidas | после еды | 食後 | 식후 | 饭后
+agreed | abgemacht | d'accord | de acuerdo | договорились | 了解 | 좋아요, 그렇게 해요 | 说定了
+air conditioner | Klimaanlage | climatiseur | aire acondicionado | кондиционер | エアコン | 에어컨 | 空调
+airport | Flughafen | aéroport | aeropuerto | аэропорт | 空港 | 공항 | 机场
+allergic to | allergisch gegen | allergique à | alérgico a | аллергия на | 〜アレルギー | ~ 알레르기가 있다 | 对……过敏
+allergic to peanuts | allergisch gegen Erdnüsse | allergique aux cacahuètes | alérgico al cacahuete | аллергия на арахис | ピーナッツアレルギー | 땅콩 알레르기가 있다 | 对花生过敏
+already | schon | déjà | ya | уже | もう | 이미 | 已经
+another glass | noch ein Glas | un autre verre | otro vaso | ещё стакан | もう一杯 | 한 잔 더 | 再来一杯
+around here | hier in der Nähe | par ici | por aquí | где-то здесь | この辺 | 이 근처 | 这附近
+arrive | ankommen | arriver | llegar | прибыть | 着く | 도착하다 | 到达
+aunt | Tante | tante | tía | тётя | おば | 이모, 고모 | 阿姨
+bag | Tüte | sac | bolsa | пакет | 袋 | 봉투 | 袋子
+baht | Baht | baht | baht | бат | バーツ | 바트 | 泰铢
+bank | Bank | banque | banco | банк | 銀行 | 은행 | 银行
+barber | Friseur | coiffeur | peluquería | парикмахерская | 床屋 | 이발소 | 理发店
+basin | Schüssel | bassine | palangana | таз | たらい | 대야 | 盆
+be at | sein (an einem Ort) | être (quelque part) | estar en | находиться | 〜にいる | ~에 있다 | 在
+beach | Strand | plage | playa | пляж | ビーチ | 해변 | 海滩
+beautiful | schön | beau | bonito | красивый | きれい | 아름다운 | 漂亮
+bed sheet | Bettlaken | drap | sábana | простыня | シーツ | 침대 시트 | 床单
+bee | Biene | abeille | abeja | пчела | 蜂 | 벌 | 蜜蜂
+beef | Rindfleisch | bœuf | ternera | говядина | 牛肉 | 소고기 | 牛肉
+beer | Bier | bière | cerveza | пиво | ビール | 맥주 | 啤酒
+before meals | vor dem Essen | avant les repas | antes de las comidas | до еды | 食前 | 식전 | 饭前
+bell | Glocke | cloche | campana | колокол | 鐘 | 종 | 钟
+big | groß | grand | grande | большой | 大きい | 큰 | 大
+blended | gemixt | mixé | batido | блендерный | スムージー | 갈아 만든 | 冰沙
+boat | Boot | bateau | barco | лодка | 船 | 배 | 船
+body | Körper | corps | cuerpo | тело | 体 | 몸 | 身体
+bored | gelangweilt | s'ennuyer | aburrido | скучно | 退屈 | 지루한 | 无聊
+bottle | Flasche | bouteille | botella | бутылка | 瓶 | 병 | 瓶子
+broken | kaputt | cassé | roto | сломан | 壊れた | 고장 난 | 坏了
+buffalo | Wasserbüffel | buffle | búfalo | буйвол | 水牛 | 물소 | 水牛
+burn | brennen | brûler | quemarse | гореть | 燃える | 타다 | 烧
+bus | Bus | bus | autobús | автобус | バス | 버스 | 公交车
+busy | beschäftigt | occupé | ocupado | занят | 忙しい | 바쁜 | 忙
+buy | kaufen | acheter | comprar | покупать | 買う | 사다 | 买
+café | Café | café | cafetería | кофейня | カフェ | 카페 | 咖啡馆
+call an ambulance | einen Krankenwagen rufen | appeler une ambulance | llamar a una ambulancia | вызвать скорую | 救急車を呼ぶ | 구급차를 부르다 | 叫救护车
+can I pay by transfer? | kann ich überweisen? | je peux payer par virement ? | ¿puedo pagar por transferencia? | можно переводом? | 振込で払える? | 계좌이체 돼요? | 可以转账吗?
+can I try it on? | kann ich es anprobieren? | je peux l'essayer ? | ¿me lo puedo probar? | можно примерить? | 試着できる? | 입어 봐도 돼요? | 可以试穿吗?
+can you lower the price? | geht es billiger? | vous pouvez baisser le prix ? | ¿me lo deja más barato? | можно подешевле? | 安くできる? | 깎아 줄 수 있어요? | 能便宜点吗?
+can you speak slowly? | können Sie langsam sprechen? | vous pouvez parler lentement ? | ¿puede hablar despacio? | можете говорить медленнее? | ゆっくり話してもらえますか? | 천천히 말해 줄 수 있어요? | 可以说慢一点吗?
+can't | kann nicht | impossible | no se puede | нельзя | できない | 안 돼요 | 不行
+can't sleep | kann nicht schlafen | je n'arrive pas à dormir | no puedo dormir | не могу уснуть | 眠れない | 잠이 안 와요 | 睡不着
+can, OK | kann, okay | possible, d'accord | se puede, vale | можно, хорошо | できる、OK | 돼요, 좋아요 | 可以
+cash | Bargeld | espèces | efectivo | наличные | 現金 | 현금 | 现金
+catch | fangen | attraper | atrapar | ловить | つかむ | 잡다 | 抓
+chain | Kette | chaîne | cadena | цепь | 鎖 | 사슬 | 链子
+change (money back) | Wechselgeld | monnaie | cambio | сдача | おつり | 거스름돈 | 找零
+charcoal | Holzkohle | charbon de bois | carbón | уголь | 炭 | 숯 | 木炭
+cheap | billig | pas cher | barato | дешёвый | 安い | 싼 | 便宜
+cheers | Prost | santé | salud | будем! | 乾杯 | 건배 | 干杯
+chest | Truhe | coffre | cofre | сундук | 箱 | 상자 | 箱子
+chicken | Huhn | poulet | pollo | курица | 鶏肉 | 닭고기 | 鸡肉
+child | Kind | enfant | niño | ребёнок | 子ども | 아이 | 孩子
+chili | Chili | piment | chile | перец чили | 唐辛子 | 고추 | 辣椒
+clean | putzen | nettoyer | limpiar | убирать | 掃除する | 청소하다 | 打扫
+cloth | Stoff | tissu | tela | ткань | 布 | 천 | 布
+coconut water | Kokoswasser | eau de coco | agua de coco | кокосовая вода | ココナッツウォーター | 코코넛 워터 | 椰子水
+coffee | Kaffee | café | café | кофе | コーヒー | 커피 | 咖啡
+cold | kalt | froid | frío | холодный | 冷たい | 차가운 | 冰的
+cold (weather) | kalt (Wetter) | froid (temps) | frío (tiempo) | холодно (погода) | 寒い | 추운 | 冷(天气)
+colour | Farbe | couleur | color | цвет | 色 | 색깔 | 颜色
+come | kommen | venir | venir | приходить | 来る | 오다 | 来
+condo | Eigentumswohnung | appartement | piso | кондоминиум | コンドミニアム | 콘도 | 公寓
+contract | Vertrag | contrat | contrato | договор | 契約 | 계약 | 合同
+corner | Ecke | coin | esquina | угол | 角 | 모퉁이 | 角落
+cough | husten | tousser | tos | кашель | 咳 | 기침 | 咳嗽
+cow | Kuh | vache | vaca | корова | 牛 | 소 | 牛
+crossroads | Kreuzung | carrefour | cruce | перекрёсток | 交差点 | 사거리 | 十字路口
+cymbals | Zimbeln | cymbales | címbalos | тарелочки | シンバル | 심벌즈 | 钹
+day | Tag | jour | día | день | 日 | 날 | 天
+delicious | lecker | délicieux | delicioso | вкусно | おいしい | 맛있는 | 好吃
+dentist | Zahnarzt | dentiste | dentista | стоматолог | 歯医者 | 치과 의사 | 牙医
+deposit | Kaution | caution | fianza | залог | 敷金 | 보증금 | 押金
+diarrhoea | Durchfall | diarrhée | diarrea | диарея | 下痢 | 설사 | 腹泻
+dizzy | schwindelig | avoir le vertige | mareado | кружится голова | めまい | 어지러운 | 头晕
+do | machen | faire | hacer | делать | する | 하다 | 做
+do the laundry | Wäsche waschen | faire la lessive | lavar la ropa | стирать | 洗濯する | 빨래하다 | 洗衣服
+doctor | Arzt | médecin | médico | врач | 医者 | 의사 | 医生
+dog | Hund | chien | perro | собака | 犬 | 개 | 狗
+don't have | habe nicht | je n'ai pas | no tengo | нет | ない | 없어요 | 没有
+don't like | mag nicht | je n'aime pas | no me gusta | не нравится | 好きじゃない | 안 좋아해요 | 不喜欢
+eat | essen | manger | comer | есть | 食べる | 먹다 | 吃
+eat here | hier essen | manger sur place | para comer aquí | здесь | 店内で食べる | 여기서 먹을게요 | 在这里吃
+egg | Ei | œuf | huevo | яйцо | 卵 | 달걀 | 鸡蛋
+eight | acht | huit | ocho | восемь | 8 | 여덟 | 八
+elder | alter Mann | vieillard | anciano | старик | 老人 | 노인 | 老人
+electricity bill | Stromrechnung | facture d'électricité | factura de la luz | счёт за электричество | 電気代 | 전기 요금 | 电费
+elephant | Elefant | éléphant | elefante | слон | 象 | 코끼리 | 大象
+eleven | elf | onze | once | одиннадцать | 11 | 열하나 | 十一
+exactly | genau | exactement | exacto | точно | ぴったり | 정확히 | 正好
+expensive | teuer | cher | caro | дорого | 高い | 비싼 | 贵
+eye | Auge | œil | ojo | глаз | 目 | 눈 | 眼睛
+family | Familie | famille | familia | семья | 家族 | 가족 | 家庭
+far | weit | loin | lejos | далеко | 遠い | 먼 | 远
+father | Vater | père | padre | отец | 父 | 아버지 | 父亲
+fierce | wild | féroce | feroz | свирепый | 獰猛な | 사나운 | 凶
+fish | Fisch | poisson | pescado | рыба | 魚 | 생선 | 鱼
+five | fünf | cinq | cinco | пять | 5 | 다섯 | 五
+flag | Fahne | drapeau | bandera | флаг | 旗 | 깃발 | 旗子
+forest | Wald | forêt | bosque | лес | 森 | 숲 | 森林
+four | vier | quatre | cuatro | четыре | 4 | 넷 | 四
+free, not busy | frei, nicht beschäftigt | libre | libre | свободен | 暇 | 한가한 | 有空
+friend | Freund | ami | amigo | друг | 友達 | 친구 | 朋友
+fruit juice | Fruchtsaft | jus de fruits | zumo de fruta | фруктовый сок | フルーツジュース | 과일 주스 | 果汁
+fun | Spaß | amusant | divertido | весело | 楽しい | 재미있는 | 好玩
+giant | Riese | géant | gigante | великан | 巨人 | 거인 | 巨人
+glad | froh | content | contento | рад | うれしい | 기쁜 | 高兴
+glass | Glas | verre | vaso | стакан | グラス | 잔 | 杯子
+go | gehen | aller | ir | идти | 行く | 가다 | 去
+go back | zurückgehen | rentrer | volver | возвращаться | 帰る | 돌아가다 | 回去
+goad | Stachelstock | aiguillon | aguijón | стрекало | 突き棒 | 몰이 막대 | 刺棒
+good | gut | bon | bueno | хороший | よい | 좋은 | 好
+good luck | viel Glück | bonne chance | buena suerte | удачи | 幸運を | 행운을 빌어요 | 祝你好运
+goodbye | auf Wiedersehen | au revoir | adiós | до свидания | さようなら | 안녕히 계세요 | 再见
+grandfather (father's side) | Großvater (väterlicherseits) | grand-père paternel | abuelo paterno | дедушка (по отцу) | 祖父(父方) | 친할아버지 | 爷爷
+grandfather (mother's side) | Großvater (mütterlicherseits) | grand-père maternel | abuelo materno | дедушка (по матери) | 祖父(母方) | 외할아버지 | 外公
+grandmother (father's side) | Großmutter (väterlicherseits) | grand-mère paternelle | abuela paterna | бабушка (по отцу) | 祖母(父方) | 친할머니 | 奶奶
+grandmother (mother's side) | Großmutter (mütterlicherseits) | grand-mère maternelle | abuela materna | бабушка (по матери) | 祖母(母方) | 외할머니 | 外婆
+green | grün | vert | verde | зелёный | 緑 | 초록 | 绿色
+green tea | grüner Tee | thé vert | té verde | зелёный чай | 緑茶 | 녹차 | 绿茶
+gym | Fitnessstudio | salle de sport | gimnasio | спортзал | ジム | 헬스장 | 健身房
+half | halb | moitié | medio | половина | 半分 | 반 | 一半
+hand | Hand | main | mano | рука | 手 | 손 | 手
+have | haben | avoir | tener | есть, иметь | ある | 있다 | 有
+have a fever | Fieber haben | avoir de la fièvre | tener fiebre | температура | 熱がある | 열이 나다 | 发烧
+headache | Kopfschmerzen | mal de tête | dolor de cabeza | головная боль | 頭痛 | 두통 | 头疼
+headdress | Kopfschmuck | coiffe | tocado | головной убор | 冠 | 머리 장식 | 头饰
+hello | hallo | bonjour | hola | здравствуйте | こんにちは | 안녕하세요 | 你好
+help! | Hilfe! | au secours ! | ¡socorro! | помогите! | 助けて! | 도와주세요! | 救命!
+hermit | Einsiedler | ermite | ermitaño | отшельник | 仙人 | 은자 | 隐士
+hold on | Moment mal | attends | espera | подожди | ちょっと待って | 잠깐만요 | 等一下
+horse | Pferd | cheval | caballo | лошадь | 馬 | 말 | 马
+hospital | Krankenhaus | hôpital | hospital | больница | 病院 | 병원 | 医院
+hot | heiß | chaud | caliente | горячий | 熱い | 뜨거운 | 热
+hotel | Hotel | hôtel | hotel | отель | ホテル | 호텔 | 酒店
+hour | Stunde | heure | hora | час | 時間 | 시간 | 小时
+house | Haus | maison | casa | дом | 家 | 집 | 房子
+how are you? | wie geht's? | comment ça va ? | ¿cómo estás? | как дела? | 元気? | 잘 지내요? | 你好吗?
+how many pills each time? | wie viele Tabletten pro Mal? | combien de comprimés à chaque fois ? | ¿cuántas pastillas cada vez? | сколько таблеток за раз? | 1回何錠? | 한 번에 몇 알이요? | 每次几片?
+how many? | wie viele? | combien ? | ¿cuántos? | сколько? | いくつ? | 몇 개? | 几个?
+how much to go there? | was kostet die Fahrt dorthin? | combien pour y aller ? | ¿cuánto cuesta ir allí? | сколько стоит доехать? | そこまでいくら? | 거기까지 얼마예요? | 去那里多少钱?
+how much? | wie viel? | combien ? | ¿cuánto? | сколько? | いくら? | 얼마예요? | 多少钱?
+how old are you? | wie alt bist du? | quel âge as-tu ? | ¿cuántos años tienes? | сколько тебе лет? | 何歳? | 몇 살이에요? | 你几岁?
+hundred | hundert | cent | cien | сто | 百 | 백 | 百
+hundred thousand | hunderttausend | cent mille | cien mil | сто тысяч | 十万 | 십만 | 十万
+hungry | hungrig | avoir faim | tener hambre | голоден | お腹がすいた | 배고픈 | 饿
+husband | Ehemann | mari | marido | муж | 夫 | 남편 | 丈夫
+ice | Eis | glaçons | hielo | лёд | 氷 | 얼음 | 冰块
+iced coffee | Eiskaffee | café glacé | café con hielo | кофе со льдом | アイスコーヒー | 아이스커피 | 冰咖啡
+if | wenn | si | si | если | もし | 만약 | 如果
+immigration office | Einwanderungsbehörde | bureau de l'immigration | oficina de inmigración | иммиграционная служба | 入国管理局 | 출입국 사무소 | 移民局
+in the afternoon | am Nachmittag | l'après-midi | por la tarde | днём | 午後に | 오후에 | 下午
+in the evening | am Abend | le soir | por la noche | вечером | 夕方に | 저녁에 | 傍晚
+in the morning | am Morgen | le matin | por la mañana | утром | 朝に | 아침에 | 早上
+insurance | Versicherung | assurance | seguro | страховка | 保険 | 보험 | 保险
+internet | Internet | internet | internet | интернет | インターネット | 인터넷 | 网络
+is it far? | ist es weit? | c'est loin ? | ¿está lejos? | далеко? | 遠い? | 멀어요? | 远吗?
+junk boat | Dschunke | jonque | junco | джонка | ジャンク船 | 정크선 | 帆船
+just looking | ich schaue nur | je regarde juste | solo estoy mirando | просто смотрю | 見ているだけ | 그냥 볼게요 | 随便看看
+key | Schlüssel | clé | llave | ключ | 鍵 | 열쇠 | 钥匙
+kite | Drachen | cerf-volant | cometa | воздушный змей | 凧 | 연 | 风筝
+landlord | Vermieter | propriétaire | casero | хозяин квартиры | 大家 | 집주인 | 房东
+late | spät | en retard | tarde | поздно | 遅い | 늦은 | 晚
+later | später | plus tard | más tarde | позже | 後で | 나중에 | 以后
+laundry shop | Wäscherei | laverie | lavandería | прачечная | クリーニング店 | 세탁소 | 洗衣店
+leaf | Blatt | feuille | hoja | лист | 葉 | 잎 | 叶子
+left | links | gauche | izquierda | налево | 左 | 왼쪽 | 左
+leg | Bein | jambe | pierna | нога | 脚 | 다리 | 腿
+less sweet | weniger süß | moins sucré | menos dulce | поменьше сладкого | 甘さ控えめ | 덜 달게 | 少甜
+lid | Deckel | couvercle | tapa | крышка | ふた | 뚜껑 | 盖子
+like | mögen | aimer | gustar | нравиться | 好き | 좋아하다 | 喜欢
+long | lang | long | largo | длинный | 長い | 긴 | 长
+look | schauen | regarder | mirar | смотреть | 見る | 보다 | 看
+love | lieben | aimer | amar | любить | 愛する | 사랑하다 | 爱
+#
+# ── Word meanings M–Z
+make a U-turn | wenden | faire demi-tour | dar la vuelta | развернуться | Uターンする | 유턴하다 | 掉头
+man | Mann | homme | hombre | мужчина | 男性 | 남자 | 男人
+market | Markt | marché | mercado | рынок | 市場 | 시장 | 市场
+married | verheiratet | marié | casado | женат, замужем | 既婚 | 결혼했어요 | 已婚
+massage shop | Massagesalon | salon de massage | local de masajes | массажный салон | マッサージ店 | 마사지 숍 | 按摩店
+medicine | Medikament | médicament | medicina | лекарство | 薬 | 약 | 药
+milk | Milch | lait | leche | молоко | 牛乳 | 우유 | 牛奶
+million | Million | million | millón | миллион | 百万 | 백만 | 百万
+minute | Minute | minute | minuto | минута | 分 | 분 | 分钟
+miss (someone) | vermissen | manquer (à qqn) | echar de menos | скучать | 恋しい | 보고 싶다 | 想念
+monkey | Affe | singe | mono | обезьяна | 猿 | 원숭이 | 猴子
+month | Monat | mois | mes | месяц | 月 | 달 | 月
+mosquito | Mücke | moustique | mosquito | комар | 蚊 | 모기 | 蚊子
+mother | Mutter | mère | madre | мать | 母 | 어머니 | 母亲
+motorbike taxi | Motorradtaxi | moto-taxi | mototaxi | мототакси | バイクタクシー | 오토바이 택시 | 摩的
+mouse | Maus | souris | ratón | мышь | ネズミ | 쥐 | 老鼠
+move out | ausziehen | déménager | mudarse | съехать | 引っ越す | 이사 나가다 | 搬走
+near | nah | près | cerca | близко | 近い | 가까운 | 近
+neighbour | Nachbar | voisin | vecino | сосед | 隣人 | 이웃 | 邻居
+new | neu | nouveau | nuevo | новый | 新しい | 새로운 | 新
+news | Nachrichten | nouvelles | noticias | новости | ニュース | 뉴스 | 新闻
+niece, nephew, grandchild | Nichte, Neffe, Enkel | nièce, neveu, petit-enfant | sobrino, nieto | племянник, внук | 甥、姪、孫 | 조카, 손주 | 侄子、外甥、孙子
+night | Nacht | nuit | noche | ночь | 夜 | 밤 | 晚上
+nine | neun | neuf | nueve | девять | 9 | 아홉 | 九
+no MSG | ohne Glutamat | sans glutamate | sin glutamato | без глутамата | 化学調味料なし | MSG 빼고 | 不放味精
+no bag, thanks | keine Tüte, danke | pas de sac, merci | sin bolsa, gracias | пакет не нужен | 袋はいりません | 봉투는 괜찮아요 | 不用袋子,谢谢
+no ice | ohne Eis | sans glaçons | sin hielo | без льда | 氷なし | 얼음 빼고 | 不加冰
+no problem | kein Problem | pas de souci | no pasa nada | ничего страшного | 大丈夫 | 괜찮아요 | 没关系
+no running water | kein fließendes Wasser | pas d'eau courante | no sale agua | нет воды | 水が出ない | 물이 안 나와요 | 没有水
+no straw | ohne Strohhalm | sans paille | sin pajita | без трубочки | ストローなし | 빨대 빼고 | 不要吸管
+no sugar | ohne Zucker | sans sucre | sin azúcar | без сахара | 砂糖なし | 설탕 없이 | 不加糖
+no, that's not it | nein, das stimmt nicht | non, ce n'est pas ça | no, no es eso | нет, не то | いいえ、違います | 아니요, 그게 아니에요 | 不,不是
+noodle soup | Nudelsuppe | soupe de nouilles | sopa de fideos | суп с лапшой | 麺スープ | 국수 | 汤面
+not | nicht | ne … pas | no | не | 〜ない | 아니다 | 不
+not cooling | kühlt nicht | ne refroidit pas | no enfría | не охлаждает | 冷えない | 시원하지 않아요 | 不制冷
+not spicy | nicht scharf | pas épicé | no picante | не острое | 辛くない | 안 매운 | 不辣
+not sure | nicht sicher | pas sûr | no estoy seguro | не уверен | よくわからない | 잘 모르겠어요 | 不确定
+novice monk | Novize | novice | novicio | послушник | 少年僧 | 사미승 | 小沙弥
+now | jetzt | maintenant | ahora | сейчас | 今 | 지금 | 现在
+number | Zahl | numéro | número | номер | 番号 | 번호 | 号码
+o'clock | Uhr | heure(s) | en punto | час (о времени) | 〜時 | ~시 | 点钟
+older sibling | ältere Geschwister | aîné(e) | hermano mayor | старший брат или сестра | 兄、姉 | 형, 언니, 오빠, 누나 | 哥哥、姐姐
+one | eins | un | uno | один | 1 | 하나 | 一
+one more plate | noch einen Teller | une assiette de plus | otro plato | ещё порцию | もう一皿 | 한 접시 더 | 再来一盘
+orange juice | Orangensaft | jus d'orange | zumo de naranja | апельсиновый сок | オレンジジュース | 오렌지 주스 | 橙汁
+owl | Eule | hibou | búho | сова | フクロウ | 부엉이 | 猫头鹰
+park | Park | parc | parque | парк | 公園 | 공원 | 公园
+partner | Partner | partenaire | pareja | партнёр | 恋人 | 애인 | 恋人
+pavilion | Pavillon | pavillon | pabellón | павильон | あずまや | 정자 | 凉亭
+pay by card | mit Karte zahlen | payer par carte | pagar con tarjeta | оплатить картой | カードで払う | 카드로 결제 | 刷卡
+pedestal | Sockel | socle | pedestal | постамент | 台座 | 받침대 | 底座
+person | Mensch | personne | persona | человек | 人 | 사람 | 人
+petrol station | Tankstelle | station-service | gasolinera | заправка | ガソリンスタンド | 주유소 | 加油站
+pharmacy | Apotheke | pharmacie | farmacia | аптека | 薬局 | 약국 | 药店
+phone number | Telefonnummer | numéro de téléphone | número de teléfono | номер телефона | 電話番号 | 전화번호 | 电话号码
+pier | Anlegestelle | embarcadère | muelle | пристань | 船着き場 | 선착장 | 码头
+plain water | stilles Wasser | eau plate | agua natural | обычная вода | 水 | 생수 | 白开水
+plate | Teller | assiette | plato | тарелка | 皿 | 접시 | 盘子
+police station | Polizeiwache | commissariat | comisaría | полицейский участок | 警察署 | 경찰서 | 警察局
+polite (female) | höflich (Frau) | politesse (femme) | cortesía (mujer) | вежливость (женщина) | 丁寧語(女性) | 높임말(여성) | 礼貌语气(女性)
+polite (male) | höflich (Mann) | politesse (homme) | cortesía (hombre) | вежливость (мужчина) | 丁寧語(男性) | 높임말(남성) | 礼貌语气(男性)
+pork | Schweinefleisch | porc | cerdo | свинина | 豚肉 | 돼지고기 | 猪肉
+post office | Post | bureau de poste | correos | почта | 郵便局 | 우체국 | 邮局
+power cut | Stromausfall | coupure de courant | apagón | отключили свет | 停電 | 정전 | 停电
+price | Preis | prix | precio | цена | 値段 | 가격 | 价格
+pull | ziehen | tirer | tirar | тянуть | 引く | 당기다 | 拉
+question word | Fragewort | mot interrogatif | partícula interrogativa | вопросительная частица | 疑問の言葉 | 의문사 | 疑问词
+really? | wirklich? | vraiment ? | ¿en serio? | правда? | 本当? | 정말요? | 真的吗?
+receipt | Quittung | reçu | recibo | чек | レシート | 영수증 | 收据
+red | rot | rouge | rojo | красный | 赤 | 빨강 | 红色
+rent | Miete | loyer | alquiler | аренда | 家賃 | 월세 | 房租
+repair | reparieren | réparer | reparar | чинить | 修理する | 수리하다 | 修理
+repairman | Handwerker | réparateur | técnico | мастер | 修理屋さん | 수리 기사 | 修理工
+restaurant | Restaurant | restaurant | restaurante | ресторан | レストラン | 식당 | 餐厅
+rice | Reis | riz | arroz | рис | ご飯 | 밥 | 米饭
+rice field | Reisfeld | rizière | arrozal | рисовое поле | 田んぼ | 논 | 稻田
+right | rechts | droite | derecha | направо | 右 | 오른쪽 | 右
+right now | sofort | tout de suite | ahora mismo | прямо сейчас | 今すぐ | 지금 당장 | 马上
+ring | Ring | bague | anillo | кольцо | 指輪 | 반지 | 戒指
+road | Straße | route | carretera | дорога | 道路 | 도로 | 马路
+room | Zimmer | chambre | habitación | комната | 部屋 | 방 | 房间
+room for rent | Zimmer frei | chambre à louer | habitación en alquiler | сдаётся комната | 空室あり | 빈방 있음 | 有房出租
+rubbish | Müll | ordures | basura | мусор | ごみ | 쓰레기 | 垃圾
+sad, sorry | traurig, tut mir leid | triste, désolé | triste, lo siento | грустно, жаль | 悲しい、残念 | 슬픈, 유감인 | 难过、遗憾
+salty | salzig | salé | salado | солёный | しょっぱい | 짠 | 咸
+scan to pay | per QR-Code zahlen | payer en scannant | pagar con QR | оплата по QR | QRで払う | QR로 결제 | 扫码付款
+school | Schule | école | escuela | школа | 学校 | 학교 | 学校
+sea | Meer | mer | mar | море | 海 | 바다 | 大海
+sell | verkaufen | vendre | vender | продавать | 売る | 팔다 | 卖
+seven | sieben | sept | siete | семь | 7 | 일곱 | 七
+shop | Laden | boutique | tienda | магазин | 店 | 가게 | 商店
+shopping mall | Einkaufszentrum | centre commercial | centro comercial | торговый центр | ショッピングモール | 쇼핑몰 | 商场
+shrimp | Garnele | crevette | gamba | креветка | エビ | 새우 | 虾
+side street | Seitenstraße | ruelle | callejón | переулок | 路地 | 골목 | 小巷
+single | ledig | célibataire | soltero | холост, не замужем | 独身 | 싱글 | 单身
+six | sechs | six | seis | шесть | 6 | 여섯 | 六
+size | Größe | taille | talla | размер | サイズ | 사이즈 | 尺码
+skytrain | Hochbahn | métro aérien | tren elevado | скайтрейн | スカイトレイン | 지상철 | 轻轨
+sleepy | müde | avoir sommeil | con sueño | хочется спать | 眠い | 졸린 | 困
+small | klein | petit | pequeño | маленький | 小さい | 작은 | 小
+snake | Schlange | serpent | serpiente | змея | 蛇 | 뱀 | 蛇
+soda | Sodawasser | eau gazeuse | soda | газировка | ソーダ | 탄산수 | 苏打水
+soldier | Soldat | soldat | soldado | солдат | 兵士 | 군인 | 士兵
+son, daughter | Sohn, Tochter | fils, fille | hijo, hija | сын, дочь | 息子、娘 | 아들, 딸 | 儿子、女儿
+sore throat | Halsschmerzen | mal de gorge | dolor de garganta | болит горло | 喉が痛い | 목이 아파요 | 喉咙疼
+sorry, excuse me | Entschuldigung | pardon, excusez-moi | perdón, disculpe | извините | すみません | 죄송합니다 | 对不起
+sour | sauer | acide | ácido | кислый | 酸っぱい | 신 | 酸
+spicy | scharf | épicé | picante | острый | 辛い | 매운 | 辣
+station | Bahnhof | gare | estación | станция | 駅 | 역 | 车站
+sticky rice | Klebreis | riz gluant | arroz glutinoso | клейкий рис | もち米 | 찹쌀밥 | 糯米饭
+stomach ache | Bauchschmerzen | mal au ventre | dolor de estómago | болит живот | 腹痛 | 배가 아파요 | 肚子疼
+stop here | hier anhalten | arrêtez-vous ici | pare aquí | остановите здесь | ここで止めて | 여기서 세워 주세요 | 停在这里
+straight on | geradeaus | tout droit | todo recto | прямо | まっすぐ | 직진 | 直走
+straw | Strohhalm | paille | pajita | трубочка | ストロー | 빨대 | 吸管
+study | lernen | étudier | estudiar | учиться | 勉強する | 공부하다 | 学习
+subway | U-Bahn | métro | metro | метро | 地下鉄 | 지하철 | 地铁
+sugar | Zucker | sucre | azúcar | сахар | 砂糖 | 설탕 | 糖
+sweet | süß | sucré | dulce | сладкий | 甘い | 단 | 甜
+table | Tisch | table | mesa | стол | テーブル | 탁자 | 桌子
+teeth | Zähne | dents | dientes | зубы | 歯 | 이 | 牙齿
+temple | Tempel | temple | templo | храм | 寺 | 사원 | 寺庙
+ten | zehn | dix | diez | десять | 10 | 열 | 十
+ten thousand | zehntausend | dix mille | diez mil | десять тысяч | 一万 | 만 | 一万
+thank you | danke | merci | gracias | спасибо | ありがとう | 감사합니다 | 谢谢
+that one | das da | celui-là | ese | вон тот | あれ | 저거 | 那个
+the bill, please | die Rechnung, bitte | l'addition, s'il vous plaît | la cuenta, por favor | счёт, пожалуйста | お会計お願いします | 계산서 주세요 | 买单
+there | dort | là-bas | allí | там | そこ | 거기 | 那里
+thirty | dreißig | trente | treinta | тридцать | 30 | 서른 | 三十
+this one | das hier | celui-ci | este | вот этот | これ | 이거 | 这个
+thousand | tausend | mille | mil | тысяча | 千 | 천 | 千
+three | drei | trois | tres | три | 3 | 셋 | 三
+three times a day | dreimal täglich | trois fois par jour | tres veces al día | три раза в день | 1日3回 | 하루 세 번 | 一天三次
+ticket | Fahrkarte | billet | billete | билет | 切符 | 표 | 票
+tiger | Tiger | tigre | tigre | тигр | トラ | 호랑이 | 老虎
+tired | müde | fatigué | cansado | устал | 疲れた | 피곤한 | 累
+to take away | zum Mitnehmen | à emporter | para llevar | с собой | 持ち帰り | 포장이요 | 打包
+today | heute | aujourd'hui | hoy | сегодня | 今日 | 오늘 | 今天
+toilet | Toilette | toilettes | baño | туалет | トイレ | 화장실 | 厕所
+tomorrow | morgen | demain | mañana | завтра | 明日 | 내일 | 明天
+too expensive | zu teuer | trop cher | demasiado caro | слишком дорого | 高すぎる | 너무 비싸요 | 太贵了
+tray | Tablett | plateau | bandeja | поднос | お盆 | 쟁반 | 托盘
+tree | Baum | arbre | árbol | дерево | 木 | 나무 | 树
+turn left | links abbiegen | tourner à gauche | gire a la izquierda | поверните налево | 左に曲がる | 좌회전 | 左转
+turn right | rechts abbiegen | tourner à droite | gire a la derecha | поверните направо | 右に曲がる | 우회전 | 右转
+turtle | Schildkröte | tortue | tortuga | черепаха | 亀 | 거북 | 乌龟
+twenty | zwanzig | vingt | veinte | двадцать | 20 | 스물 | 二十
+twenty-one | einundzwanzig | vingt et un | veintiuno | двадцать один | 21 | 스물하나 | 二十一
+two | zwei | deux | dos | два | 2 | 둘 | 二
+uncle | Onkel | oncle | tío | дядя | おじ | 삼촌, 큰아버지 | 伯伯
+unwell | krank | malade | enfermo | плохо себя чувствую | 体調が悪い | 몸이 안 좋아요 | 不舒服
+up ahead | da vorne | devant | más adelante | впереди | この先 | 앞쪽 | 前面
+use the meter | Taxameter einschalten | mettez le compteur | ponga el taxímetro | включите счётчик | メーターを使って | 미터기 켜 주세요 | 打表
+vegetable | Gemüse | légume | verdura | овощ | 野菜 | 채소 | 蔬菜
+vegetarian | vegetarisch | végétarien | vegetariano | вегетарианский | ベジタリアン | 채식 | 素食
+very | sehr | très | muy | очень | とても | 아주 | 很
+very good at it | sehr gut darin | très doué | muy bueno en eso | очень хорошо получается | とても上手 | 아주 잘해요 | 很厉害
+very hot | sehr heiß | très chaud | mucho calor | очень жарко | とても暑い | 너무 더워요 | 很热
+very tasty | sehr lecker | très bon | muy rico | очень вкусно | とてもおいしい | 아주 맛있어요 | 很好吃
+wait | warten | attendre | esperar | ждать | 待つ | 기다리다 | 等
+want | wollen | vouloir | querer | хотеть | 欲しい | 원하다 | 想要
+water | Wasser | eau | agua | вода | 水 | 물 | 水
+water bill | Wasserrechnung | facture d'eau | factura del agua | счёт за воду | 水道代 | 수도 요금 | 水费
+week | Woche | semaine | semana | неделя | 週 | 주 | 星期
+weekend market | Wochenendmarkt | marché du week-end | mercadillo del fin de semana | рынок выходного дня | 週末市場 | 주말 시장 | 周末市场
+what time? | wie spät? | quelle heure ? | ¿qué hora? | который час? | 何時? | 몇 시? | 几点?
+what's your name? | wie heißt du? | comment tu t'appelles ? | ¿cómo te llamas? | как тебя зовут? | お名前は? | 이름이 뭐예요? | 你叫什么名字?
+what? | was? | quoi ? | ¿qué? | что? | 何? | 뭐? | 什么?
+where? | wo? | où ? | ¿dónde? | где? | どこ? | 어디? | 哪里?
+wife | Ehefrau | femme | esposa | жена | 妻 | 아내 | 妻子
+will | werden | (futur) | (futuro) | будет | 〜するつもり | ~할 것이다 | 将要
+woman | Frau | femme | mujer | женщина | 女性 | 여자 | 女人
+wood | Holz | bois | madera | дерево (материал) | 木材 | 나무 | 木头
+workplace | Arbeitsplatz | lieu de travail | trabajo | работа | 職場 | 직장 | 工作单位
+wound | Wunde | blessure | herida | рана | 傷 | 상처 | 伤口
+year | Jahr | an | año | год | 年 | 해, 년 | 年
+yes, dear | ja, Liebes | oui, mon cœur | sí, cariño | да, милый | はい、なあに | 응, 자기야 | 哎,亲爱的
+yes, that's right | ja, genau | oui, c'est ça | sí, eso es | да, верно | はい、そうです | 네, 맞아요 | 是的,没错
+yesterday | gestern | hier | ayer | вчера | 昨日 | 어제 | 昨天
+you speak Thai well | du sprichst gut Thai | tu parles bien thaï | hablas bien tailandés | ты хорошо говоришь по-тайски | タイ語上手ですね | 태국어 잘하시네요 | 你泰语说得真好
+younger sibling | jüngere Geschwister | cadet(te) | hermano menor | младший брат или сестра | 弟、妹 | 동생 | 弟弟、妹妹
+zero | null | zéro | cero | ноль | 0 | 영 | 零
+%ld of %ld letters learned | %ld von %ld Buchstaben gelernt | %ld lettres apprises sur %ld | %ld de %ld letras aprendidas | Выучено букв: %ld из %ld | %ld / %ld 文字を習得 | %ld / %ld 글자 학습 | 已学 %ld / %ld 个字母
+Lesson %ld | Lektion %ld | Leçon %ld | Lección %ld | Урок %ld | レッスン%ld | 레슨 %ld | 第%ld课
