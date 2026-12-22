@@ -20,6 +20,10 @@ on:
     branches:
       - "fix/**"
       - "feature/**"
+    paths-ignore:
+      - "store/**"
+      - "docs/**"
+      - "**.md"
 
 permissions:
   contents: write

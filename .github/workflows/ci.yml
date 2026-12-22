@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+
 jobs:
   build:
     name: Unsigned build
@@ -38,6 +43,7 @@ jobs:
           python3 scripts/l10n.py build
           git diff --exit-code -- SiangKit/Sources/SiangKit/Resources/l10n || { echo "::error::Run scripts/l10n.py build and commit the JSON tables."; exit 1; }
           python3 scripts/l10n.py check
+          python3 store/build_listing.py
 
       - name: Install XcodeGen
         run: brew install xcodegen
