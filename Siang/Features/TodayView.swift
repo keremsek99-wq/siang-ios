@@ -123,6 +123,7 @@ struct TodayView: View {
                 if next {
                     Text(tr(item.locked ? "Unlock" : "Start"))
                         .font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink)
+                        .lineLimit(1).fixedSize()
                         .padding(.horizontal, 16).frame(height: 38)
                         .background(Capsule().fill(Palette.cream))
                 } else {

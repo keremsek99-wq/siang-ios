@@ -161,11 +161,27 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          cd "${RUNNER_TEMP}/shots"
-          echo "${GITHUB_SHA} ${GITHUB_REF_NAME}" > SOURCE.txt
-          git init -q -b ci-shots
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Screens for ${GITHUB_SHA::7} on ${GITHUB_REF_NAME}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-shots
+          # Runs for the same commit (push: en de ru ja, manual: other languages) add to each other;
+          # a run for a newer commit starts the branch content afresh. Retries if another run pushed first.
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          NEW="${RUNNER_TEMP}/shots"
+          PUB="${RUNNER_TEMP}/pub"
+          for attempt in 1 2 3 4; do
+            rm -rf "$PUB"
+            git clone -q --depth 1 --branch ci-shots "$REPO" "$PUB" 2>/dev/null || git init -q -b ci-shots "$PUB"
+            cd "$PUB"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            if [ "$(cut -d' ' -f1 SOURCE.txt 2>/dev/null || true)" != "$GITHUB_SHA" ]; then
+              find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            fi
+            (cd "$NEW" && find . -mindepth 2 -maxdepth 2 -type d) | while read -r d; do rm -rf "$d"; done
+            cp -R "$NEW"/. .
+            echo "${GITHUB_SHA} ${GITHUB_REF_NAME}" > SOURCE.txt
+            git add -A
+            git commit -q -m "Screens for ${GITHUB_SHA::7} on ${GITHUB_REF_NAME} (run ${GITHUB_RUN_NUMBER})" || { echo "nothing new"; exit 0; }
+            if git push -q "$REPO" HEAD:ci-shots; then exit 0; fi
+            echo "ci-shots moved on; retrying ($attempt)"
+            sleep $((attempt * 5))
+          done
+          exit 1

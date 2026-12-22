@@ -205,6 +205,11 @@ struct ToneKeyList: View {
     @EnvironmentObject private var speech: Speech
     var dark: Bool
 
+    /// "Mittel", "Hoch" at 17 pt; "Steigend" at 15; "Descendant", "Восходящий" at 13.
+    static func nameSize(_ name: String) -> CGFloat {
+        name.count <= 7 ? 17 : name.count <= 9 ? 15 : 13
+    }
+
     var body: some View {
         VStack(spacing: 10) {
             ForEach(Array(ToneIntro.examples.enumerated()), id: \.offset) { i, w in
@@ -213,9 +218,10 @@ struct ToneKeyList: View {
                         ToneGlyph(tone: w.tone, color: dark ? Palette.saffronLight : Palette.indigo,
                                   guide: dark ? Palette.nightLine : Palette.creamLine, lineWidth: 3)
                             .frame(width: 44, height: 34)
-                        Text(w.tone.title).font(Face.ui(17, heavy: true))
+                        // Size by length: minimumScaleFactor in this fixed-width slot shrank every name to its minimum.
+                        Text(w.tone.title).font(Face.ui(Self.nameSize(w.tone.title), heavy: true))
                             .foregroundStyle(dark ? Palette.cream : Palette.ink)
-                            .lineLimit(1).minimumScaleFactor(0.55)
+                            .lineLimit(1)
                             .frame(width: 86, alignment: .leading)
                         Text(w.thai).font(Face.thai(26, looped: model.progress.loopedFont))
                             .foregroundStyle(dark ? Palette.cream : Palette.ink)
