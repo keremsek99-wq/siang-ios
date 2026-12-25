@@ -28,6 +28,10 @@ struct DebugShotView: View {
         if name == "review", let concept = Concepts.lesson(5) {
             p.addCards(concept.steps.flatMap(\.words), now: Date().addingTimeInterval(-3600))
         }
+        if ["words", "deck", "review"].contains(name) {
+            p.addCards(thai: Decks.all[0].items.prefix(12).map(\.thai) + Decks.all[3].items.prefix(5).map(\.thai),
+                       now: Date().addingTimeInterval(-3600))
+        }
         model.progress = p
         ready = true
     }
@@ -41,6 +45,9 @@ struct DebugShotView: View {
         case "course": MainTabs(initial: .script)
         case "tones": MainTabs(initial: .tones)
         case "scenes": MainTabs(initial: .scenes)
+        case "words": MainTabs(initial: .words)
+        case "deck": DeckView(deck: Decks.all[3]) {}
+        case "price": PriceDrillView {}
         case "lesson1": LessonFlow(lesson: Course.lessons[0]) {}
         case "lesson5": LessonFlow(lesson: Course.lessons[4]) {}
         case "complete": LessonCompleteView(lesson: Course.lessons[0]) {}

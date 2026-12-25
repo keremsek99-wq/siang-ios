@@ -60,6 +60,8 @@ public enum ToneRules {
         case .maiTri: body = "mái dtrii"
         case .maiChattawa: body = "mái jàt-dtà-waa"
         }
-        return "\(cls), \(body) → \(tone(of: s).title.lowercased())"
+        // Class, syllable and tone names are looked up in the app language; tone mark names stay romanized.
+        let name = tone(of: s).title
+        return "\(tr(cls)), \(tr(body)) → \(L10n.language == "de" ? name : name.lowercased())"
     }
 }

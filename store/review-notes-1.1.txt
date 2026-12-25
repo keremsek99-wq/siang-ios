@@ -1,0 +1,7 @@
+No account or sign-in. Free without purchase: the five-tone introduction and short tone test at the start, lesson 1, spaced review, one Tone Ear drill per day, the Survival Thai word deck (24 items) and the first Price Ear level (1 to 10). Siang Premium (yearly with a 7-day free trial, monthly, or lifetime) unlocks all 24 lessons, the 12 scenes, Tone Mirror, unlimited drills, the other 11 word decks and the higher Price Ear levels. Restore is on the paywall.
+
+New in 1.1: a Words tab (12 topic decks, 288 items; learned items join spaced review), Price Ear (hear a price in Thai, pick the number), six new scenes, and the interface in German, French, Spanish, Russian, Japanese, Korean and Simplified Chinese. The language follows the device or the per-app language in Settings.
+
+The microphone is used only in Tone Mirror while the record button is held; the recording stays on the device and is never uploaded. Thai audio is the device's built-in Thai text-to-speech voices.
+
+Subscriptions (guideline 3.1.2): the paywall opens after the tone test on first launch, from any locked lesson, deck, scene or Tone Mirror, and from Profile > Upgrade. On every screen size, including iPad, a fixed bar at the bottom of the paywall shows the selected plan's title, length and price, the renewal terms, and links to the Terms of Use (EULA) and the Privacy Policy. The same two links are at the bottom of Profile (person icon on Today). All screens scroll and fit 375 x 667 points, including the iPhone app on iPad.

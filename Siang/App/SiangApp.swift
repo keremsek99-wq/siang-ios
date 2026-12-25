@@ -7,6 +7,11 @@ struct SiangApp: App {
     @StateObject private var store = Store()
     @StateObject private var speech = Speech()
 
+    init() {
+        // The app language follows iOS (Settings → Siang → Language), limited to the languages Siang has.
+        L10n.use(preferred: Bundle.main.preferredLocalizations)
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -58,7 +63,7 @@ struct RootView: View {
     }
 }
 
-enum Tab: Hashable { case today, script, tones, scenes }
+enum Tab: Hashable { case today, script, words, tones, scenes }
 
 struct MainTabs: View {
     @State private var tab: Tab
@@ -73,6 +78,7 @@ struct MainTabs: View {
                 switch tab {
                 case .today: TodayView(tab: $tab)
                 case .script: CourseView()
+                case .words: WordsView()
                 case .tones: ToneMirrorHome()
                 case .scenes: ScenesView()
                 }
@@ -91,10 +97,11 @@ struct TabBar: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            item(.today, "Today") { Image(systemName: "house.fill") }
-            item(.script, "Script") { Text("ก").font(Face.thai(22)) }
-            item(.tones, "Tones") { Image(systemName: "waveform.path") }
-            item(.scenes, "Scenes") { Image(systemName: "bubble.left.and.bubble.right.fill") }
+            item(.today, tr("Today")) { Image(systemName: "house.fill") }
+            item(.script, tr("Script")) { Text("ก").font(Face.thai(22)) }
+            item(.words, tr("Words")) { Image(systemName: "rectangle.stack.fill") }
+            item(.tones, tr("Tones")) { Image(systemName: "waveform.path") }
+            item(.scenes, tr("Scenes")) { Image(systemName: "bubble.left.and.bubble.right.fill") }
         }
         .padding(8)
         .frame(height: 64)
@@ -106,17 +113,19 @@ struct TabBar: View {
         return Button {
             withAnimation(.spring(duration: 0.25)) { tab = t }
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: 7) {
                 icon().font(.system(size: 19, weight: .bold))
-                if on { Text(title).font(Face.ui(14, heavy: true)).lineLimit(1).minimumScaleFactor(0.7) }
+                if on { Text(tr(title)).font(Face.ui(14, heavy: true)).lineLimit(1).fixedSize() }
             }
             .foregroundStyle(on ? .white : Palette.lavender)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.horizontal, on ? 14 : 0)
+            .frame(maxWidth: on ? nil : .infinity, maxHeight: .infinity)
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(on ? Palette.indigo : .clear))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(title)
+        .layoutPriority(on ? 1 : 0)
+        .accessibilityLabel(tr(title))
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 }

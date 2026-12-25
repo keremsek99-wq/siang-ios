@@ -75,7 +75,7 @@ public enum Scenes {
             opener: SceneLine("ไปไหนครับ", "bpai nǎi khráp?", "Where to?"),
             replies: [
                 SceneReply(SceneLine("ไปสนามบิน{p}", "bpai sà-nǎam-bin {p}", "To the airport."), fits: true,
-                           response: SceneLine("ได้{p}", "dâai {p}", "Okay.")),
+                           response: SceneLine("ได้ครับ", "dâai khráp", "Okay.")),
                 SceneReply(SceneLine("ไม่ไป{p}", "mâi bpai {p}", "Not going."), fits: false,
                            hint: "That says you are not going. Name the place: ไป ... (bpai ...)."),
             ]),
@@ -106,7 +106,7 @@ public enum Scenes {
             replies: [
                 SceneReply(SceneLine("นี่{p}", "nîi {p}", "Here you are."), fits: true, response: thanks),
                 SceneReply(SceneLine("รอสักครู่{p}", "ror sàk-khrûu {p}", "One moment, please."), fits: true,
-                           response: SceneLine("ได้{p}", "dâai {p}", "Sure.")),
+                           response: SceneLine("ได้ครับ", "dâai khráp", "Sure.")),
                 SceneReply(SceneLine("ไม่มี{p}", "mâi mii {p}", "I don't have it."), fits: false,
                            hint: "That says you have no passport. Hand it over with นี่ (nîi), here."),
             ]),
@@ -120,6 +120,72 @@ public enum Scenes {
                            response: SceneLine("ได้ค่ะ", "dâai khâ", "Okay.")),
                 SceneReply(SceneLine("ไม่เอา", "mâi ao", "Don't want it."), fits: false,
                            hint: "Blunt without a particle. Try ไม่เป็นไร{p} (mâi bpen rai), no thanks."),
+            ]),
+        LifeScene(
+            id: "pharmacy", title: "Pharmacy", setting: "You walk into a pharmacy with a headache.", speaker: "เภสัชกร",
+            opener: SceneLine("เป็นอะไรคะ", "bpen à-rai khá?", "What's wrong?"),
+            replies: [
+                SceneReply(SceneLine("ปวดหัว{p}", "bpùat hǔa {p}", "I have a headache."), fits: true,
+                           response: SceneLine("ทานยานี้หลังอาหารนะคะ", "thaan yaa níi lǎng aa-hǎan ná khá", "Take this after meals.")),
+                SceneReply(SceneLine("เป็นไข้ เจ็บคอ{p}", "bpen khâi, jèp khaw {p}", "I have a fever and a sore throat."), fits: true,
+                           response: SceneLine("วันละสามครั้งนะคะ", "wan lá sǎam khráng ná khá", "Three times a day.")),
+                SceneReply(SceneLine("สบายดี{p}", "sà-baai dii {p}", "I'm fine."), fits: false,
+                           hint: "That says you are fine. Say what hurts: ปวด... (bpùat ...), ... hurts."),
+            ]),
+        LifeScene(
+            id: "seven", title: "7-Eleven", setting: "You pay for a toastie at the counter.", speaker: "พนักงาน",
+            opener: SceneLine("อุ่นไหมคะ", "ùn mǎi khá?", "Shall I heat it up?"),
+            replies: [
+                SceneReply(SceneLine("อุ่น{p}", "ùn {p}", "Yes, heat it."), fits: true,
+                           response: SceneLine("รอสักครู่นะคะ", "ror sàk-khrûu ná khá", "One moment.")),
+                SceneReply(SceneLine("ไม่ต้อง{p}", "mâi dtâwng {p}", "No need."), fits: true,
+                           response: SceneLine("รับถุงไหมคะ", "ráp thǔng mǎi khá?", "Do you need a bag?")),
+                SceneReply(SceneLine("สองร้อยบาท{p}", "sǒrng ráwy bàat {p}", "Two hundred baht."), fits: false,
+                           hint: "She asked about heating it. Answer อุ่น (ùn), heat it, or ไม่ต้อง (mâi dtâwng), no need."),
+            ]),
+        LifeScene(
+            id: "massage", title: "Massage", setting: "Halfway through a Thai massage.", speaker: "หมอนวด",
+            opener: SceneLine("เจ็บไหมคะ", "jèp mǎi khá?", "Does it hurt?"),
+            replies: [
+                SceneReply(SceneLine("เบาหน่อย{p}", "bao nàwy {p}", "A bit softer, please."), fits: true,
+                           response: SceneLine("ได้ค่ะ", "dâai khâ", "Sure.")),
+                SceneReply(SceneLine("กำลังดี{p}", "gam-lang dii {p}", "Just right."), fits: true,
+                           response: SceneLine("โอเคค่ะ", "oo-khee khâ", "OK.")),
+                SceneReply(SceneLine("อร่อย{p}", "à-ròi {p}", "Delicious."), fits: false,
+                           hint: "อร่อย is for food. Say เบาหน่อย (bao nàwy), softer, or แรงหน่อย (raeng nàwy), harder."),
+            ]),
+        LifeScene(
+            id: "hotel", title: "Hotel check-in", setting: "You reach the front desk with your bag.", speaker: "พนักงาน",
+            opener: SceneLine("จองไว้ไหมคะ", "jawng wái mǎi khá?", "Do you have a booking?"),
+            replies: [
+                SceneReply(SceneLine("จองไว้แล้ว{p}", "jawng wái láew {p}", "Yes, I booked."), fits: true,
+                           response: SceneLine("ขอพาสปอร์ตด้วยค่ะ", "khǒr phâat-sà-bpàwt dûay khâ", "Your passport, please.")),
+                SceneReply(SceneLine("ยัง{p} มีห้องว่างไหม", "yang {p}, mii hâwng wâang mǎi", "Not yet. Any rooms free?"), fits: true,
+                           response: SceneLine("มีค่ะ คืนละพันสองร้อยบาท", "mii khâ, khuen lá phan sǒrng ráwy bàat", "Yes, 1,200 baht a night.")),
+                SceneReply(SceneLine("ห้องน้ำอยู่ที่ไหน{p}", "hâwng-náam yùu thîi-nǎi {p}", "Where is the toilet?"), fits: false,
+                           hint: "She asked about your booking. Answer จองไว้แล้ว (jawng wái láew), I booked."),
+            ]),
+        LifeScene(
+            id: "bike", title: "Motorbike rental", setting: "A rental shop near the beach.", speaker: "เจ้าของร้าน",
+            opener: SceneLine("เช่ากี่วันครับ", "châo gìi wan khráp?", "How many days?"),
+            replies: [
+                SceneReply(SceneLine("สามวัน{p}", "sǎam wan {p}", "Three days."), fits: true,
+                           response: SceneLine("วันละสองร้อยครับ", "wan lá sǒrng ráwy khráp", "Two hundred a day.")),
+                SceneReply(SceneLine("อาทิตย์นึง{p}", "aa-thít nueng {p}", "One week."), fits: true,
+                           response: SceneLine("ได้ครับ ขอพาสปอร์ตด้วย", "dâai khráp, khǒr phâat-sà-bpàwt dûay", "Sure. Your passport, please.")),
+                SceneReply(SceneLine("ซ้าย{p}", "sáai {p}", "Left."), fits: false,
+                           hint: "He asked how many days. Answer with a number and วัน (wan), day."),
+            ]),
+        LifeScene(
+            id: "cafe", title: "Coffee shop", setting: "You order an iced latte at a small café.", speaker: "บาริสต้า",
+            opener: SceneLine("หวานปกติไหมคะ", "wǎan bpòk-gà-dtì mǎi khá?", "Normal sweetness?"),
+            replies: [
+                SceneReply(SceneLine("หวานน้อย{p}", "wǎan náwy {p}", "Less sweet, please."), fits: true,
+                           response: SceneLine("ได้ค่ะ", "dâai khâ", "Sure.")),
+                SceneReply(SceneLine("ไม่หวาน{p}", "mâi wǎan {p}", "No sugar."), fits: true,
+                           response: SceneLine("ได้ค่ะ ไม่หวาน", "dâai khâ, mâi wǎan", "Sure, no sugar.")),
+                SceneReply(SceneLine("ไม่มี{p}", "mâi mii {p}", "I don't have any."), fits: false,
+                           hint: "She asked how sweet. Say หวานน้อย (wǎan náwy), less sweet, or ปกติ (bpòk-gà-dtì), normal."),
             ]),
     ]
 

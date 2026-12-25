@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "Siang";
+"NSMicrophoneUsageDescription" = "タイ語の単語を言う声を録音すると、トーンミラーがお手本の横にあなたの音の高さを描きます。録音はこの端末から出ません。";

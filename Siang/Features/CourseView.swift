@@ -13,8 +13,8 @@ struct CourseView: View {
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("Script").font(Face.display(30)).foregroundStyle(Palette.ink)
-                        Text("\(model.progress.learnedLetters.count) of 44 letters").font(Face.ui(14)).foregroundStyle(Palette.muted)
+                        Text(tr("Script")).font(Face.display(30)).foregroundStyle(Palette.ink)
+                        Text(tr("%ld of %ld letters learned", model.progress.learnedLetters.count, 44)).font(Face.ui(14)).foregroundStyle(Palette.muted)
                     }
                     Spacer()
                     ring
@@ -48,7 +48,7 @@ struct CourseView: View {
             Text("\(Int(share * 100))%").font(Face.display(13)).foregroundStyle(Palette.ink)
         }
         .frame(width: 58, height: 58)
-        .accessibilityLabel("\(Int(share * 100)) percent of letters learned")
+        .accessibilityLabel(tr("%ld percent of letters learned", Int(share * 100)))
     }
 
     private var current: some View {
@@ -56,9 +56,9 @@ struct CourseView: View {
         let cls = l.letters.first.flatMap { ThaiScript.consonant($0)?.cls } ?? .mid
         return VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Text(l.title).font(Face.display(20)).foregroundStyle(Palette.ink)
+                Text(tr(l.title)).font(Face.display(20)).foregroundStyle(Palette.ink)
                 Spacer()
-                Text("Lesson \(l.id)").font(Face.ui(13, heavy: true)).foregroundStyle(Palette.text(cls))
+                Text(tr("Lesson %ld", l.id)).font(Face.ui(13, heavy: true)).foregroundStyle(Palette.text(cls))
             }
             HStack(spacing: 12) {
                 if l.kind == .letters {
@@ -66,7 +66,7 @@ struct CourseView: View {
                         LetterTile(letter: letter, cls: cls, state: model.status(of: letter), size: 54)
                     }
                 } else {
-                    Text("Reading rules").font(Face.ui(15)).foregroundStyle(Palette.muted)
+                    Text(tr("Reading rules")).font(Face.ui(15)).foregroundStyle(Palette.muted)
                 }
                 Spacer()
                 Button { start(l) } label: {
@@ -76,7 +76,7 @@ struct CourseView: View {
                         .background(Circle().fill(Palette.indigoShadow).offset(y: 4))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Continue lesson \(l.id)")
+                .accessibilityLabel(tr("Continue lesson %ld", l.id))
             }
         }
         .padding(16)
@@ -88,7 +88,7 @@ struct CourseView: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 4).fill(Palette.fill(cls)).frame(width: 12, height: 12)
-                Text(cls.title).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink)
+                Text(tr(cls.title)).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink)
                 Spacer()
                 Text("\(model.progress.learned(in: cls))/\(letters.count)").font(Face.ui(13, heavy: true)).foregroundStyle(Palette.muted)
             }
@@ -102,12 +102,12 @@ struct CourseView: View {
 
     private var lessonList: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("All lessons").font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink).padding(.top, 6)
+            Text(tr("All lessons")).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink).padding(.top, 6)
             ForEach(Course.lessons) { l in
                 Button { start(l) } label: {
                     HStack(spacing: 12) {
                         Text("\(l.id)").font(Face.display(15)).frame(width: 30)
-                        Text(l.title).font(Face.ui(15)).lineLimit(1)
+                        Text(tr(l.title)).font(Face.ui(15)).lineLimit(1)
                         Spacer()
                         if model.progress.completedLessons.contains(l.id) {
                             Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.jade)

@@ -132,7 +132,7 @@ struct RoundIconButton: View {
                 .background(Circle().fill(shadow).offset(y: 3))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(label)
+        .accessibilityLabel(tr(label))
     }
 }
 
@@ -155,7 +155,7 @@ struct ChunkyBar: View {
         }
         .frame(height: 12)
         .accessibilityElement()
-        .accessibilityValue("\(Int(value * 100)) percent")
+        .accessibilityValue(tr("%ld percent", Int(value * 100)))
     }
 }
 

@@ -14,7 +14,7 @@ struct ProfileView: View {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 14) {
                     RoundIconButton(systemName: "chevron.down", tint: Palette.ink, label: "Close") { dismiss() }
-                    Text("Profile").font(Face.display(20)).foregroundStyle(Palette.ink)
+                    Text(tr("Profile")).font(Face.display(20)).foregroundStyle(Palette.ink)
                 }
 
                 HStack(spacing: 14) {
@@ -23,10 +23,10 @@ struct ProfileView: View {
                         .background(Circle().fill(Palette.indigo))
                         .overlay(Circle().strokeBorder(Palette.nightCard, lineWidth: 4))
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(model.progress.reason?.title ?? "Learning Thai").font(Face.display(18)).foregroundStyle(Palette.cream)
+                        Text(tr(model.progress.reason?.title ?? "Learning Thai")).font(Face.display(18)).foregroundStyle(Palette.cream)
                         HStack(spacing: 6) {
-                            chip("\(model.streak) days", Palette.saffronLight)
-                            chip("\(model.progress.learnedLetters.count)/44 letters", Palette.jadeLight)
+                            chip(trp("%ld days", model.streak), Palette.saffronLight)
+                            chip(tr("%ld/44 letters", model.progress.learnedLetters.count), Palette.jadeLight)
                         }
                     }
                     Spacer()
@@ -38,19 +38,19 @@ struct ProfileView: View {
                 }
 
                 VStack(spacing: 0) {
-                    picker("Daily goal", value: "\(model.progress.dailyMinutes) min") {
+                    picker(tr("Daily goal"), value: tr("%ld min", model.progress.dailyMinutes)) {
                         let next = [5, 10, 15]
                         let i = next.firstIndex(of: model.progress.dailyMinutes) ?? 1
                         model.progress.dailyMinutes = next[(i + 1) % next.count]
                     }
                     divider
-                    picker("Your voice", value: "\(model.progress.voice == .male ? "Male" : "Female") · \(model.progress.voice.particle.thai)") {
+                    picker(tr("Your voice"), value: "\(tr(model.progress.voice == .male ? "Male" : "Female")) · \(model.progress.voice.particle.thai)") {
                         model.progress.voice = model.progress.voice == .male ? .female : .male
                     }
                     divider
-                    toggle("Romanization", isOn: Binding(get: { model.progress.showRomanization }, set: { model.progress.showRomanization = $0 }))
+                    toggle(tr("Romanization"), isOn: Binding(get: { model.progress.showRomanization }, set: { model.progress.showRomanization = $0 }))
                     divider
-                    toggle("Looped Thai", isOn: Binding(get: { model.progress.loopedFont }, set: {
+                    toggle(tr("Looped Thai"), isOn: Binding(get: { model.progress.loopedFont }, set: {
                         model.progress.loopedFont = $0
                         loopedFontStore = $0
                     }), sample: true)
@@ -59,15 +59,15 @@ struct ProfileView: View {
 
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(store.hasAccess ? planName : "Free").font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
+                        Text(store.hasAccess ? planName : tr("Free plan")).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
                         if let r = store.renewal {
-                            Text("Renews \(r.formatted(date: .abbreviated, time: .omitted))").font(Face.ui(13)).foregroundStyle(Palette.muted)
+                            Text(tr("Renews %@", r.formatted(date: .abbreviated, time: .omitted))).font(Face.ui(13)).foregroundStyle(Palette.muted)
                         } else if !store.hasAccess {
-                            Text("One tone drill a day").font(Face.ui(13)).foregroundStyle(Palette.muted)
+                            Text(tr("One tone drill a day")).font(Face.ui(13)).foregroundStyle(Palette.muted)
                         }
                     }
                     Spacer()
-                    Button(store.hasAccess ? "Manage" : "Upgrade") {
+                    Button(tr(store.hasAccess ? "Manage" : "Upgrade")) {
                         if store.hasAccess {
                             if let url = URL(string: "https://apps.apple.com/account/subscriptions") { openURL(url) }
                         } else {
@@ -82,8 +82,8 @@ struct ProfileView: View {
                 .slab(Palette.indigoTint, shadow: Color(hex: 0xC9CBF6))
 
                 HStack(spacing: 16) {
-                    Link("Terms of Use (EULA)", destination: Legal.terms)
-                    Link("Privacy Policy", destination: Legal.privacy)
+                    Link(tr("Terms of Use (EULA)"), destination: Legal.terms)
+                    Link(tr("Privacy Policy"), destination: Legal.privacy)
                 }
                 .font(Face.ui(13, heavy: true))
                 .foregroundStyle(Palette.muted)
@@ -99,9 +99,9 @@ struct ProfileView: View {
 
     private var planName: String {
         switch store.activePlan {
-        case .yearly: return "Siang Yearly"
-        case .monthly: return "Siang Monthly"
-        case .lifetime: return "Siang Lifetime"
+        case .yearly: return tr("Siang Yearly")
+        case .monthly: return tr("Siang Monthly")
+        case .lifetime: return tr("Siang Lifetime")
         case .none: return "Siang"
         }
     }
@@ -109,7 +109,7 @@ struct ProfileView: View {
     private var divider: some View { Rectangle().fill(Color(hex: 0xF1E9DC)).frame(height: 1) }
 
     private func chip(_ text: String, _ color: Color) -> some View {
-        Text(text).font(Face.ui(12, heavy: true)).foregroundStyle(color)
+        Text(tr(text)).font(Face.ui(12, heavy: true)).foregroundStyle(color)
             .padding(.horizontal, 9).padding(.vertical, 3)
             .background(Capsule().fill(Palette.nightCard))
     }
@@ -117,9 +117,9 @@ struct ProfileView: View {
     private func picker(_ title: String, value: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
-                Text(title).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
+                Text(tr(title)).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
                 Spacer()
-                Text(value).font(Face.ui(15)).foregroundStyle(Palette.muted)
+                Text(tr(value)).font(Face.ui(15)).foregroundStyle(Palette.muted)
                 Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color(hex: 0xB3A994))
             }
             .padding(.horizontal, 16).frame(minHeight: 54)
@@ -130,7 +130,7 @@ struct ProfileView: View {
 
     private func toggle(_ title: String, isOn: Binding<Bool>, sample: Bool = false) -> some View {
         HStack {
-            Text(title).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
+            Text(tr(title)).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.ink)
             Spacer()
             if sample {
                 Text("ก").font(Face.thai(22, looped: isOn.wrappedValue)).foregroundStyle(Palette.muted)

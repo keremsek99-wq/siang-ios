@@ -35,7 +35,7 @@ struct ToneDrillView: View {
             .id(showSummary ? -1 : index)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if !showSummary, let q = current, let picked {
-                    Button(picked == q.answer ? "Correct! Continue" : "Continue") { next() }
+                    Button(tr(picked == q.answer ? "Correct! Continue" : "Continue")) { next() }
                         .buttonStyle(ChunkyStyle(fill: picked == q.answer ? Palette.jade : Palette.indigo,
                                                  shadow: picked == q.answer ? Palette.jadeShadow : Palette.indigoShadow))
                         .padding(.horizontal, 20)
@@ -48,7 +48,7 @@ struct ToneDrillView: View {
         .sheet(isPresented: $showKey) {
             FitScroll {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("The 5 tones").font(Face.display(26)).foregroundStyle(Palette.ink)
+                    Text(tr("The 5 tones")).font(Face.display(26)).foregroundStyle(Palette.ink)
                     ToneKeyList(dark: false)
                     Spacer(minLength: 0)
                 }
@@ -87,7 +87,7 @@ struct ToneDrillView: View {
                 RoundIconButton(systemName: "questionmark", fill: Palette.nightCard, shadow: Palette.nightShadow, tint: Palette.lavender, label: "Hear the 5 tones") { showKey = true }
             }
 
-            Text("Which tone?").font(Face.display(28)).foregroundStyle(Palette.cream)
+            Text(tr("Which tone?")).font(Face.display(28)).foregroundStyle(Palette.cream)
 
             ZStack {
                 PulseRings(color: Palette.indigoLight).frame(width: 112, height: 112)
@@ -100,7 +100,7 @@ struct ToneDrillView: View {
                         .background(Circle().fill(Palette.indigoShadow).offset(y: 6))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Play the word again")
+                .accessibilityLabel(tr("Play the word again"))
                 Gecko(headphones: true).frame(width: 78).offset(x: -130, y: 20)
             }
             .frame(height: 124)
@@ -111,7 +111,7 @@ struct ToneDrillView: View {
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Text(q.word.thai).font(Face.thai(30, looped: model.progress.loopedFont))
                             if model.progress.showRomanization { Text(q.word.rom).font(Face.ui(17, heavy: true)) }
-                            Text(q.word.meaning).font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                            Text(tr(q.word.meaning)).font(Face.ui(15)).foregroundStyle(Palette.lavender)
                         }
                         .foregroundStyle(Palette.cream)
                         .padding(.horizontal, 16).padding(.vertical, 4)
@@ -119,18 +119,18 @@ struct ToneDrillView: View {
                         if picked != q.answer, let ex = ToneIntro.example(for: q.answer) {
                             Button { speech.speak(ex.thai) } label: {
                                 HStack(spacing: 8) {
-                                    Text("\(q.answer.title) tone, like").font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                                    Text(tr("%@ tone, like", q.answer.title)).font(Face.ui(15)).foregroundStyle(Palette.lavender)
                                     Text(ex.thai).font(Face.thai(20, looped: model.progress.loopedFont)).foregroundStyle(Palette.cream)
-                                    Text(ex.meaning).font(Face.ui(15)).foregroundStyle(Palette.lavender)
+                                    Text(tr(ex.meaning)).font(Face.ui(15)).foregroundStyle(Palette.lavender)
                                     Image(systemName: "play.fill").font(.system(size: 11, weight: .bold)).foregroundStyle(Palette.saffronLight)
                                 }
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("\(q.answer.title) tone, like \(ex.meaning). Play")
+                            .accessibilityLabel(tr("%@ tone, like %@. Play", q.answer.title, tr(ex.meaning)))
                         }
                     }
                 } else {
-                    Text("Listen, then pick its shape. Tap ? to hear all five.")
+                    Text(tr("Listen, then pick its shape. Tap ? to hear all five."))
                         .font(Face.ui(14)).foregroundStyle(Palette.lavender)
                         .multilineTextAlignment(.center)
                 }
@@ -167,7 +167,7 @@ struct ToneDrillView: View {
         } label: {
             HStack(spacing: 16) {
                 ToneGlyph(tone: tone, color: fg, guide: Palette.nightLine, lineWidth: 2.8).frame(width: 46, height: 32)
-                Text(tone.title).font(Face.ui(18, heavy: true)).foregroundStyle(fg)
+                Text(tr(tone.title)).font(Face.ui(18, heavy: true)).foregroundStyle(fg)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -175,7 +175,7 @@ struct ToneDrillView: View {
             .slab(bg, shadow: Palette.nightShadow, radius: 18, border: border)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(tone.title) tone")
+        .accessibilityLabel(tr("%@ tone", tone.title))
     }
 
     private func next() {
@@ -209,9 +209,9 @@ struct ToneDrillView: View {
             Spacer(minLength: 12)
             Gecko(headphones: true).frame(width: 150)
             Text("\(score) / \(results.count)").font(Face.display(44)).foregroundStyle(Palette.cream)
-            Text(score >= 8 ? "Sharp ear today." : "The misses come back tomorrow.").font(Face.ui(17)).foregroundStyle(Palette.lavender)
+            Text(tr(score >= 8 ? "Sharp ear today." : "The misses come back tomorrow.")).font(Face.ui(17)).foregroundStyle(Palette.lavender)
             Spacer(minLength: 12)
-            Button("Done") { done() }
+            Button(tr("Done")) { done() }
                 .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
         }
         .padding(20)

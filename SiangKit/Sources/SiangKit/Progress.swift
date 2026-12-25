@@ -3,13 +3,16 @@ import Foundation
 public enum Reason: String, Codable, CaseIterable, Sendable {
     case live, partner, travel
 
-    public var title: String {
+    /// English source text; `title` is the same in the app language.
+    public var rawTitle: String {
         switch self {
         case .live: return "I live in Thailand"
         case .partner: return "My partner is Thai"
         case .travel: return "I travel here often"
         }
     }
+
+    public var title: String { tr(rawTitle) }
 }
 
 /// Everything the app remembers about the learner. Saved as JSON on the device.

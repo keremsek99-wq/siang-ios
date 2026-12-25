@@ -38,14 +38,14 @@ struct ToneIntroView: View {
     private var listen: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Thai has 5 tones").font(Face.display(30)).foregroundStyle(Palette.cream)
-                Text("The same sound with a new tone is a new word. Tap each one.")
+                Text(tr("Thai has 5 tones")).font(Face.display(30)).foregroundStyle(Palette.cream)
+                Text(tr("The same sound with a new tone is a new word. Tap each one."))
                     .font(Face.ui(16)).foregroundStyle(Palette.lavender)
             }
             .padding(.top, 20)
             ToneKeyList(dark: true)
             Spacer(minLength: 0)
-            Button("Can you hear the difference?") { withAnimation { phase = .pair(0) } }
+            Button(tr("Can you hear the difference?")) { withAnimation { phase = .pair(0) } }
                 .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
         }
         .padding(.horizontal, 20)
@@ -65,7 +65,7 @@ struct ToneIntroView: View {
             }
             .padding(.top, 12)
 
-            Text("Which word did you hear?").font(Face.display(26)).foregroundStyle(Palette.cream)
+            Text(tr("Which word did you hear?")).font(Face.display(26)).foregroundStyle(Palette.cream)
 
             ZStack {
                 PulseRings(color: Palette.indigoLight).frame(width: 104, height: 104)
@@ -77,7 +77,7 @@ struct ToneIntroView: View {
                         .background(Circle().fill(Palette.indigoShadow).offset(y: 6))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Play again")
+                .accessibilityLabel(tr("Play again"))
             }
             .frame(height: 118)
 
@@ -89,7 +89,7 @@ struct ToneIntroView: View {
             Group {
                 if let picked {
                     let right = picked == p.answerIsA
-                    Text(right ? "Yes! Only the tone is different." : "Close. Tap both to hear the difference.")
+                    Text(tr(right ? "Yes! Only the tone is different." : "Close. Tap both to hear the difference."))
                         .font(Face.ui(16, heavy: true))
                         .foregroundStyle(right ? Palette.jadeLight : Palette.saffronLight)
                         .multilineTextAlignment(.center)
@@ -102,7 +102,7 @@ struct ToneIntroView: View {
             Spacer(minLength: 0)
 
             if picked != nil {
-                Button("Continue") { next(index) }
+                Button(tr("Continue")) { next(index) }
                     .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
             }
         }
@@ -130,11 +130,11 @@ struct ToneIntroView: View {
         } label: {
             VStack(spacing: 6) {
                 Text(w.thai).font(Face.thai(44, looped: looped)).foregroundStyle(Palette.cream)
-                Text(w.meaning).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.lavender)
+                Text(tr(w.meaning)).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.lavender)
                 if answered {
                     ToneGlyph(tone: w.tone, color: Palette.saffronLight, guide: Palette.nightLine, lineWidth: 2.8)
                         .frame(width: 46, height: 30)
-                    Text(w.tone.title).font(Face.ui(13)).foregroundStyle(Palette.lavender)
+                    Text(tr(w.tone.title)).font(Face.ui(13)).foregroundStyle(Palette.lavender)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -142,7 +142,7 @@ struct ToneIntroView: View {
             .slab(bg, shadow: Palette.nightShadow, radius: 22, border: border)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(w.meaning)")
+        .accessibilityLabel(tr(w.meaning))
     }
 
     private func next(_ index: Int) {
@@ -168,19 +168,19 @@ struct ToneIntroView: View {
             Spacer(minLength: 12)
             Gecko(headphones: true).frame(width: 140)
             Text("\(score) / \(pairs.count)").font(Face.display(46)).foregroundStyle(Palette.cream)
-            Text(score >= 5 ? "Sharp ear. Let's put it to work." : "Every ear starts here. Ten minutes a day trains it.")
+            Text(tr(score >= 5 ? "Sharp ear. Let's put it to work." : "Every ear starts here. Ten minutes a day trains it."))
                 .font(Face.ui(17)).foregroundStyle(Palette.lavender).multilineTextAlignment(.center)
             VStack(alignment: .leading, spacing: 10) {
-                Text("YOUR PLAN").font(Face.ui(12, heavy: true)).tracking(0.6).foregroundStyle(Palette.lavender)
-                planLine("1", "Lesson 1: \(first.letters.joined(separator: " "))", "Your first letters")
-                planLine("2", "Tone Ear", "3 minutes, new words every day")
-                planLine("3", "Review", "Words come back before you forget")
+                Text(tr("YOUR PLAN")).font(Face.ui(12, heavy: true)).tracking(0.6).foregroundStyle(Palette.lavender)
+                planLine("1", tr("Lesson 1: %@", first.letters.joined(separator: " ")), tr("Your first letters"))
+                planLine("2", tr("Tone Ear"), tr("3 minutes, new words every day"))
+                planLine("3", tr("Review"), tr("Words come back before you forget"))
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .slab(Palette.nightCard, shadow: Palette.nightShadow, radius: 22)
             Spacer(minLength: 12)
-            Button("Continue") { done() }
+            Button(tr("Continue")) { done() }
                 .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
         }
         .padding(.horizontal, 20)
@@ -192,8 +192,8 @@ struct ToneIntroView: View {
             Text(n).font(Face.display(16)).foregroundStyle(Palette.ink)
                 .frame(width: 30, height: 30).background(Circle().fill(Palette.saffron))
             VStack(alignment: .leading, spacing: 0) {
-                Text(title).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.cream)
-                Text(sub).font(Face.ui(13)).foregroundStyle(Palette.lavender)
+                Text(tr(title)).font(Face.ui(16, heavy: true)).foregroundStyle(Palette.cream)
+                Text(tr(sub)).font(Face.ui(13)).foregroundStyle(Palette.lavender)
             }
         }
     }
@@ -205,22 +205,32 @@ struct ToneKeyList: View {
     @EnvironmentObject private var speech: Speech
     var dark: Bool
 
+    /// "Mittel", "Hoch" at 17 pt; "Steigend" at 15; "Descendant", "Восходящий" at 13.
+    static func nameSize(_ name: String) -> CGFloat {
+        name.count <= 7 ? 17 : name.count <= 9 ? 15 : 13
+    }
+
     var body: some View {
         VStack(spacing: 10) {
             ForEach(Array(ToneIntro.examples.enumerated()), id: \.offset) { i, w in
                 Button { speech.speak(w.thai, speaker: i) } label: {
-                    HStack(spacing: 14) {
+                    HStack(spacing: 10) {
                         ToneGlyph(tone: w.tone, color: dark ? Palette.saffronLight : Palette.indigo,
                                   guide: dark ? Palette.nightLine : Palette.creamLine, lineWidth: 3)
-                            .frame(width: 50, height: 34)
-                        Text(w.tone.title).font(Face.ui(17, heavy: true))
+                            .frame(width: 44, height: 34)
+                        // Size by length: minimumScaleFactor in this fixed-width slot shrank every name to its minimum.
+                        Text(w.tone.title).font(Face.ui(Self.nameSize(w.tone.title), heavy: true))
                             .foregroundStyle(dark ? Palette.cream : Palette.ink)
-                            .frame(width: 70, alignment: .leading)
+                            .lineLimit(1)
+                            .frame(width: 86, alignment: .leading)
                         Text(w.thai).font(Face.thai(26, looped: model.progress.loopedFont))
                             .foregroundStyle(dark ? Palette.cream : Palette.ink)
+                            .fixedSize()
                         VStack(alignment: .leading, spacing: 0) {
                             Text(w.rom).font(Face.ui(14, heavy: true)).foregroundStyle(dark ? Palette.lavender : Palette.ink)
-                            Text(w.meaning).font(Face.ui(12)).foregroundStyle(dark ? Palette.lavender : Palette.muted)
+                                .lineLimit(1)
+                            Text(tr(w.meaning)).font(Face.ui(12)).foregroundStyle(dark ? Palette.lavender : Palette.muted)
+                                .lineLimit(1).minimumScaleFactor(0.7)
                         }
                         Spacer(minLength: 0)
                         Image(systemName: "play.fill").font(.system(size: 13, weight: .bold))
@@ -232,7 +242,7 @@ struct ToneKeyList: View {
                     .slab(dark ? Palette.nightCard : Palette.card, shadow: dark ? Palette.nightShadow : Palette.creamShadow, radius: 18)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(w.tone.title) tone: \(w.meaning)")
+                .accessibilityLabel(tr("%@ tone: %@", w.tone.title, tr(w.meaning)))
             }
         }
     }
