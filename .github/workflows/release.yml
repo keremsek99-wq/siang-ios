@@ -1,0 +1,54 @@
+name: App Store release
+
+# Run by hand (Actions → App Store release → Run workflow). status only reads; prepare fills the
+# version from the repo (build, texts, screenshots, review notes); submit also sends it to App Review.
+# App Privacy is not in the API: change it in App Store Connect first when the collected data changes.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: status, prepare or submit
+        type: choice
+        options: [status, prepare, submit]
+        default: status
+      version:
+        description: App Store version
+        default: "1.2.0"
+      replace:
+        description: Cancel a version waiting for review and ship this one in its place
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-store-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: ${{ inputs.action }} ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout store screenshots
+        if: inputs.action != 'status'
+        uses: actions/checkout@v4
+        with:
+          ref: store-assets
+          path: assets
+
+      - name: Run
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+          ACTION: ${{ inputs.action }}
+          VERSION: ${{ inputs.version }}
+          REPLACE: ${{ inputs.replace && '--replace' || '' }}
+        run: python3 scripts/asc_release.py "$ACTION" "$VERSION" $REPLACE
