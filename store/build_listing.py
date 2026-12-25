@@ -326,7 +326,18 @@ SIANG PREMIUM
 隐私政策: {PRIVACY}""",
 )
 
-LIMITS = dict(name=30, subtitle=30, keywords=100, promo=170, description=4000)
+WHATS_NEW = {'en-US': 'New in 1.1\n• Words: 12 topic decks with 288 everyday words and phrases, all feeding your spaced review\n• Price Ear: hear a price in Thai and pick the number, from 1 to 20,000 baht\n• Six new scenes: pharmacy, 7-Eleven, massage, hotel check-in, motorbike rental, coffee shop\n• Siang now also speaks German, French, Spanish, Russian, Japanese, Korean and Chinese', 'de-DE': 'Neu in 1.1\n• Wörter: 12 Themen mit 288 Alltagswörtern und -sätzen, alle in deiner verteilten Wiederholung\n• Preis-Ohr: Hör einen Preis auf Thai und wähle die Zahl, von 1 bis 20.000 Baht\n• Sechs neue Szenen: Apotheke, 7-Eleven, Massage, Hotel-Check-in, Rollerverleih, Café\n• Siang gibt es jetzt auch auf Deutsch, Französisch, Spanisch, Russisch, Japanisch, Koreanisch und Chinesisch', 'fr-FR': "Nouveautés de la 1.1\n• Mots : 12 thèmes, 288 mots et expressions du quotidien, tous intégrés à ta révision espacée\n• Oreille des prix : écoute un prix en thaï et choisis le nombre, de 1 à 20 000 bahts\n• Six nouvelles scènes : pharmacie, 7-Eleven, massage, arrivée à l'hôtel, location de scooter, café\n• Siang parle désormais aussi français, allemand, espagnol, russe, japonais, coréen et chinois", 'es-ES': 'Novedades de la 1.1\n• Palabras: 12 temas con 288 palabras y frases cotidianas, todas en tu repaso espaciado\n• Oído para precios: escucha un precio en tailandés y elige el número, de 1 a 20.000 bahts\n• Seis escenas nuevas: farmacia, 7-Eleven, masaje, check-in en el hotel, alquiler de moto, cafetería\n• Siang ya está también en español, alemán, francés, ruso, japonés, coreano y chino', 'ru': 'Новое в 1.1\n• Слова: 12 тем, 288 слов и фраз на каждый день — все попадают в интервальное повторение\n• «Слух на цены»: услышь цену на тайском и выбери число — от 1 до 20 000 бат\n• Шесть новых сцен: аптека, 7-Eleven, массаж, заселение в отель, аренда байка, кофейня\n• Siang теперь есть на русском, немецком, французском, испанском, японском, корейском и китайском', 'ja': 'バージョン1.1の新機能\n• 単語:12のテーマ、288の日常単語とフレーズ。すべて間隔反復の復習に追加されます\n• 値段リスニング:タイ語で値段を聞いて数字を選ぶ。1バーツから20,000バーツまで\n• 6つの新しいシーン:薬局、セブン-イレブン、マッサージ、ホテルのチェックイン、バイクのレンタル、カフェ\n• 日本語、ドイツ語、フランス語、スペイン語、ロシア語、韓国語、中国語に対応しました', 'ko': '1.1의 새로운 기능\n• 단어: 12가지 주제, 일상 단어와 표현 288개. 모두 간격 반복 복습에 추가돼요\n• 가격 듣기: 태국어로 가격을 듣고 숫자를 골라요. 1밧부터 20,000밧까지\n• 새로운 장면 6가지: 약국, 세븐일레븐, 마사지, 호텔 체크인, 오토바이 대여, 카페\n• 이제 한국어, 독일어, 프랑스어, 스페인어, 러시아어, 일본어, 중국어를 지원해요', 'zh-Hans': '1.1 版新内容\n• 单词:12 个主题,288 个日常单词和短语,全部进入你的间隔复习\n• 价格听力:听泰语说出的价格,选出数字,从 1 到 20,000 泰铢\n• 6 个新场景:药店、7-Eleven、按摩、酒店入住、租摩托车、咖啡店\n• Siang 现已支持中文、德语、法语、西班牙语、俄语、日语和韩语'}
+for _loc, _text in WHATS_NEW.items():
+    L[_loc]["whats_new"] = _text
+
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("l10n", pathlib.Path(__file__).resolve().parent.parent / "scripts" / "l10n.py")
+_l10n = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_l10n)
+for _loc in ("ja", "zh-Hans"):
+    for _field in ("name", "subtitle", "promo", "description", "whats_new"):  # keywords keep ASCII commas
+        L[_loc][_field] = _l10n.cjk_punct(_loc, L[_loc][_field])
+
+LIMITS = dict(name=30, subtitle=30, keywords=100, promo=170, description=4000, whats_new=4000)
 
 def check():
     bad = []

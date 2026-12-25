@@ -22,6 +22,26 @@ OUT = ROOT / "SiangKit" / "Sources" / "SiangKit" / "Resources" / "l10n"
 LIT = r'"((?:[^"\\\n]|\\.)*)"'
 
 
+CJK = r"[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]"
+
+
+def cjk_punct(lang, text):
+    """Full-width punctuation for Chinese and Japanese; digit groups ("20,000") and URLs stay ASCII."""
+    if lang not in ("zh-Hans", "ja"):
+        return text
+    t = re.sub(r"(?<!\d),(?!\d)\s?", "，" if lang == "zh-Hans" else "、", text)
+    t = re.sub(r":(?!//)\s?", "：", t) if re.search(CJK, t) else t
+    t = re.sub(rf"(?<={CJK})!|!(?={CJK})", "！", t)
+    t = re.sub(rf"(?<={CJK})\?|\?(?={CJK})", "？", t)
+    t = re.sub(r"\?$", "？", t) if re.search(CJK, t) else t
+    t = re.sub(r"!$", "！", t) if re.search(CJK, t) else t
+    if lang == "zh-Hans":
+        t = re.sub(rf"\((?={CJK}|%)", "（", t)
+        t = re.sub(rf"(?<={CJK})\)|(?<=%@)\)", "）", t)
+        t = t.replace(";", "；")
+    return t
+
+
 def unescape(s):
     return s.replace('\\"', '"').replace("\\\\", "\\")
 
@@ -167,7 +187,7 @@ def build():
             trans = trans[1:]
         for lang, t in zip(LANGS, trans):
             if t and t != "-":
-                tables[lang][key] = t.replace("\\n", "\n")
+                tables[lang][key] = cjk_punct(lang, t.replace("\\n", "\n"))
     OUT.mkdir(parents=True, exist_ok=True)
     for lang, table in tables.items():
         (OUT / f"{lang}.json").write_text(json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=1) + "\n")
