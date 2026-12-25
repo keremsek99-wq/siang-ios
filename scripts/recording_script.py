@@ -69,9 +69,11 @@ def rows():
             continue
         text = path.read_text()
         for line in text.splitlines():
+            if "Consonant(" in line:
+                continue  # a key word is spoken with its letter (above), never alone
             lits = [m.group(1) for m in LIT.finditer(line)]
             for i, lit in enumerate(lits):
-                if not THAI.search(lit) or len(lit.replace("{p}", "")) < 2:
+                if not THAI.search(lit) or len(lit.replace("{p}", "")) < 2 or "◌" in lit:
                     continue
                 if re.search(r"[A-Za-z]{3}", lit.replace("{p}", "")):
                     continue  # an English hint that quotes Thai, not a line to speak
