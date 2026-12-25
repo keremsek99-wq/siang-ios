@@ -1,0 +1,28 @@
+{
+  "comment": "The only counts the funnel worker stores. SiangKit's tests read this same file, so an event the app sends but this list refuses fails CI. detail: a list is the allowed values, a string names a pattern below; no detail means it must be empty. level: [min, max]; no level means it must be 0.",
+  "patterns": {
+    "pair": "^[a-z][a-z0-9_]{0,23}:[a-z][a-z0-9_.]{0,23}$",
+    "id": "^[a-z][a-z0-9_.-]{0,31}$"
+  },
+  "apps": {
+    "siang": {
+      "first_launch": {},
+      "app_open": {
+        "detail": ["d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8-13", "d14", "d15-29", "d30", "d31plus", "upgrade"]
+      },
+      "onboarding": { "detail": ["setup", "tones", "plans"] },
+      "placement": { "level": [0, 30] },
+      "paywall_shown": { "detail": ["onboarding", "today", "course", "words", "price", "tones", "scenes", "profile"] },
+      "purchase": { "detail": "pair" },
+      "restore": { "detail": ["tapped", "restored", "none"] },
+      "lesson_done": { "level": [1, 100] },
+      "practice": { "detail": ["lesson", "drill", "review", "scene"] },
+      "scene_done": { "detail": "id" },
+      "deck_open": { "detail": "id" },
+      "price_round": { "detail": ["ones", "tens", "hundreds", "thousands"] },
+      "mirror_try": {},
+      "reminder": { "detail": ["on", "off", "denied"] },
+      "rating_prompt": {}
+    }
+  }
+}

@@ -24,6 +24,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>SiangFunnelEndpoint</key>
+	<string>https://siang-funnel.ilmek-oyun.workers.dev/e</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Record yourself saying a Thai word so Tone Mirror can draw your pitch next to the model voice. Recordings stay on this device.</string>
 	<key>UIAppFonts</key>

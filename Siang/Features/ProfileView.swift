@@ -106,16 +106,18 @@ struct ProfileView: View {
             .padding(20)
         }
         .background(Palette.cream.ignoresSafeArea())
-        .paywallGate($askPaywall)
+        .paywallGate($askPaywall, from: .profile)
     }
 
     @MainActor
     private func setReminder(_ on: Bool) async {
         if on, await !DailyReminder.requestPermission() {
             model.progress.reminderOn = false
+            Track.reminder(.denied)
             return
         }
         model.progress.reminderOn = on
+        Track.reminder(on ? .on : .off)
         await DailyReminder.refresh(model.progress)
     }
 

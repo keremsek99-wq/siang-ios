@@ -33,6 +33,9 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// Set up before this launch: the install is older than the anonymous counts (1.2).
+    var hadProgress: Bool { progress.onboarded || !progress.completedLessons.isEmpty }
+
     var streak: Int { Streak.length(days: progress.practiceDays, today: Date()) }
 
     var freeDrillAvailable: Bool { freeDrillDay != Streak.key(Date()) }
@@ -55,7 +58,10 @@ final class AppModel: ObservableObject {
         let today = Streak.key(Date())
         var keys = doneKeys.filter { $0.hasPrefix(today) }
         let key = today + ":" + step.rawValue
-        if !keys.contains(key) { keys.append(key) }
+        if !keys.contains(key) {
+            keys.append(key)
+            Track.practice(step)
+        }
         doneKeys = keys
     }
 

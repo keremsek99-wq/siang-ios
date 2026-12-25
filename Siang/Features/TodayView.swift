@@ -97,7 +97,7 @@ struct TodayView: View {
         .fullScreenCover(isPresented: $review) { ReviewView { review = false } }
         .fullScreenCover(item: $scene) { s in SceneView(scene: s) { scene = nil } }
         .sheet(isPresented: $profile) { ProfileView() }
-        .paywallGate($askPaywall)
+        .paywallGate($askPaywall, from: .today)
     }
 
     private func row(_ item: PlanItem, number: Int, next: Bool) -> some View {
@@ -220,6 +220,7 @@ struct TodayView: View {
                 Task { @MainActor in
                     let ok = await DailyReminder.requestPermission()
                     model.progress.reminderOn = ok
+                    Track.reminder(ok ? .on : .denied)
                     await DailyReminder.refresh(model.progress)
                 }
             }
@@ -229,6 +230,7 @@ struct TodayView: View {
             .background(Capsule().fill(.white))
             Button {
                 model.progress.reminderOn = false
+                Track.reminder(.off)
             } label: {
                 Image(systemName: "xmark").font(.system(size: 12, weight: .heavy)).foregroundStyle(Palette.muted)
                     .frame(width: 28, height: 28)

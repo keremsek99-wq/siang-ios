@@ -51,6 +51,7 @@ struct LessonFlow: View {
     private func finish() {
         model.progress.complete(lesson, now: Date())
         model.markDone(.lesson)
+        Track.lessonDone(lesson.id)
         withAnimation { finished = true }
     }
 
@@ -284,6 +285,7 @@ struct LessonCompleteView: View {
                     // A finished lesson is a good moment to ask for a rating; ReviewPrompt keeps it rare.
                     if ReviewPrompt.shouldAsk(model.progress, now: Date()) {
                         ReviewPrompt.recordAsk(&model.progress, now: Date())
+                        Track.ratingPrompt()
                         requestReview()
                     }
                     close()

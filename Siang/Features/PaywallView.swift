@@ -5,6 +5,7 @@ struct PaywallView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var store: Store
     var showsScore: Bool
+    var source: FunnelEvents.PaywallSource
     var close: () -> Void
 
     @State private var plan: Store.Plan = .yearly
@@ -31,6 +32,7 @@ struct PaywallView: View {
         // Close, Restore, the buy button and the legal links stay on screen however short the screen is.
         .safeAreaInset(edge: .top, spacing: 0) { topBar }
         .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
+        .onAppear { Track.paywall(source) }
         .background {
             ZStack(alignment: .top) {
                 Palette.night

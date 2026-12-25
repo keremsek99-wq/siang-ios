@@ -48,7 +48,7 @@ struct ScenesView: View {
         .scrollIndicators(.hidden)
         .background(Palette.cream.ignoresSafeArea())
         .fullScreenCover(item: $scene) { s in SceneView(scene: s) { scene = nil } }
-        .paywallGate($askPaywall)
+        .paywallGate($askPaywall, from: .scenes)
     }
 
     static func symbol(_ id: String) -> String {
@@ -137,10 +137,14 @@ struct SceneView: View {
                 ToneMirrorView(target: line) {
                     mirror = false
                     if !model.progress.finishedScenes.contains(scene.id) { model.progress.finishedScenes.append(scene.id) }
+                    Track.sceneDone(scene.id)
                     model.progress.markPractised(Date())
                     model.markDone(.scene)
                     let ask = ReviewPrompt.shouldAsk(model.progress, now: Date())
-                    if ask { ReviewPrompt.recordAsk(&model.progress, now: Date()) }
+                    if ask {
+                        ReviewPrompt.recordAsk(&model.progress, now: Date())
+                        Track.ratingPrompt()
+                    }
                     close()
                     if ask { requestReview() }
                 }

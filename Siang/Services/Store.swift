@@ -75,33 +75,41 @@ final class Store: ObservableObject {
         guard let product = products[plan], phase != .purchasing else { return false }
         let startsTrial = plan == .yearly && trialEligible
         phase = .purchasing
+        Track.purchase(.tap, plan: plan)
         do {
             switch try await product.purchase() {
             case .success(let result):
                 if case .verified(let t) = result {
                     await t.finish()
+                    Track.purchase(startsTrial ? .trial : .success, plan: plan)
                     if startsTrial { await TrialReminder.schedule() }
                     await refresh()
                     phase = .ready
                     return true
                 }
+                Track.purchase(.fail, plan: plan)
                 phase = .failed(tr("The purchase could not be verified."))
             case .pending:
+                Track.purchase(.pending, plan: plan)
                 phase = .pending
             case .userCancelled:
+                Track.purchase(.cancel, plan: plan)
                 phase = .ready
             @unknown default:
                 phase = .ready
             }
         } catch {
+            Track.purchase(.fail, plan: plan)
             phase = .failed(error.localizedDescription)
         }
         return false
     }
 
     func restore() async {
+        Track.restore(.tapped)
         try? await AppStore.sync()
         await refresh()
+        Track.restore(hasAccess ? .restored : .nothingFound)
     }
 
     func price(_ plan: Plan, fallback: String) -> String {

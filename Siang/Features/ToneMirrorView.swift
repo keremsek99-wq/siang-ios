@@ -80,7 +80,7 @@ struct ToneMirrorHome: View {
         .background(Palette.cream.ignoresSafeArea())
         .fullScreenCover(item: $target) { line in ToneMirrorView(target: line) { target = nil } }
         .fullScreenCover(isPresented: $drill) { ToneDrillView(mode: .daily) { drill = false } }
-        .paywallGate($askPaywall)
+        .paywallGate($askPaywall, from: .tones)
     }
 
     private func open(_ line: SceneLine) {
@@ -284,7 +284,12 @@ struct ToneMirrorView: View {
         analysing = true
         Task {
             let ok = await recorder.permission()
-            if ok { recorder.start() } else { micDenied = true }
+            if ok {
+                recorder.start()
+                Track.mirrorTry()
+            } else {
+                micDenied = true
+            }
             analysing = false
         }
     }

@@ -14,5 +14,5 @@ Tell us the lesson or scene and the word.
 
 **Cancel a subscription.** iPhone Settings → your name → Subscriptions → Siang.
 
-**Your data.** Siang keeps your progress on your iPhone and collects nothing.
+**Your data.** Siang keeps your progress on your iPhone. From version 1.2 it sends only anonymous usage counts, with no account, device or advertising identifier.
 [Privacy policy](privacy).

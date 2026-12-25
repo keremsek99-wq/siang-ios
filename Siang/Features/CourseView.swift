@@ -32,7 +32,7 @@ struct CourseView: View {
         .scrollIndicators(.hidden)
         .background(Palette.cream.ignoresSafeArea())
         .fullScreenCover(item: $lesson) { l in LessonFlow(lesson: l) { lesson = nil } }
-        .paywallGate($askPaywall)
+        .paywallGate($askPaywall, from: .course)
     }
 
     private func start(_ l: Lesson) {

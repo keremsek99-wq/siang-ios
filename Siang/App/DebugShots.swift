@@ -45,7 +45,7 @@ struct DebugShotView: View {
         switch name {
         case "onboarding": OnboardingView {}
         case "intro": ToneIntroView {}
-        case "paywall": PaywallView(showsScore: true) {}
+        case "paywall": PaywallView(showsScore: true, source: .onboarding) {}
         case "today", "returning": MainTabs(initial: .today)
         case "course": MainTabs(initial: .script)
         case "tones": MainTabs(initial: .tones)
