@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Lists every Thai line Siang speaks, for a native voice recording.
+"""Lists every Thai line Siang speaks, one row per audio file to bundle.
 
   python3 scripts/recording_script.py   # writes store/recording/script.csv and prints a summary
 
-Each row is one audio file. File names come from AudioKey (SiangKit/Sources/SiangKit/AudioKey.swift):
-"th_" + FNV-1a 64-bit of the UTF-8 text, then "_f" or "_m" for the speaker. The app plays a
-recording when one is bundled and falls back to the device voice otherwise, so recordings can
-arrive in batches. Prices (Price Ear) stay with the device voice: they are generated.
+File names come from AudioKey (SiangKit/Sources/SiangKit/AudioKey.swift): "th_" + FNV-1a 64-bit
+of the UTF-8 text, then "_f" or "_m" for the speaker. scripts/tts_render.py voices the rows with
+Azure neural voices; scripts/split_recordings.py cuts a human recording instead. The app plays a
+bundled file when there is one and falls back to the device voice otherwise. Prices (Price Ear)
+stay with the device voice: they are generated.
+
+A line with a gendered particle or pronoun gets that speaker only; every other line gets both, so
+drills that rotate speakers hear two voices.
 """
 import csv
 import pathlib
@@ -23,8 +27,8 @@ MALE = re.compile(r"ครับ|^ผม(\s|$)")
 FEMALE = re.compile(r"(ค่ะ|คะ|ดิฉัน)(\s|$)")
 
 
-def voice_for(thai, default):
-    """A line that carries a gendered particle or pronoun is read by that speaker."""
+def voice_for(thai, default="f+m"):
+    """A line that carries a gendered particle or pronoun is read by that speaker only."""
     if MALE.search(thai):
         return "m"
     if FEMALE.search(thai):
@@ -59,7 +63,7 @@ def rows():
     script = (SRC / "Script.swift").read_text()
     for m in re.finditer(r'Consonant\("(.)", "([^"]+)", "([^"]+)", "([^"]+)"', script):
         letter, word, rom, meaning = m.groups()
-        add(f"{letter} {word}", rom, f"letter {letter}: {meaning}", "f", "letters")
+        add(f"{letter} {word}", rom, f"letter {letter}: {meaning}", "f+m", "letters")
 
     # Files with full (thai, rom, meaning) entries first, so a word keeps its romanization.
     order = ["Words", "Decks", "Scenes", "Concepts"]
@@ -84,9 +88,8 @@ def rows():
                     for s, (pt, pr) in PARTICLE.items():
                         add(lit.replace("{p}", pt), rom.replace("{p}", pr), meaning, s, path.stem)
                 else:
-                    # In scenes the other person speaks: a male voice by default, against the female voice
-                    # of the words; a shop assistant who ends with ค่ะ is read by the female speaker.
-                    add(lit, rom, meaning, voice_for(lit, "m" if path.stem == "Scenes" else "f"), path.stem)
+                    # A shop assistant who ends with ค่ะ is read by the female speaker only.
+                    add(lit, rom, meaning, voice_for(lit), path.stem)
     # Labels and fragments that never got a romanization are not spoken (speaker names, ห/อ parts).
     return [r for r in seen.values() if r["rom"]]
 

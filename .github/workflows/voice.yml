@@ -1,0 +1,79 @@
+name: Voice
+
+# Renders the Thai lines of store/recording/script.csv with Azure neural voices into Siang/Voice
+# and commits the new files to the same branch. Only missing files are rendered.
+# Needs the repository secrets AZURE_SPEECH_KEY and AZURE_SPEECH_REGION; without them it skips.
+
+on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - store/recording/script.csv
+      - scripts/tts_render.py
+      - .github/workflows/voice.yml
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Render every file again (after a voice or rate change)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render voice lines
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check secrets
+        id: secrets
+        env:
+          KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$REGION" ]; then
+            echo "::warning::AZURE_SPEECH_KEY / AZURE_SPEECH_REGION are not set; nothing rendered."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install ffmpeg
+        if: steps.secrets.outputs.ready == 'true'
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+
+      - name: Render
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python3 scripts/tts_render.py $FORCE
+
+      - name: Commit
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          git add -A Siang/Voice
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "chore: render voice lines ($(git diff --cached --name-only | wc -l | tr -d ' ') files)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

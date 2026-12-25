@@ -23,6 +23,10 @@ on:
     paths-ignore:
       - "store/**"
       - "docs/**"
+      - "scripts/**"
+      - "Siang/Voice/**"
+      - ".github/workflows/voice.yml"
+      - ".github/workflows/ci.yml"
       - "**.md"
 
 permissions:
