@@ -1,5 +1,5 @@
-"""Siang App Store listing per locale for 1.1. Run to write listing.json and check Apple's limits."""
-import json, pathlib, sys
+"""Siang App Store listing per locale (1.2 ASO update). Run to write listing.json and check Apple's limits."""
+import json, pathlib, re, sys
 
 TERMS = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 PRIVACY = "https://keremsek99-wq.github.io/siang-ios/privacy"
@@ -326,9 +326,43 @@ SIANG PREMIUM
 隐私政策: {PRIVACY}""",
 )
 
+# --- 1.2 ASO update (see the ASO analysis, 25.12.2026) ---------------------------------
+# Title carries the exact phrase "Thai Tones" (low competition); subtitle carries "Thai Alphabet",
+# "Words", "Phrases"; keywords never repeat a word already in title or subtitle.
+ASO_12 = {
+    "en-US": ("Siang: Learn Thai Tones", "Thai Alphabet, Words & Phrases",
+              "language,speak,read,script,vocabulary,pronunciation,beginners,lessons,offline,travel,expat,bangkok"),
+    "de-DE": ("Siang: Thai lernen & Töne", "Thai Alphabet, Wörter & Sätze",
+              "thailändisch,sprache,vokabeln,aussprache,lesen,sprechen,anfänger,offline,reise,urlaub,bangkok,kurs"),
+    "fr-FR": ("Siang : apprendre le thaï", "Tons, alphabet, mots, phrases",
+              "thaïlandais,langue,thaïlande,vocabulaire,prononciation,lecture,parler,débutant,cours,voyage,bangkok"),
+    "es-ES": ("Siang: aprende tailandés", "Tonos, alfabeto y frases",
+              "idioma,tailandia,vocabulario,palabras,pronunciación,leer,hablar,principiantes,curso,viaje,bangkok"),
+    "ru": ("Siang: тайский язык и тоны", "Алфавит, слова и фразы",
+           "таиланд,тайланд,учить,лексика,произношение,чтение,разговорник,курс,офлайн,паттайя,пхукет,бангкок"),
+    "ja": ("Siang：タイ語と声調を学ぶ", "タイ文字・単語・使えるフレーズ",
+           "タイ,文字,語彙,発音,会話,旅行,勉強,初心者,読み方,独学,オフライン,バンコク,プーケット,チェンマイ"),
+    "ko": ("Siang: 태국어와 성조 배우기", "태국 문자, 단어, 회화 표현",
+           "태국어공부,알파벳,발음,말하기,여행,방콕,푸켓,치앙마이,읽기,초보,독학,오프라인,단어장"),
+    "zh-Hans": ("Siang：学泰语和声调", "泰文字母、单词与实用短语",
+                "泰国,泰文,发音,口语,会话,旅游,曼谷,普吉岛,清迈,入门,自学,离线,零基础"),
+}
+for _loc, (_n, _s, _k) in ASO_12.items():
+    L[_loc]["name"], L[_loc]["subtitle"], L[_loc]["keywords"] = _n, _s, _k
+
+# English storefronts outside the US read their own locale; without one they fall back to en-US
+# and its keywords. UK and Australia are top source markets for Thailand.
+for _loc, _k in (("en-GB", "language,speak,read,script,vocabulary,pronunciation,beginners,offline,holiday,phrasebook,phuket"),
+                 ("en-AU", "language,speak,read,script,vocabulary,pronunciation,beginners,offline,holiday,phrasebook,phuket")):
+    L[_loc] = dict(L["en-US"], keywords=_k)
+# Mexico (and US Spanish speakers) get the Spanish listing.
+L["es-MX"] = dict(L["es-ES"])
+
 WHATS_NEW = {'en-US': 'New in 1.1\n• Words: 12 topic decks with 288 everyday words and phrases, all feeding your spaced review\n• Price Ear: hear a price in Thai and pick the number, from 1 to 20,000 baht\n• Six new scenes: pharmacy, 7-Eleven, massage, hotel check-in, motorbike rental, coffee shop\n• Siang now also speaks German, French, Spanish, Russian, Japanese, Korean and Chinese', 'de-DE': 'Neu in 1.1\n• Wörter: 12 Themen mit 288 Alltagswörtern und -sätzen, alle in deiner verteilten Wiederholung\n• Preis-Ohr: Hör einen Preis auf Thai und wähle die Zahl, von 1 bis 20.000 Baht\n• Sechs neue Szenen: Apotheke, 7-Eleven, Massage, Hotel-Check-in, Rollerverleih, Café\n• Siang gibt es jetzt auch auf Deutsch, Französisch, Spanisch, Russisch, Japanisch, Koreanisch und Chinesisch', 'fr-FR': "Nouveautés de la 1.1\n• Mots : 12 thèmes, 288 mots et expressions du quotidien, tous intégrés à ta révision espacée\n• Oreille des prix : écoute un prix en thaï et choisis le nombre, de 1 à 20 000 bahts\n• Six nouvelles scènes : pharmacie, 7-Eleven, massage, arrivée à l'hôtel, location de scooter, café\n• Siang parle désormais aussi français, allemand, espagnol, russe, japonais, coréen et chinois", 'es-ES': 'Novedades de la 1.1\n• Palabras: 12 temas con 288 palabras y frases cotidianas, todas en tu repaso espaciado\n• Oído para precios: escucha un precio en tailandés y elige el número, de 1 a 20.000 bahts\n• Seis escenas nuevas: farmacia, 7-Eleven, masaje, check-in en el hotel, alquiler de moto, cafetería\n• Siang ya está también en español, alemán, francés, ruso, japonés, coreano y chino', 'ru': 'Новое в 1.1\n• Слова: 12 тем, 288 слов и фраз на каждый день — все попадают в интервальное повторение\n• «Слух на цены»: услышь цену на тайском и выбери число — от 1 до 20 000 бат\n• Шесть новых сцен: аптека, 7-Eleven, массаж, заселение в отель, аренда байка, кофейня\n• Siang теперь есть на русском, немецком, французском, испанском, японском, корейском и китайском', 'ja': 'バージョン1.1の新機能\n• 単語:12のテーマ、288の日常単語とフレーズ。すべて間隔反復の復習に追加されます\n• 値段リスニング:タイ語で値段を聞いて数字を選ぶ。1バーツから20,000バーツまで\n• 6つの新しいシーン:薬局、セブン-イレブン、マッサージ、ホテルのチェックイン、バイクのレンタル、カフェ\n• 日本語、ドイツ語、フランス語、スペイン語、ロシア語、韓国語、中国語に対応しました', 'ko': '1.1의 새로운 기능\n• 단어: 12가지 주제, 일상 단어와 표현 288개. 모두 간격 반복 복습에 추가돼요\n• 가격 듣기: 태국어로 가격을 듣고 숫자를 골라요. 1밧부터 20,000밧까지\n• 새로운 장면 6가지: 약국, 세븐일레븐, 마사지, 호텔 체크인, 오토바이 대여, 카페\n• 이제 한국어, 독일어, 프랑스어, 스페인어, 러시아어, 일본어, 중국어를 지원해요', 'zh-Hans': '1.1 版新内容\n• 单词:12 个主题,288 个日常单词和短语,全部进入你的间隔复习\n• 价格听力:听泰语说出的价格,选出数字,从 1 到 20,000 泰铢\n• 6 个新场景:药店、7-Eleven、按摩、酒店入住、租摩托车、咖啡店\n• Siang 现已支持中文、德语、法语、西班牙语、俄语、日语和韩语'}
 for _loc, _text in WHATS_NEW.items():
     L[_loc]["whats_new"] = _text
+for _loc, _src in (("en-GB", "en-US"), ("en-AU", "en-US"), ("es-MX", "es-ES")):
+    L[_loc]["whats_new"] = WHATS_NEW[_src]
 
 import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location("l10n", pathlib.Path(__file__).resolve().parent.parent / "scripts" / "l10n.py")
@@ -352,6 +386,10 @@ def check():
         words = set(w.lower() for w in kw.split(","))
         if len(words) != len(kw.split(",")):
             bad.append(f"{loc} keywords: duplicates")
+        shown = set(re.findall(r"[^\W\d_]+", (f["name"] + " " + f["subtitle"]).lower()))
+        repeated = [k for k in kw.lower().split(",") if k in shown]
+        if repeated:
+            bad.append(f"{loc} keywords repeat title/subtitle words (wasted characters): {repeated}")
         for url in (TERMS, PRIVACY):
             if url not in f["description"]:
                 bad.append(f"{loc} description: missing {url}")

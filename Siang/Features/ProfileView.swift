@@ -44,6 +44,18 @@ struct ProfileView: View {
                         model.progress.dailyMinutes = next[(i + 1) % next.count]
                     }
                     divider
+                    toggle(tr("Daily reminder"), isOn: Binding(get: { model.progress.reminderOn == true }, set: { on in
+                        Task { await setReminder(on) }
+                    }))
+                    if model.progress.reminderOn == true {
+                        divider
+                        picker(tr("Reminder time"), value: hourLabel(model.progress.reminderHour)) {
+                            model.progress.reminderHour = ReminderPlan.next(after: model.progress.reminderHour)
+                            let progress = model.progress
+                            Task { await DailyReminder.refresh(progress) }
+                        }
+                    }
+                    divider
                     picker(tr("Your voice"), value: "\(tr(model.progress.voice == .male ? "Male" : "Female")) · \(model.progress.voice.particle.thai)") {
                         model.progress.voice = model.progress.voice == .male ? .female : .male
                     }
@@ -95,6 +107,24 @@ struct ProfileView: View {
         }
         .background(Palette.cream.ignoresSafeArea())
         .paywallGate($askPaywall)
+    }
+
+    @MainActor
+    private func setReminder(_ on: Bool) async {
+        if on, await !DailyReminder.requestPermission() {
+            model.progress.reminderOn = false
+            return
+        }
+        model.progress.reminderOn = on
+        await DailyReminder.refresh(model.progress)
+    }
+
+    private func hourLabel(_ hour: Int) -> String {
+        var c = DateComponents()
+        c.hour = hour
+        c.minute = 0
+        let date = Calendar.current.date(from: c) ?? Date()
+        return date.formatted(date: .omitted, time: .shortened)
     }
 
     private var planName: String {

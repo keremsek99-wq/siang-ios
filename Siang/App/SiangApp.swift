@@ -6,6 +6,7 @@ struct SiangApp: App {
     @StateObject private var model = AppModel()
     @StateObject private var store = Store()
     @StateObject private var speech = Speech()
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         // The app language follows iOS (Settings → Siang → Language), limited to the languages Siang has.
@@ -20,6 +21,13 @@ struct SiangApp: App {
                 .environmentObject(speech)
                 .preferredColorScheme(.light)
                 .tint(Palette.indigo)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // A day practised in this session gets no reminder; the next days do.
+            if phase == .background {
+                let progress = model.progress
+                Task { await DailyReminder.refresh(progress) }
+            }
         }
     }
 }

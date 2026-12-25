@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 import SiangKit
 
 struct ScenesView: View {
@@ -72,6 +73,7 @@ struct ScenesView: View {
 /// A short exchange: they speak, the learner picks a reply, they answer.
 struct SceneView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.requestReview) private var requestReview
     @EnvironmentObject private var speech: Speech
     let scene: LifeScene
     var close: () -> Void
@@ -137,7 +139,10 @@ struct SceneView: View {
                     if !model.progress.finishedScenes.contains(scene.id) { model.progress.finishedScenes.append(scene.id) }
                     model.progress.markPractised(Date())
                     model.markDone(.scene)
+                    let ask = ReviewPrompt.shouldAsk(model.progress, now: Date())
+                    if ask { ReviewPrompt.recordAsk(&model.progress, now: Date()) }
                     close()
+                    if ask { requestReview() }
                 }
             }
         }
