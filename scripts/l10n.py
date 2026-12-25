@@ -29,7 +29,7 @@ def cjk_punct(lang, text):
     """Full-width punctuation for Chinese and Japanese; digit groups ("20,000") and URLs stay ASCII."""
     if lang not in ("zh-Hans", "ja"):
         return text
-    t = re.sub(r"(?<!\d),(?!\d)\s?", "，" if lang == "zh-Hans" else "、", text)
+    t = re.sub(r"(?<!\d),\s?|,(?!\d)\s?", "，" if lang == "zh-Hans" else "、", text)
     t = re.sub(r":(?!//)\s?", "：", t) if re.search(CJK, t) else t
     t = re.sub(rf"(?<={CJK})!|!(?={CJK})", "！", t)
     t = re.sub(rf"(?<={CJK})\?|\?(?={CJK})", "？", t)
