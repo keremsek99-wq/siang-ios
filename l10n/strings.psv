@@ -834,3 +834,10 @@ zero | null | zéro | cero | ноль | 0 | 영 | 零
 %ld of %ld letters learned | %ld von %ld Buchstaben gelernt | %ld lettres apprises sur %ld | %ld de %ld letras aprendidas | Выучено букв: %ld из %ld | %ld / %ld 文字を習得 | %ld / %ld 글자 학습 | 已学 %ld / %ld 个字母
 Lesson %ld | Lektion %ld | Leçon %ld | Lección %ld | Урок %ld | レッスン%ld | 레슨 %ld | 第%ld课
 Free plan | Kostenlos | Gratuit | Gratis | Бесплатно | 無料プラン | 무료 플랜 | 免费版
+%ld minutes of Thai today keeps the tones fresh. | %ld Minuten Thai heute halten die Töne frisch. | %ld minutes de thaï aujourd'hui, et les tons restent frais. | %ld minutos de tailandés hoy mantienen frescos los tonos. | %ld минут тайского сегодня — и тоны не забудутся. | 今日タイ語を%ld分。声調の感覚をキープしよう。 | 오늘 태국어 %ld분이면 성조 감각이 살아 있어요. | 今天学%ld分钟泰语，声调不生疏。
+Your Thai review is waiting: %ld minutes. | Deine Thai-Wiederholung wartet: %ld Minuten. | Ta révision de thaï t'attend : %ld minutes. | Tu repaso de tailandés te espera: %ld minutos. | Тебя ждёт повторение тайского: %ld минут. | タイ語の復習が待っています：%ld分。 | 태국어 복습이 기다리고 있어요: %ld분. | 你的泰语复习在等你：%ld分钟。
+Daily reminder | Tägliche Erinnerung | Rappel quotidien | Recordatorio diario | Ежедневное напоминание | 毎日のリマインダー | 매일 알림 | 每日提醒
+Reminder time | Uhrzeit | Heure du rappel | Hora del recordatorio | Время напоминания | 通知時刻 | 알림 시간 | 提醒时间
+Only on days you have not practised yet. | Nur an Tagen, an denen du noch nicht geübt hast. | Seulement les jours où tu n'as pas encore pratiqué. | Solo los días en que aún no has practicado. | Только в дни, когда занятий ещё не было. | まだ練習していない日だけ通知します。 | 아직 연습하지 않은 날에만 알려 드려요. | 只在你还没练习的日子提醒。
+Turn on | Einschalten | Activer | Activar | Включить | オンにする | 켜기 | 开启
+Not now | Nicht jetzt | Pas maintenant | Ahora no | Не сейчас | 今はしない | 나중에 | 以后再说

@@ -45,6 +45,12 @@ jobs:
           python3 scripts/l10n.py check
           python3 store/build_listing.py
 
+      - name: Check recording script
+        run: |
+          set -euo pipefail
+          python3 scripts/recording_script.py
+          git diff --exit-code -- store/recording/script.csv || { echo "::error::Thai content changed: run scripts/recording_script.py and commit store/recording/script.csv."; exit 1; }
+
       - name: Install XcodeGen
         run: brew install xcodegen
 

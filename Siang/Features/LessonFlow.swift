@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 import SiangKit
 
 /// One lesson: each letter with its picture word and example words, then a short check, then done.
@@ -50,6 +51,7 @@ struct LessonFlow: View {
     private func finish() {
         model.progress.complete(lesson, now: Date())
         model.markDone(.lesson)
+        Track.lessonDone(lesson.id)
         withAnimation { finished = true }
     }
 
@@ -228,6 +230,7 @@ struct BagArt: View {
 
 struct LessonCompleteView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.requestReview) private var requestReview
     let lesson: Lesson
     var close: () -> Void
 
@@ -278,8 +281,16 @@ struct LessonCompleteView: View {
                 .padding(12)
                 .background(RoundedRectangle(cornerRadius: 20).fill(Palette.nightCard))
                 Spacer(minLength: 12)
-                Button(tr("Continue")) { close() }
-                    .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
+                Button(tr("Continue")) {
+                    // A finished lesson is a good moment to ask for a rating; ReviewPrompt keeps it rare.
+                    if ReviewPrompt.shouldAsk(model.progress, now: Date()) {
+                        ReviewPrompt.recordAsk(&model.progress, now: Date())
+                        Track.ratingPrompt()
+                        requestReview()
+                    }
+                    close()
+                }
+                .buttonStyle(ChunkyStyle(fill: Palette.cream, shadow: Palette.lavender, text: Palette.ink))
             }
             .padding(20)
             }

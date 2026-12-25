@@ -67,6 +67,9 @@ struct TodayView: View {
                         row(item, number: i + 1, next: i == nextIndex)
                     }
                 }
+                if model.progress.reminderOn == nil && !model.progress.completedLessons.isEmpty {
+                    reminderCard
+                }
                 if nextIndex == nil {
                     HStack(spacing: 10) {
                         Gecko().frame(width: 44, height: 44)
@@ -94,7 +97,7 @@ struct TodayView: View {
         .fullScreenCover(isPresented: $review) { ReviewView { review = false } }
         .fullScreenCover(item: $scene) { s in SceneView(scene: s) { scene = nil } }
         .sheet(isPresented: $profile) { ProfileView() }
-        .paywallGate($askPaywall)
+        .paywallGate($askPaywall, from: .today)
     }
 
     private func row(_ item: PlanItem, number: Int, next: Bool) -> some View {
@@ -199,6 +202,43 @@ struct TodayView: View {
             .slab()
         }
         .buttonStyle(.plain)
+    }
+
+    /// Asked once, after the first lesson: a daily nudge is the cheapest way to keep the streak.
+    private var reminderCard: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "bell.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(Palette.saffronShadow)
+                .frame(width: 42, height: 42)
+                .background(Circle().fill(.white))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(tr("Daily reminder")).font(Face.ui(15, heavy: true)).foregroundStyle(Palette.ink)
+                Text(tr("Only on days you have not practised yet.")).font(Face.ui(13)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 4)
+            Button(tr("Turn on")) {
+                Task { @MainActor in
+                    let ok = await DailyReminder.requestPermission()
+                    model.progress.reminderOn = ok
+                    Track.reminder(ok ? .on : .denied)
+                    await DailyReminder.refresh(model.progress)
+                }
+            }
+            .font(Face.ui(14, heavy: true)).foregroundStyle(Palette.ink)
+            .lineLimit(1).fixedSize()
+            .padding(.horizontal, 12).frame(height: 36)
+            .background(Capsule().fill(.white))
+            Button {
+                model.progress.reminderOn = false
+                Track.reminder(.off)
+            } label: {
+                Image(systemName: "xmark").font(.system(size: 12, weight: .heavy)).foregroundStyle(Palette.muted)
+                    .frame(width: 28, height: 28)
+            }
+            .accessibilityLabel(tr("Not now"))
+        }
+        .padding(12)
+        .slab(Palette.saffronTint, shadow: Color(hex: 0xF2D9A6), radius: 20)
     }
 
     private var wordsTile: some View {

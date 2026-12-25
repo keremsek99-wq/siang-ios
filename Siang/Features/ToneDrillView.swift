@@ -192,6 +192,7 @@ struct ToneDrillView: View {
         let score = results.filter { $0 }.count
         if mode == .placement {
             model.progress.placementScore = score
+            Track.placement(score: score)
             var byTone: [Tone: Int] = [:]
             for (i, q) in questions.enumerated() where i < results.count && results[i] { byTone[q.answer, default: 0] += 1 }
             model.progress.placementByTone = byTone

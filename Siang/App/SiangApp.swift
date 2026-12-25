@@ -3,13 +3,17 @@ import SiangKit
 
 @main
 struct SiangApp: App {
-    @StateObject private var model = AppModel()
+    @StateObject private var model: AppModel
     @StateObject private var store = Store()
     @StateObject private var speech = Speech()
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         // The app language follows iOS (Settings → Siang → Language), limited to the languages Siang has.
         L10n.use(preferred: Bundle.main.preferredLocalizations)
+        let model = AppModel()
+        _model = StateObject(wrappedValue: model)
+        Analytics.start(hadProgress: model.hadProgress)
     }
 
     var body: some Scene {
@@ -21,6 +25,16 @@ struct SiangApp: App {
                 .preferredColorScheme(.light)
                 .tint(Palette.indigo)
         }
+        .onChange(of: scenePhase) { _, phase in
+            // A day practised in this session gets no reminder; the next days do.
+            if phase == .background {
+                let progress = model.progress
+                Task { await DailyReminder.refresh(progress) }
+                Analytics.wentToBackground()
+            } else if phase == .active {
+                Analytics.becameActive(hadProgress: model.hadProgress)
+            }
+        }
     }
 }
 
@@ -30,7 +44,17 @@ struct RootView: View {
     @EnvironmentObject private var store: Store
     @State private var stage: Stage = .setup
 
-    enum Stage { case setup, test, plans }
+    enum Stage {
+        case setup, test, plans
+
+        var funnel: FunnelEvents.OnboardingStep {
+            switch self {
+            case .setup: return .setup
+            case .test: return .tones
+            case .plans: return .plans
+            }
+        }
+    }
 
     var body: some View {
         #if DEBUG
@@ -55,9 +79,12 @@ struct RootView: View {
                 case .test:
                     ToneIntroView { stage = .plans }
                 case .plans:
-                    PaywallView(showsScore: true) { model.progress.onboarded = true }
+                    PaywallView(showsScore: true, source: .onboarding) { model.progress.onboarded = true }
                 }
             }
+        }
+        .task(id: stage) {
+            if !model.progress.onboarded { Track.onboarding(stage.funnel) }
         }
         .animation(.easeInOut(duration: 0.25), value: model.progress.onboarded)
     }
@@ -134,14 +161,18 @@ struct TabBar: View {
 struct Gate: ViewModifier {
     @EnvironmentObject private var store: Store
     @Binding var asked: Bool
+    let source: FunnelEvents.PaywallSource
 
     func body(content: Content) -> some View {
         content.fullScreenCover(isPresented: $asked) {
-            PaywallView(showsScore: false) { asked = false }
+            PaywallView(showsScore: false, source: source) { asked = false }
         }
     }
 }
 
 extension View {
-    func paywallGate(_ asked: Binding<Bool>) -> some View { modifier(Gate(asked: asked)) }
+    /// source: where the paywall was opened, for the anonymous counts.
+    func paywallGate(_ asked: Binding<Bool>, from source: FunnelEvents.PaywallSource) -> some View {
+        modifier(Gate(asked: asked, source: source))
+    }
 }

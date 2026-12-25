@@ -1,0 +1,948 @@
+no,file,speaker,thai,romanization,meaning,used in
+F001,th_3a883c0a53242349_f.m4a,female,ก ไก่,gor gài,letter ก: chicken,letters
+F002,th_9297a784b655505b_f.m4a,female,ข ไข่,khǒr khài,letter ข: egg,letters
+F003,th_2c250096edd53a1f_f.m4a,female,ฃ ขวด,khǒr khùat,letter ฃ: bottle,letters
+F004,th_16111aba91c197ec_f.m4a,female,ค ควาย,khor khwaai,letter ค: buffalo,letters
+F005,th_4f6c58b56d18753f_f.m4a,female,ฅ คน,khor khon,letter ฅ: person,letters
+F006,th_be39fe6d9a56512a_f.m4a,female,ฆ ระฆัง,khor rá-khang,letter ฆ: bell,letters
+F007,th_26e478d63f2628ea_f.m4a,female,ง งู,ngor nguu,letter ง: snake,letters
+F008,th_9ac0c60968cd32b2_f.m4a,female,จ จาน,jor jaan,letter จ: plate,letters
+F009,th_cd49fc0dc4e5abdf_f.m4a,female,ฉ ฉิ่ง,chǒr chìng,letter ฉ: cymbals,letters
+F010,th_d7cc9d8f7a1cccb8_f.m4a,female,ช ช้าง,chor cháang,letter ช: elephant,letters
+F011,th_7e63e1afa3e95e33_f.m4a,female,ซ โซ่,sor sôo,letter ซ: chain,letters
+F012,th_87b2261c7ff6b85d_f.m4a,female,ฌ เฌอ,chor choe,letter ฌ: tree,letters
+F013,th_e541f3d452bff0d5_f.m4a,female,ญ หญิง,yor yǐng,letter ญ: woman,letters
+F014,th_c502f304d7c953d7_f.m4a,female,ฎ ชฎา,dor chá-daa,letter ฎ: headdress,letters
+F015,th_fece00a6a71bfd5a_f.m4a,female,ฏ ปฏัก,dtor bpà-dtàk,letter ฏ: goad,letters
+F016,th_59c089193ca9f1f2_f.m4a,female,ฐ ฐาน,thǒr thǎan,letter ฐ: pedestal,letters
+F017,th_04cfb8d7aa5e435a_f.m4a,female,ฑ มณโฑ,thor mon-thoo,letter ฑ: Montho,letters
+F018,th_e6332a4fdf9abd06_f.m4a,female,ฒ ผู้เฒ่า,thor phûu-thâo,letter ฒ: elder,letters
+F019,th_b08b2d3b6a3c46d1_f.m4a,female,ณ เณร,nor neen,letter ณ: novice monk,letters
+F020,th_211f4d29a72f1fbd_f.m4a,female,ด เด็ก,dor dèk,letter ด: child,letters
+F021,th_8dab20160b9246bd_f.m4a,female,ต เต่า,dtor dtào,letter ต: turtle,letters
+F022,th_148ddea494585fce_f.m4a,female,ถ ถุง,thǒr thǔng,letter ถ: bag,letters
+F023,th_eabc5c80f2124633_f.m4a,female,ท ทหาร,thor thá-hǎan,letter ท: soldier,letters
+F024,th_dbf1208d9f07dd80_f.m4a,female,ธ ธง,thor thong,letter ธ: flag,letters
+F025,th_46f9f7700f7da587_f.m4a,female,น หนู,nor nǔu,letter น: mouse,letters
+F026,th_c6ea86d69320904d_f.m4a,female,บ ใบไม้,bor bai-máai,letter บ: leaf,letters
+F027,th_95e0108f10d23a94_f.m4a,female,ป ปลา,bpor bplaa,letter ป: fish,letters
+F028,th_9a2bd2e872303b54_f.m4a,female,ผ ผึ้ง,phǒr phûeng,letter ผ: bee,letters
+F029,th_8119fdc230ca7bbf_f.m4a,female,ฝ ฝา,fǒr fǎa,letter ฝ: lid,letters
+F030,th_948046e822ed8bb2_f.m4a,female,พ พาน,phor phaan,letter พ: tray,letters
+F031,th_4efbcf989abe7469_f.m4a,female,ฟ ฟัน,for fan,letter ฟ: teeth,letters
+F032,th_7acb79742625a5f5_f.m4a,female,ภ สำเภา,phor sǎm-phao,letter ภ: junk boat,letters
+F033,th_0eae7294dc476b0f_f.m4a,female,ม ม้า,mor máa,letter ม: horse,letters
+F034,th_8bcfb6399f6623dd_f.m4a,female,ย ยักษ์,yor yák,letter ย: giant,letters
+F035,th_d85e5c54e3aac850_f.m4a,female,ร เรือ,ror ruea,letter ร: boat,letters
+F036,th_1d52da423d9870fa_f.m4a,female,ล ลิง,lor ling,letter ล: monkey,letters
+F037,th_d76fcfa34cf53785_f.m4a,female,ว แหวน,wor wǎen,letter ว: ring,letters
+F038,th_f1f6a0e89f4c022c_f.m4a,female,ศ ศาลา,sǒr sǎa-laa,letter ศ: pavilion,letters
+F039,th_8c743d8b56c1256c_f.m4a,female,ษ ฤๅษี,sǒr rue-sǐi,letter ษ: hermit,letters
+F040,th_6ff70b2f826e8d86_f.m4a,female,ส เสือ,sǒr sǔea,letter ส: tiger,letters
+F041,th_60e242375c3befac_f.m4a,female,ห หีบ,hǒr hìip,letter ห: chest,letters
+F042,th_7acedbc310cf8da7_f.m4a,female,ฬ จุฬา,lor jù-laa,letter ฬ: kite,letters
+F043,th_bb0288cb30a6752f_f.m4a,female,อ อ่าง,or àang,letter อ: basin,letters
+F044,th_a68680c3ff6d6713_f.m4a,female,ฮ นกฮูก,hor nók-hûuk,letter ฮ: owl,letters
+F045,th_32d6221a7a15c183_f.m4a,female,กิน,gin,eat,"Concepts, Words"
+F046,th_45fabdfc89e4aa82_f.m4a,female,ไก่,gài,chicken,"Concepts, Decks, Onramp, Words"
+F047,th_e3aa0b5cc7af1dc5_f.m4a,female,ใกล้,glâi,near,"Concepts, Decks, Onramp, Practice, Words"
+F048,th_45fe0efc89e769fc_f.m4a,female,ไกล,glai,far,"Concepts, Decks, Onramp, Practice, Words"
+F049,th_85ac1fa49934cc42_f.m4a,female,จาน,jaan,plate,Words
+F050,th_77a06aaf610f9850_f.m4a,female,จับ,jàp,catch,"Concepts, Words"
+F051,th_ac7405820835d632_f.m4a,female,ดี,dii,good,"Concepts, Words"
+F052,th_370fe51ea3202249_f.m4a,female,เด็ก,dèk,child,"Concepts, Decks, Words"
+F053,th_bc32b87741cc9b3e_f.m4a,female,ตา,dtaa,eye,"Concepts, Words"
+F054,th_a42ade797ce1e498_f.m4a,female,เต่า,dtào,turtle,"Concepts, Words"
+F055,th_93baf0aa0e794c28_f.m4a,female,บ้าน,bâan,house,"Concepts, Words"
+F056,th_4ac0fe689f1c6fb3_f.m4a,female,ไป,bpai,go,"Concepts, Words"
+F057,th_6ac58a9090e15975_f.m4a,female,ปลา,bplaa,fish,"Concepts, Decks, Words"
+F058,th_7ce35520b9a869cf_f.m4a,female,ป่า,bpàa,forest,"Concepts, Words"
+F059,th_436290a8ab9b9faa_f.m4a,female,อ่าง,àang,basin,"Concepts, Words"
+F060,th_a7bf070016dba045_f.m4a,female,งู,nguu,snake,"Concepts, Words"
+F061,th_b86008d79a873c1a_f.m4a,female,นา,naa,rice field,"Concepts, Words"
+F062,th_003ea2e72b27d26b_f.m4a,female,น้ำ,náam,water,"Concepts, Words"
+F063,th_e5656705fa0865f2_f.m4a,female,มา,maa,come,"Concepts, Onramp, Words"
+F064,th_61732325865d8900_f.m4a,female,ม้า,máa,horse,"Concepts, Onramp, Words"
+F065,th_35513539d1f5f191_f.m4a,female,มาก,mâak,very,"Concepts, Words"
+F066,th_e1d99ddc2789c011_f.m4a,female,แม่,mâe,mother,"Concepts, Decks, Onramp, Scenes, Words"
+F067,th_1a047f0d73550fa2_f.m4a,female,ไม่,mâi,not,"Concepts, Onramp, Words"
+F068,th_1a04800d73551155_f.m4a,female,ไม้,mái,wood,"Concepts, Onramp, Words"
+F069,th_5020e86ae64c21d6_f.m4a,female,ยาว,yaao,long,"Concepts, Words"
+F070,th_bf5cfc29e6c30d10_f.m4a,female,รัก,rák,love,"Concepts, Words"
+F071,th_916bcc850ccf7116_f.m4a,female,ร้อน,rórn,hot,"Decks, Words"
+F072,th_b37cbf602ad1b517_f.m4a,female,แล้ว,láew,already,Words
+F073,th_3c728f03ad9ce831_f.m4a,female,ลิง,ling,monkey,"Concepts, Words"
+F074,th_67498133d80be13c_f.m4a,female,วัน,wan,day,"Concepts, Words"
+F075,th_aefdc8f54938e54e_f.m4a,female,คน,khon,person,"Concepts, Words"
+F076,th_52999b1753b5e230_f.m4a,female,ค่ะ,khâ,polite (female),"Concepts, Scenes, Words"
+F077,th_a8d0a29434bbe9c2_f.m4a,female,ช้าง,cháang,elephant,"Concepts, Words"
+F078,th_7c9e2d843fdb2d47_f.m4a,female,ทำ,tham,do,"Concepts, Words"
+F079,th_a5087a2434067715_f.m4a,female,พ่อ,phâw,father,"Concepts, Decks, Words"
+F080,th_5efb2caa40a16f94_f.m4a,female,ฟัน,fan,teeth,"Concepts, Words"
+F081,th_70e92c2eadb90d35_f.m4a,female,ขา,khǎa,leg,"Concepts, Words"
+F082,th_383c9ba1cd4e1909_f.m4a,female,ข่าว,khàao,news,"Concepts, Onramp, Words"
+F083,th_7af1fc50cca8d53a_f.m4a,female,ข้าว,khâao,rice,"Concepts, Decks, Onramp, Words"
+F084,th_9b508f8fb14cb84a_f.m4a,female,ฉัน,chǎn,I,"Concepts, Words"
+F085,th_85bfaec77c624c3c_f.m4a,female,ถุง,thǔng,bag,"Decks, Words"
+F086,th_25811584f5ea19d3_f.m4a,female,ถ่าน,thàan,charcoal,"Concepts, Words"
+F087,th_440a615b1cd539bd_f.m4a,female,ถ้า,thâa,if,"Concepts, Words"
+F088,th_8cfd62bcaebdc67b_f.m4a,female,ถูก,thùuk,cheap,"Concepts, Decks, Words"
+F089,th_38bc527d4c8c8be3_f.m4a,female,ผ้า,phâa,cloth,"Concepts, Words"
+F090,th_59fad9b083797225_f.m4a,female,ผัก,phàk,vegetable,"Concepts, Decks, Words"
+F091,th_16a6b2b7670571fa_f.m4a,female,เผ็ด,phèt,spicy,"Decks, Words"
+F092,th_bdcb26d1e80402dd_f.m4a,female,สอง,sǒrng,two,"Concepts, Decks, Words"
+F093,th_7eabde7752017a7c_f.m4a,female,เสือ,sǔea,tiger,"Concepts, Words"
+F094,th_275296267f944dac_f.m4a,female,สวย,sǔay,beautiful,"Concepts, Words"
+F095,th_9d12dfabdc8210b7_f.m4a,female,หิว,hǐw,hungry,"Concepts, Words"
+F096,th_27f42e595a7c57c9_f.m4a,female,หก,hòk,six,"Concepts, Decks, Words"
+F097,th_90178b17013ec6e1_f.m4a,female,หมา,mǎa,dog,"Concepts, Onramp, Words"
+F098,th_93b08ec98b339d08_f.m4a,female,หนู,nǔu,mouse,"Concepts, Words"
+F099,th_9604f3257f064e68_f.m4a,female,ใหม่,mài,new,"Concepts, Words"
+F100,th_d92d33ba14576dd6_f.m4a,female,ไหม,mǎi,question word,"Concepts, Onramp, Words"
+F101,th_48ec1512b7af6c18_f.m4a,female,ไหม้,mâi,burn,"Concepts, Words"
+F102,th_cd7563ee6a063f75_f.m4a,female,ปี,bpii,year,"Concepts, Decks, Words"
+F103,th_ac7409820835dcfe_f.m4a,female,ดู,duu,look,"Concepts, Words"
+F104,th_7f896b220925f37c_f.m4a,female,มือ,mue,hand,"Concepts, Words"
+F105,th_d6946694c6d70840_f.m4a,female,แดง,daeng,red,"Concepts, Words"
+F106,th_5e8dccd3ee9330f9_f.m4a,female,เลข,lêek,number,"Concepts, Words"
+F107,th_5a7a1062c302bff4_f.m4a,female,โมง,moong,o'clock,"Concepts, Words"
+F108,th_a5d2ca12f81a3f65_f.m4a,female,รอ,ror,wait,"Concepts, Words"
+F109,th_06a0725f792959e5_f.m4a,female,จะ,jà,will,"Concepts, Words"
+F110,th_ac740a820835deb1_f.m4a,female,ดุ,dù,fierce,"Concepts, Words"
+F111,th_f7053d7336463c67_f.m4a,female,มุม,mum,corner,"Concepts, Words"
+F112,th_9aef94e63d90de78_f.m4a,female,ดึง,dueng,pull,"Concepts, Words"
+F113,th_4772f334d782c76e_f.m4a,female,ถึง,thǔeng,arrive,Words
+F114,th_e8a51345c945962f_f.m4a,female,เรียน,rian,study,"Concepts, Words"
+F115,th_55bd074f93f21164_f.m4a,female,เขียว,khǐaw,green,"Concepts, Words"
+F116,th_4d2e2a8b56241680_f.m4a,female,เพื่อน,phûean,friend,"Concepts, Decks, Words"
+F117,th_5d84cbf60e4400a4_f.m4a,female,ตัว,dtua,body,"Concepts, Words"
+F118,th_67499733d80c069e_f.m4a,female,วัว,wua,cow,"Concepts, Words"
+F119,th_c44a061672474fec_f.m4a,female,กลับ,glàp,go back,"Concepts, Words"
+F120,th_3de946494fe19735_f.m4a,female,พริก,phrík,chili,"Concepts, Words"
+F121,th_5b6e98b0b0a3b646_f.m4a,female,โต๊ะ,dtó,table,"Concepts, Words"
+F122,th_162309c36bd4d60e_f.m4a,female,เป๊ะ,bpé,exactly,"Concepts, Words"
+F123,th_50acdd385d5a8f4a_f.m4a,female,ตั๋ว,dtǔa,ticket,"Concepts, Decks, Words"
+F124,th_e9f94dc7f5587c4d_f.m4a,female,จ๋า,jǎa,"yes, dear","Concepts, Words"
+F125,th_dc73de058986f797_f.m4a,female,อยาก,yàak,want,"Concepts, Words"
+F126,th_1016e2d6eff2029e_f.m4a,female,อยู่,yùu,be at,"Concepts, Words"
+F127,th_3e0dcf56d00e781a_f.m4a,female,สวัสดี,sà-wàt-dii,hello,Decks
+F128,th_444f0390001808fb_f.m4a,female,ขอบคุณ,khàwp-khun,thank you,Decks
+F129,th_b076a501cb882037_f.m4a,female,ขอโทษ,khǎw-thôot,"sorry, excuse me",Decks
+F130,th_0a42a7eb1bb08c1d_f.m4a,female,ไม่เป็นไร,mâi bpen rai,no problem,"Concepts, Decks"
+F131,th_ec249af18d40cf60_f.m4a,female,ใช่,châi,"yes, that's right",Decks
+F132,th_8cf5e27c0773b721_f.m4a,female,ไม่ใช่,mâi châi,"no, that's not it",Decks
+F133,th_54aebc91669d6264_f.m4a,female,ได้,dâai,"can, OK",Decks
+F134,th_7d0bcbd7d424c5b9_f.m4a,female,ไม่ได้,mâi dâai,can't,Decks
+F135,th_e5656205fa085d73_f.m4a,female,มี,mii,have,Decks
+F136,th_b59ab4606590680c_f.m4a,female,ไม่มี,mâi mii,don't have,Decks
+F137,th_0975cc6d6253e256_f.m4a,female,เท่าไหร่,thâo-rài,how much?,Decks
+F138,th_0674b11683f20423_f.m4a,female,ที่ไหน,thîi-nǎi,where?,Decks
+F139,th_8e85d230f7f084fa_f.m4a,female,อะไร,à-rai,what?,Decks
+F140,th_c1e40472c5a39f3c_f.m4a,female,ห้องน้ำ,hâwng-náam,toilet,"Concepts, Decks"
+F141,th_5ce7109e00735f3d_f.m4a,female,น้ำเปล่า,náam-bplàao,plain water,"Concepts, Decks"
+F142,th_f359e92fcf31c967_f.m4a,female,ไม่เข้าใจ,mâi khâo-jai,I don't understand,Decks
+F143,th_5f8678a5adbc31f7_f.m4a,female,พูดช้าๆ ได้ไหม,phûut cháa-cháa dâai mǎi,can you speak slowly?,Decks
+F144,th_8df9c5040b967c00_f.m4a,female,ช่วยด้วย,chûay dûay,help!,Decks
+F145,th_dc6c5c8d8c310431_f.m4a,female,เอา,ao,I'll take it,Decks
+F146,th_f04e87c2bf57fecc_f.m4a,female,ไม่เอา,mâi ao,I don't want it,"Decks, Scenes"
+F147,th_2af34a199f129e5d_f.m4a,female,อร่อย,à-ròi,delicious,Decks
+F148,th_6ea0826538473c96_f.m4a,female,แพง,phaeng,expensive,Decks
+F149,th_08fb2af1e2aebeb0_f.m4a,female,ลดได้ไหม,lót dâai mǎi,can you lower the price?,Decks
+F150,th_331fac0023e5f2a8_f.m4a,female,ลาก่อน,laa-gàwn,goodbye,Decks
+F151,th_144b524d27dce75e_f.m4a,female,ศูนย์,sǔun,zero,Decks
+F152,th_f93cd0f03c725453_f.m4a,female,หนึ่ง,nùeng,one,Decks
+F153,th_9afbd3d8056f6554_f.m4a,female,สาม,sǎam,three,Decks
+F154,th_116a0e9c70870621_f.m4a,female,สี่,sìi,four,Decks
+F155,th_660b0d128a3fd8ea_f.m4a,female,ห้า,hâa,five,Decks
+F156,th_0c2af887e9436fa6_f.m4a,female,เจ็ด,jèt,seven,Decks
+F157,th_a5779536a16be1ce_f.m4a,female,แปด,bpàet,eight,Decks
+F158,th_2813f4210bbcf4e1_f.m4a,female,เก้า,gâo,nine,Decks
+F159,th_2db992a8725e61b3_f.m4a,female,สิบ,sìp,ten,Decks
+F160,th_a6df0a97b41fa32f_f.m4a,female,สิบเอ็ด,sìp-èt,eleven,Decks
+F161,th_95e0f1cbc90d0347_f.m4a,female,ยี่สิบ,yîi-sìp,twenty,Decks
+F162,th_e0eebdab5adcaeab_f.m4a,female,ยี่สิบเอ็ด,yîi-sìp-èt,twenty-one,Decks
+F163,th_2d32ac7b1194c668_f.m4a,female,สามสิบ,sǎam-sìp,thirty,Decks
+F164,th_916be3850ccf982b_f.m4a,female,ร้อย,ráwy,hundred,Decks
+F165,th_b805066232a02303_f.m4a,female,พัน,phan,thousand,Decks
+F166,th_f09e1ed4f01e309a_f.m4a,female,หมื่น,mùen,ten thousand,Decks
+F167,th_6f3e7ab763b82f20_f.m4a,female,แสน,sǎen,hundred thousand,Decks
+F168,th_e3d673276a20874f_f.m4a,female,ล้าน,láan,million,Decks
+F169,th_17e54821032b7b80_f.m4a,female,ครึ่ง,khrûeng,half,Decks
+F170,th_fb565b36eee05cee_f.m4a,female,บาท,bàat,baht,Decks
+F171,th_fa7dc71caa801da8_f.m4a,female,กี่,gìi,how many?,Decks
+F172,th_a901d63e4bd23bc2_f.m4a,female,เบอร์โทร,ber thoo,phone number,Decks
+F173,th_dee4feca62ce5e72_f.m4a,female,ราคา,raa-khaa,price,Decks
+F174,th_9e39afa7a6906b1c_f.m4a,female,แพงไป,phaeng bpai,too expensive,Decks
+F175,th_8e4b26961f54cc76_f.m4a,female,ลดหน่อยได้ไหม,lót nàwy dâai mǎi,a small discount?,Decks
+F176,th_fdf2bf34b60a3ea2_f.m4a,female,เงินสด,ngern-sòt,cash,Decks
+F177,th_940adfd643bbe602_f.m4a,female,จ่ายด้วยบัตร,jàai dûay bàt,pay by card,Decks
+F178,th_63064d1b92116caa_f.m4a,female,โอนได้ไหม,oon dâai mǎi,can I pay by transfer?,Decks
+F179,th_feeb982eb75a2a06_f.m4a,female,สแกนจ่าย,sà-gaen jàai,scan to pay,Decks
+F180,th_a0db1d449640e1db_f.m4a,female,ใบเสร็จ,bai-sèt,receipt,Decks
+F181,th_8f9c35200553a0c7_f.m4a,female,เงินทอน,ngern-thawn,change (money back),Decks
+F182,th_1708e214746b0a17_f.m4a,female,ไม่เอาถุง,mâi ao thǔng,"no bag, thanks",Decks
+F183,th_c3529c817fe52b42_f.m4a,female,ขนาด,khà-nàat,size,Decks
+F184,th_1638227ec2a3ad84_f.m4a,female,ใหญ่,yài,big,Decks
+F185,th_cec1a67255ed213e_f.m4a,female,เล็ก,lék,small,Decks
+F186,th_444864655c58caa8_f.m4a,female,สี,sǐi,colour,Decks
+F187,th_d3f51d499e03df4c_f.m4a,female,ลองได้ไหม,lawng dâai mǎi,can I try it on?,Decks
+F188,th_a306fbc77644904e_f.m4a,female,อันนี้,an-níi,this one,Decks
+F189,th_0ce759f366181939_f.m4a,female,อันนั้น,an-nán,that one,Decks
+F190,th_8b9948dd7ea67178_f.m4a,female,ดูก่อน,duu gàwn,just looking,Decks
+F191,th_0cf47b4c7671b036_f.m4a,female,ซื้อ,súe,buy,Decks
+F192,th_0fa9e2be73d11335_f.m4a,female,ขาย,khǎai,sell,Decks
+F193,th_8b72eaf03780cc19_f.m4a,female,ร้าน,ráan,shop,"Concepts, Decks"
+F194,th_8c4d09ecf1967e51_f.m4a,female,ตลาด,dtà-làat,market,Decks
+F195,th_cb615b9af92e8d21_f.m4a,female,ข้าวเหนียว,khâao-nǐaw,sticky rice,Decks
+F196,th_95cd823ee54a189b_f.m4a,female,ก๋วยเตี๋ยว,gǔay-dtǐaw,noodle soup,Decks
+F197,th_90178017013eb430_f.m4a,female,หมู,mǔu,pork,Decks
+F198,th_aa79d1196fbb4777_f.m4a,female,เนื้อ,núea,beef,Decks
+F199,th_708f788f0ebde817_f.m4a,female,กุ้ง,gûng,shrimp,Decks
+F200,th_903af5e4c11c8181_f.m4a,female,ไข่,khài,egg,Decks
+F201,th_398db1b23f64ebcd_f.m4a,female,ไม่เผ็ด,mâi phèt,not spicy,"Concepts, Decks"
+F202,th_64f214da1c44872a_f.m4a,female,หวาน,wǎan,sweet,Decks
+F203,th_664cf8a634427e2c_f.m4a,female,เปรี้ยว,bprîaw,sour,Decks
+F204,th_1d4f8b3b43f629f9_f.m4a,female,เค็ม,khem,salty,Decks
+F205,th_f0c88e89fd1d0129_f.m4a,female,อร่อยมาก,à-ròi mâak,very tasty,Decks
+F206,th_8da9ab397873e852_f.m4a,female,อิ่มแล้ว,ìm láew,I'm full,Decks
+F207,th_c51c810f222f0d80_f.m4a,female,เช็กบิล,chék bin,"the bill, please",Decks
+F208,th_7c4b55243b3ab943_f.m4a,female,ใส่ถุง,sài thǔng,to take away,Decks
+F209,th_9e9bb438597fcbf7_f.m4a,female,กินที่นี่,gin thîi-nîi,eat here,Decks
+F210,th_f2128e92aa7e9490_f.m4a,female,ไม่ใส่ผงชูรส,mâi sài phǒng-chuu-rót,no MSG,Decks
+F211,th_34b8eea5a25393a0_f.m4a,female,มังสวิรัติ,mang-sà-wí-rát,vegetarian,Decks
+F212,th_7bcfee44acdd373e_f.m4a,female,แพ้ถั่ว,pháe thùa,allergic to peanuts,Decks
+F213,th_1c2a13fe2373b257_f.m4a,female,อีกจาน,ìik jaan,one more plate,Decks
+F214,th_da5be088d8e14d49_f.m4a,female,กาแฟ,gaa-fae,coffee,Decks
+F215,th_3d1d1c1dc6d19867_f.m4a,female,กาแฟเย็น,gaa-fae yen,iced coffee,Decks
+F216,th_9e1ed35ce62a436b_f.m4a,female,เย็น,yen,cold,Decks
+F217,th_9778c6be679c3363_f.m4a,female,ชาเย็น,chaa yen,Thai iced tea,Decks
+F218,th_b4dd1615216fea0c_f.m4a,female,ชาเขียว,chaa khǐaw,green tea,Decks
+F219,th_b85ff7d79a871f37_f.m4a,female,นม,nom,milk,Decks
+F220,th_9be7b742f756f1e7_f.m4a,female,น้ำตาล,náam-dtaan,sugar,Decks
+F221,th_9ce0540b56a5b7d6_f.m4a,female,หวานน้อย,wǎan náwy,less sweet,Decks
+F222,th_b62fd6d4ba706fb9_f.m4a,female,ไม่หวาน,mâi wǎan,no sugar,Decks
+F223,th_c5215bbcdab26e1e_f.m4a,female,น้ำแข็ง,náam-khǎeng,ice,Decks
+F224,th_122315bd6bce20f2_f.m4a,female,ไม่ใส่น้ำแข็ง,mâi sài náam-khǎeng,no ice,Decks
+F225,th_1968d8e0b9cec78e_f.m4a,female,น้ำส้ม,náam-sôm,orange juice,Decks
+F226,th_2dbafc1fd7ee706a_f.m4a,female,น้ำมะพร้าว,náam má-phráao,coconut water,Decks
+F227,th_2d6e41c7cf5e15e5_f.m4a,female,เบียร์,bia,beer,Decks
+F228,th_01d5bd9b3f40e7b3_f.m4a,female,แก้ว,gâew,glass,Decks
+F229,th_7506700bb6d6fffe_f.m4a,female,ขวด,khùat,bottle,Decks
+F230,th_597a626d00a2925c_f.m4a,female,หลอด,làwt,straw,Decks
+F231,th_7bbbdd76682dd419_f.m4a,female,ไม่เอาหลอด,mâi ao làwt,no straw,Decks
+F232,th_6ec27ed257e13598_f.m4a,female,อีกแก้ว,ìik gâew,another glass,Decks
+F233,th_5fe19f2ec35679d6_f.m4a,female,ชนแก้ว,chon gâew,cheers,Decks
+F234,th_f0076374860d3acf_f.m4a,female,โซดา,soo-daa,soda,Decks
+F235,th_b192b549a840ca92_f.m4a,female,น้ำผลไม้,náam phǒn-lá-mái,fruit juice,Decks
+F236,th_99359473ece4d361_f.m4a,female,ปั่น,bpàn,blended,Decks
+F237,th_d85a067d8f91e290_f.m4a,female,ซ้าย,sáai,left,Decks
+F238,th_7506920bb6d739c4_f.m4a,female,ขวา,khwǎa,right,Decks
+F239,th_3af3980fcde79190_f.m4a,female,ตรงไป,dtrong bpai,straight on,Decks
+F240,th_1203e97a763aeea8_f.m4a,female,เลี้ยวซ้าย,líaw sáai,turn left,Decks
+F241,th_245df62c304e915c_f.m4a,female,เลี้ยวขวา,líaw khwǎa,turn right,Decks
+F242,th_09abedf2eb69e005_f.m4a,female,จอดตรงนี้,jàwt dtrong-níi,stop here,Decks
+F243,th_81c62bf09a4b91d9_f.m4a,female,กลับรถ,glàp rót,make a U-turn,Decks
+F244,th_5b4343a91fd9462d_f.m4a,female,ไกลไหม,glai mǎi,is it far?,Decks
+F245,th_8f5d16ba9a8bf352_f.m4a,female,สนามบิน,sà-nǎam-bin,airport,Decks
+F246,th_1f17e9a53e264907_f.m4a,female,สถานี,sà-thǎa-nii,station,Decks
+F247,th_b36584bac6425b3f_f.m4a,female,รถไฟฟ้า,rót-fai-fáa,skytrain,Decks
+F248,th_a891ca37064e4520_f.m4a,female,รถไฟใต้ดิน,rót-fai dtâi-din,subway,Decks
+F249,th_5f7af6ddd9f1599b_f.m4a,female,วินมอเตอร์ไซค์,win maw-dter-sai,motorbike taxi,Decks
+F250,th_98e468548ca46a5c_f.m4a,female,รถเมล์,rót mee,bus,Decks
+F251,th_dc3faab53efeb86f_f.m4a,female,เปิดมิเตอร์,bpèrt mí-dtêr,use the meter,Decks
+F252,th_f05cdab088dd8d2c_f.m4a,female,ไปเท่าไหร่,bpai thâo-rài,how much to go there?,Decks
+F253,th_c5f6850138a4314e_f.m4a,female,แถวนี้,thǎew níi,around here,Decks
+F254,th_20753707f64b66cd_f.m4a,female,ซอย,sawy,side street,Decks
+F255,th_0e100bc3c82ef9d3_f.m4a,female,ถนน,thà-nǒn,road,Decks
+F256,th_ca51e8409d4a1ed4_f.m4a,female,สี่แยก,sìi-yâek,crossroads,Decks
+F257,th_0dcf17e7baeb09e6_f.m4a,female,ข้างหน้า,khâang-nâa,up ahead,Decks
+F258,th_e627ba6517d22c18_f.m4a,female,วันนี้,wan-níi,today,Decks
+F259,th_7fb6e9518ba62c34_f.m4a,female,พรุ่งนี้,phrûng-níi,tomorrow,Decks
+F260,th_13b29109c9ea31ca_f.m4a,female,เมื่อวาน,mûea-waan,yesterday,Decks
+F261,th_dfc817b08d5b6cc2_f.m4a,female,ตอนนี้,dtawn-níi,now,Decks
+F262,th_f62a6f3ccc9ffba4_f.m4a,female,เดี๋ยวนี้,dǐaw-níi,right now,Decks
+F263,th_062c97d5f2d368c5_f.m4a,female,ทีหลัง,thii-lǎng,later,Decks
+F264,th_63acf869de6fca7f_f.m4a,female,ตอนเช้า,dtawn cháao,in the morning,Decks
+F265,th_4de599cd33a82c59_f.m4a,female,ตอนบ่าย,dtawn bàai,in the afternoon,Decks
+F266,th_2d0172a5309ec038_f.m4a,female,ตอนเย็น,dtawn yen,in the evening,Decks
+F267,th_fe10924b74b68dfc_f.m4a,female,กลางคืน,glaang-khuen,night,Decks
+F268,th_d31424a20569a42b_f.m4a,female,กี่โมง,gìi moong,what time?,Decks
+F269,th_1bfdd401dba521a5_f.m4a,female,ชั่วโมง,chûa-moong,hour,Decks
+F270,th_1d847bf43c4143be_f.m4a,female,นาที,naa-thii,minute,Decks
+F271,th_4cbbb018b2bac1b7_f.m4a,female,อาทิตย์,aa-thít,week,Decks
+F272,th_91c065b1d68c3d71_f.m4a,female,เดือน,duean,month,Decks
+F273,th_4e5ade2da2d38c39_f.m4a,female,วันจันทร์,wan jan,Monday,Decks
+F274,th_2fe3d7e801e363f2_f.m4a,female,วันอังคาร,wan ang-khaan,Tuesday,Decks
+F275,th_bdb472c00eadb8fe_f.m4a,female,วันพุธ,wan phút,Wednesday,Decks
+F276,th_f2aef11fa054dc78_f.m4a,female,วันพฤหัส,wan phá-rúe-hàt,Thursday,Decks
+F277,th_8fa04724470f8ea9_f.m4a,female,วันศุกร์,wan sùk,Friday,Decks
+F278,th_d3f162e9ffc93f6b_f.m4a,female,วันเสาร์,wan sǎo,Saturday,Decks
+F279,th_4315ee80085de478_f.m4a,female,วันอาทิตย์,wan aa-thít,Sunday,Decks
+F280,th_9afbd6d8056f6a6d_f.m4a,female,สาย,sǎai,late,Decks
+F281,th_8bd81b85fec234fd_f.m4a,female,พี่,phîi,older sibling,Decks
+F282,th_75165beba7247356_f.m4a,female,น้อง,náwng,younger sibling,Decks
+F283,th_dd8feaa44b4d1ab6_f.m4a,female,ลูก,lûuk,"son, daughter",Decks
+F284,th_328294cbbc62123b_f.m4a,female,สามี,sǎa-mii,husband,Decks
+F285,th_729d85c489f54b5d_f.m4a,female,ภรรยา,phan-rá-yaa,wife,Decks
+F286,th_4d3462593217e499_f.m4a,female,แฟน,faen,partner,Decks
+F287,th_e728bb374a5d8ba2_f.m4a,female,ปู่,bpùu,grandfather (father's side),Decks
+F288,th_b2b9f69f27268e6c_f.m4a,female,ย่า,yâa,grandmother (father's side),Decks
+F289,th_c7eddd16e0263b09_f.m4a,female,คุณตา,khun dtaa,grandfather (mother's side),Decks
+F290,th_5020ed6ae64c2a55_f.m4a,female,ยาย,yaai,grandmother (mother's side),Decks
+F291,th_3977a6a34f19400d_f.m4a,female,ลุง,lung,uncle,Decks
+F292,th_87890d15eeea79da_f.m4a,female,ป้า,bpâa,aunt,Decks
+F293,th_8c1138de0a2ff114_f.m4a,female,หลาน,lǎan,"niece, nephew, grandchild",Decks
+F294,th_453245ef5f59088e_f.m4a,female,ครอบครัว,khrâwp-khrua,family,Decks
+F295,th_873faa49eeb6f852_f.m4a,female,ผู้ชาย,phûu-chaai,man,Decks
+F296,th_5044f7b6fb4b3915_f.m4a,female,ผู้หญิง,phûu-yǐng,woman,Decks
+F297,th_45dad7ad69f2e3b1_f.m4a,female,ชื่ออะไร,chûe à-rai,what's your name?,Decks
+F298,th_280945b0eed0f2ef_f.m4a,female,อายุเท่าไหร่,aa-yú thâo-rài,how old are you?,Decks
+F299,th_743d67b0bc82bf00_f.m4a,female,แต่งงานแล้ว,dtàeng-ngaan láew,married,Decks
+F300,th_cdb427272b60a12e_f.m4a,female,โสด,sòot,single,Decks
+F301,th_d7ba22ab608ffe5c_f.m4a,female,ห้อง,hâwng,room,Decks
+F302,th_9b34388d4903943e_f.m4a,female,ค่าเช่า,khâa-châo,rent,Decks
+F303,th_ac08a62971ea0550_f.m4a,female,ค่าไฟ,khâa-fai,electricity bill,Decks
+F304,th_3062c8084cafb6d6_f.m4a,female,ค่าน้ำ,khâa-náam,water bill,Decks
+F305,th_f2f62fd67e232558_f.m4a,female,มัดจำ,mát-jam,deposit,Decks
+F306,th_b01a14260cc04a60_f.m4a,female,สัญญา,sǎn-yaa,contract,Decks
+F307,th_53321ec81a8f6431_f.m4a,female,กุญแจ,gun-jae,key,Decks
+F308,th_be3fc96a53f1d893_f.m4a,female,เสีย,sǐa,broken,Decks
+F309,th_2c88cbe1eb58484a_f.m4a,female,แอร์,ae,air conditioner,Decks
+F310,th_2219e008bdf59ce8_f.m4a,female,ไม่เย็น,mâi yen,not cooling,Decks
+F311,th_aaf8bd4c5a3656f9_f.m4a,female,น้ำไม่ไหล,náam mâi lǎi,no running water,Decks
+F312,th_3e89bc28e050ec76_f.m4a,female,ไฟดับ,fai dàp,power cut,Decks
+F313,th_5f0eaad30f6abdae_f.m4a,female,เน็ต,nét,internet,Decks
+F314,th_58c174339d3da744_f.m4a,female,รหัสไวไฟ,rá-hàt wai-fai,Wi-Fi password,Decks
+F315,th_e4bbc53e95074e95_f.m4a,female,ซ่อม,sâwm,repair,Decks
+F316,th_8c139f8034d2f8d1_f.m4a,female,ช่าง,châang,repairman,Decks
+F317,th_298ea5eeb1e5ceaa_f.m4a,female,ทำความสะอาด,tham khwaam sà-àat,clean,Decks
+F318,th_0bb3f20c8b6c08c1_f.m4a,female,ผ้าปูที่นอน,phâa bpuu thîi-nawn,bed sheet,Decks
+F319,th_3e30b03a4db49acf_f.m4a,female,ขยะ,khà-yà,rubbish,Decks
+F320,th_b92407092df036f8_f.m4a,female,ซักผ้า,sák phâa,do the laundry,Decks
+F321,th_4e726fb935a74686_f.m4a,female,ย้ายออก,yáai àwk,move out,Decks
+F322,th_534ebbb9a7b83c45_f.m4a,female,เพื่อนบ้าน,phûean-bâan,neighbour,Decks
+F323,th_54a7975085977ead_f.m4a,female,เจ้าของห้อง,jâo-khǎwng hâwng,landlord,"Decks, Scenes"
+F324,th_f4e231b21a97425d_f.m4a,female,ห้องว่าง,hâwng wâang,room for rent,Decks
+F325,th_bd29c37e94d67e1a_f.m4a,female,ไม่สบาย,mâi sà-baai,unwell,Decks
+F326,th_e91adfe0d1fbbb26_f.m4a,female,ปวดหัว,bpùat hǔa,headache,Decks
+F327,th_2b60d451b0d93d04_f.m4a,female,ปวดท้อง,bpùat tháwng,stomach ache,Decks
+F328,th_d2a7d0fe29d8c071_f.m4a,female,เป็นไข้,bpen khâi,have a fever,Decks
+F329,th_4ac134689f1ccb75_f.m4a,female,ไอ,ai,cough,Decks
+F330,th_6a1d9cb2d3c91777_f.m4a,female,เจ็บคอ,jèp khaw,sore throat,Decks
+F331,th_a758c28f6e2c8dc2_f.m4a,female,ท้องเสีย,tháwng sǐa,diarrhoea,Decks
+F332,th_9ce12b1dc44ba155_f.m4a,female,ยา,yaa,medicine,Decks
+F333,th_060022de652a21e1_f.m4a,female,ร้านขายยา,ráan khǎai yaa,pharmacy,Decks
+F334,th_0f9c946061708df3_f.m4a,female,โรงพยาบาล,roong-phá-yaa-baan,hospital,Decks
+F335,th_90177417013e9fcc_f.m4a,female,หมอ,mǎw,doctor,Decks
+F336,th_dc747f50693060d3_f.m4a,female,หมอฟัน,mǎw fan,dentist,Decks
+F337,th_6e9d286538446dd1_f.m4a,female,แพ้,pháe,allergic to,Decks
+F338,th_bedfec9a7aa0c2e0_f.m4a,female,ยุง,yung,mosquito,Decks
+F339,th_e73c743653e0861c_f.m4a,female,เวียนหัว,wian hǔa,dizzy,Decks
+F340,th_57aeac97cb3a1ea3_f.m4a,female,เหนื่อย,nùeay,tired,Decks
+F341,th_d47842200100660c_f.m4a,female,นอนไม่หลับ,nawn mâi làp,can't sleep,Decks
+F342,th_18f78c273a891854_f.m4a,female,ครั้งละกี่เม็ด,khráng lá gìi mét,how many pills each time?,Decks
+F343,th_489b79b0c4cc23d7_f.m4a,female,วันละสามครั้ง,wan lá sǎam khráng,three times a day,Decks
+F344,th_a0ac699085acf016_f.m4a,female,ก่อนอาหาร,gàwn aa-hǎan,before meals,Decks
+F345,th_f3c1b16925052890_f.m4a,female,หลังอาหาร,lǎng aa-hǎan,after meals,Decks
+F346,th_1a5818944d98586e_f.m4a,female,ประกัน,bprà-gan,insurance,Decks
+F347,th_2276da62b6a8c937_f.m4a,female,เรียกรถพยาบาล,rîak rót phá-yaa-baan,call an ambulance,Decks
+F348,th_ae3548583a390ece_f.m4a,female,แผล,phlǎe,wound,Decks
+F349,th_24c6d9a459141f5b_f.m4a,female,สบายดีไหม,sà-baai dii mǎi,how are you?,Decks
+F350,th_61ac52c33531a5f2_f.m4a,female,สบายดี,sà-baai dii,I'm fine,Decks
+F351,th_a1f1f5a1a4658e1e_f.m4a,female,ดีใจ,dii-jai,glad,Decks
+F352,th_a9896a7738ddc5d3_f.m4a,female,เสียใจ,sǐa-jai,"sad, sorry",Decks
+F353,th_1883ef588eab2220_f.m4a,female,หิวข้าว,hǐw khâao,hungry,Decks
+F354,th_a7d24c9911cb5351_f.m4a,female,ง่วง,ngûang,sleepy,Decks
+F355,th_09f0f9e3fb76477d_f.m4a,female,เบื่อ,bùea,bored,Decks
+F356,th_24b7d72838b0cc57_f.m4a,female,สนุก,sà-nùk,fun,Decks
+F357,th_37085b4c6482f3f1_f.m4a,female,ยุ่ง,yûng,busy,Decks
+F358,th_029e471196157ca4_f.m4a,female,ว่าง,wâang,"free, not busy",Decks
+F359,th_aaa90a5d1ed66116_f.m4a,female,ชอบ,châwp,like,Decks
+F360,th_7b269f6390d28f5f_f.m4a,female,ไม่ชอบ,mâi châwp,don't like,Decks
+F361,th_a227bebb1a2ec264_f.m4a,female,คิดถึง,khít-thǔeng,miss (someone),Decks
+F362,th_001a1974d1a1cc14_f.m4a,female,ร้อนมาก,rórn mâak,very hot,Decks
+F363,th_55abf399b89efe2a_f.m4a,female,หนาว,nǎao,cold (weather),Decks
+F364,th_f73a060b0185219f_f.m4a,female,เก่งมาก,gèng mâak,very good at it,Decks
+F365,th_5f9ee95effd6902a_f.m4a,female,พูดไทยเก่ง,phûut thai gèng,you speak Thai well,Decks
+F366,th_f88a73c6033ae0ce_f.m4a,female,นิดหน่อย,nít-nàwy,a little,Decks
+F367,th_ff79dc65f007e04b_f.m4a,female,จริงเหรอ,jing rǒe,really?,Decks
+F368,th_d7ae0bd4c8537512_f.m4a,female,ใช่เลย,châi loei,exactly,Decks
+F369,th_70b00cfdc5cd2184_f.m4a,female,ไม่แน่ใจ,mâi nâe-jai,not sure,Decks
+F370,th_58b141e365942b7f_f.m4a,female,ตกลง,dtòk-long,agreed,Decks
+F371,th_84d776553c88faea_f.m4a,female,เดี๋ยวก่อน,dǐaw gàwn,hold on,Decks
+F372,th_6dd54de77ee16c81_f.m4a,female,โชคดี,chôok dii,good luck,Decks
+F373,th_8666452755807109_f.m4a,female,เซเว่น,see-wên,7-Eleven,Decks
+F374,th_cf32e089c7f120cf_f.m4a,female,ห้าง,hâang,shopping mall,Decks
+F375,th_8155d5c39dcaeef3_f.m4a,female,ธนาคาร,thá-naa-khaan,bank,Decks
+F376,th_6b237b2ff5f65aa4_f.m4a,female,ตู้เอทีเอ็ม,dtûu ee-thii-em,ATM,Decks
+F377,th_b5f8e68634f6fbf3_f.m4a,female,สถานีตำรวจ,sà-thǎa-nii dtam-rùat,police station,Decks
+F378,th_67498633d80be9bb_f.m4a,female,วัด,wát,temple,Decks
+F379,th_baa8e82eaa7304ee_f.m4a,female,ทะเล,thá-lee,sea,Decks
+F380,th_19e890c9dc8ee9ec_f.m4a,female,ชายหาด,chaai-hàat,beach,Decks
+F381,th_3f7c1b7a9b805e94_f.m4a,female,โรงแรม,roong-raem,hotel,Decks
+F382,th_cbacf8639675e460_f.m4a,female,ร้านอาหาร,ráan aa-hǎan,restaurant,Decks
+F383,th_67330374afb9127b_f.m4a,female,ร้านนวด,ráan nûat,massage shop,Decks
+F384,th_54e5999973c79455_f.m4a,female,ร้านกาแฟ,ráan gaa-fae,café,Decks
+F385,th_ee527c09f6ae0240_f.m4a,female,ไปรษณีย์,bprai-sà-nii,post office,Decks
+F386,th_8ca71cfc2da0c3de_f.m4a,female,โรงเรียน,roong-rian,school,Decks
+F387,th_d139741d4a91e098_f.m4a,female,ที่ทำงาน,thîi tham-ngaan,workplace,Decks
+F388,th_baa68e11f43d17dd_f.m4a,female,ตรวจคนเข้าเมือง,dtrùat khon khâo mueang,immigration office,Decks
+F389,th_04e2461bcd5692d7_f.m4a,female,สวนสาธารณะ,sǔan sǎa-thaa-rá-ná,park,Decks
+F390,th_bd99223a1d909536_f.m4a,female,ยิม,yim,gym,Decks
+F391,th_a526ac222c9bcf4a_f.m4a,female,ปั๊มน้ำมัน,bpám náam-man,petrol station,Decks
+F392,th_046dea33c9bbef9c_f.m4a,female,ร้านซักรีด,ráan sák-rîit,laundry shop,Decks
+F393,th_b8479eaabf0077c5_f.m4a,female,ตลาดนัด,dtà-làat nát,weekend market,Decks
+F394,th_9d7e6a1249df557d_f.m4a,female,ท่าเรือ,thâa-ruea,pier,Decks
+F395,th_f4ec63e99b81c838_f.m4a,female,คอนโด,khawn-doo,condo,Decks
+F396,th_d5d0680e6544d26a_f.m4a,female,ร้านตัดผม,ráan dtàt phǒm,barber,Decks
+F397,th_053907385ff8e9ca_f.m4a,female,ขอบคุณค่ะ,khàwp-khun khâ,Thank you.,Scenes
+F398,th_b8accece50e223b8_f.m4a,female,กินข้าวหรือยัง,gin khâao rǔe yang?,Have you eaten yet?,"Concepts, Scenes"
+F399,th_1156b05f0cb97954_f.m4a,female,กินแล้วค่ะ,gin láew khâ,I've eaten.,Scenes
+F400,th_e5ae48d3b2f5b7f5_f.m4a,female,กินอีกนะ,gin ìik ná,Eat more!,Scenes
+F401,th_518a997929529fea_f.m4a,female,ยังค่ะ หิวมาก,"yang khâ, hǐw mâak","Not yet, very hungry.",Scenes
+F402,th_810383c7ce9dad88_f.m4a,female,มา กินเลย,maa gin loei,"Come, eat!",Scenes
+F403,th_a25c8a1eac8e13b5_f.m4a,female,ไม่ค่ะ,mâi khâ,No.,Scenes
+F404,th_ab839ced4f92510f_f.m4a,female,ไปสนามบินค่ะ,bpai sà-nǎam-bin khâ,To the airport.,Scenes
+F405,th_267968a2d021c2ff_f.m4a,female,ไม่ไปค่ะ,mâi bpai khâ,Not going.,Scenes
+F406,th_76491e33a52ab065_f.m4a,female,รับอะไรดีคะ,ráp à-rai dii khá?,What would you like?,Scenes
+F407,th_6f717225b17d0788_f.m4a,female,ขอข้าวผัดหนึ่งจานค่ะ,khǒr khâao-phàt nùeng jaan khâ,"One fried rice, please.",Scenes
+F408,th_5e2318d14d0f74d3_f.m4a,female,ได้ค่ะ,dâai khâ,Sure.,Scenes
+F409,th_0807a7651b04f30b_f.m4a,female,ไม่เผ็ดนะค่ะ,mâi phèt ná khâ,"Not spicy, please.",Scenes
+F410,th_76d6eb9ba3af36b9_f.m4a,female,ได้ค่ะ ไม่เผ็ด,"dâai khâ, mâi phèt","Sure, not spicy.",Scenes
+F411,th_2169be07ec46ba3d_f.m4a,female,สวัสดีค่ะ,sà-wàt-dii khâ,Hello.,Scenes
+F412,th_9369319129f59ef5_f.m4a,female,เดือนนี้จ่ายค่าเช่าหรือยัง,duean níi jàai khâa-châo rǔe yang?,Have you paid this month's rent?,Scenes
+F413,th_7b69312305b5f191_f.m4a,female,จ่ายแล้วค่ะ,jàai láew khâ,I've paid.,Scenes
+F414,th_81071ca3944f4048_f.m4a,female,พรุ่งนี้จ่ายค่ะ,phrûng-níi jàai khâ,I'll pay tomorrow.,Scenes
+F415,th_d6465379cd9a9c08_f.m4a,female,โอเค,oo-khee,OK.,Scenes
+F416,th_e2bad20621c976ea_f.m4a,female,ไม่จ่ายค่ะ,mâi jàai khâ,Not paying.,Scenes
+F417,th_0698e43d16732f0f_f.m4a,female,นี่ค่ะ,nîi khâ,Here you are.,Scenes
+F418,th_01c3e6df59b02269_f.m4a,female,รอสักครู่ค่ะ,ror sàk-khrûu khâ,"One moment, please.",Scenes
+F419,th_23f22f290769ee6b_f.m4a,female,ไม่มีค่ะ,mâi mii khâ,I don't have it.,Scenes
+F420,th_f0c4f61c8f83b3b2_f.m4a,female,เอาอะไรคะ,ao à-rai khá?,What would you like?,Scenes
+F421,th_88fdb39fba85bcf4_f.m4a,female,อันนี้เท่าไหร่ค่ะ,an níi thâo-rài khâ,How much is this?,Scenes
+F422,th_6298cc27a1490237_f.m4a,female,ยี่สิบบาทค่ะ,yîi-sìp bàat khâ,Twenty baht.,Scenes
+F423,th_0af8412fa1c01eff_f.m4a,female,ลดได้ไหมค่ะ,lót dâai mǎi khâ,Can you lower the price?,Scenes
+F424,th_bddf3e40604138b7_f.m4a,female,เป็นอะไรคะ,bpen à-rai khá?,What's wrong?,Scenes
+F425,th_4d88ad0c458fc369_f.m4a,female,ปวดหัวค่ะ,bpùat hǔa khâ,I have a headache.,Scenes
+F426,th_dc1ccba4e5b76551_f.m4a,female,ทานยานี้หลังอาหารนะคะ,thaan yaa níi lǎng aa-hǎan ná khá,Take this after meals.,Scenes
+F427,th_419b3b35a298f498_f.m4a,female,เป็นไข้ เจ็บคอค่ะ,"bpen khâi, jèp khaw khâ",I have a fever and a sore throat.,Scenes
+F428,th_7f3a804bb22f00b2_f.m4a,female,วันละสามครั้งนะคะ,wan lá sǎam khráng ná khá,Three times a day.,Scenes
+F429,th_c7795bb7f73a41e5_f.m4a,female,สบายดีค่ะ,sà-baai dii khâ,I'm fine.,Scenes
+F430,th_57076bdbd97ab655_f.m4a,female,อุ่นไหมคะ,ùn mǎi khá?,Shall I heat it up?,Scenes
+F431,th_e8bc54ea7d394307_f.m4a,female,อุ่นค่ะ,ùn khâ,"Yes, heat it.",Scenes
+F432,th_6f9de0e0fc2c5273_f.m4a,female,รอสักครู่นะคะ,ror sàk-khrûu ná khá,One moment.,Scenes
+F433,th_fdbf369cd9147a84_f.m4a,female,ไม่ต้องค่ะ,mâi dtâwng khâ,No need.,Scenes
+F434,th_bbddfae63b70352d_f.m4a,female,รับถุงไหมคะ,ráp thǔng mǎi khá?,Do you need a bag?,Scenes
+F435,th_ef68fbd7b3e0b5f3_f.m4a,female,สองร้อยบาทค่ะ,sǒrng ráwy bàat khâ,Two hundred baht.,Scenes
+F436,th_8a679f65696aa589_f.m4a,female,เจ็บไหมคะ,jèp mǎi khá?,Does it hurt?,Scenes
+F437,th_e55366630d85c2cf_f.m4a,female,เบาหน่อยค่ะ,bao nàwy khâ,"A bit softer, please.",Scenes
+F438,th_4311a4db193465de_f.m4a,female,กำลังดีค่ะ,gam-lang dii khâ,Just right.,Scenes
+F439,th_a4a41efd6763fa87_f.m4a,female,โอเคค่ะ,oo-khee khâ,OK.,Scenes
+F440,th_3ede6f52395b57f8_f.m4a,female,อร่อยค่ะ,à-ròi khâ,Delicious.,Scenes
+F441,th_27c45ff3d6762aba_f.m4a,female,จองไว้ไหมคะ,jawng wái mǎi khá?,Do you have a booking?,Scenes
+F442,th_f1b324851e94985e_f.m4a,female,จองไว้แล้วค่ะ,jawng wái láew khâ,"Yes, I booked.",Scenes
+F443,th_6d68b1dd685ff523_f.m4a,female,ขอพาสปอร์ตด้วยค่ะ,khǒr phâat-sà-bpàwt dûay khâ,"Your passport, please.",Scenes
+F444,th_7033c55f2d72d237_f.m4a,female,ยังค่ะ มีห้องว่างไหม,"yang khâ, mii hâwng wâang mǎi",Not yet. Any rooms free?,Scenes
+F445,th_518724f2529ca260_f.m4a,female,มีค่ะ คืนละพันสองร้อยบาท,"mii khâ, khuen lá phan sǒrng ráwy bàat","Yes, 1,200 baht a night.",Scenes
+F446,th_6679cd86643f1a34_f.m4a,female,ห้องน้ำอยู่ที่ไหนค่ะ,hâwng-náam yùu thîi-nǎi khâ,Where is the toilet?,Scenes
+F447,th_5739fdf82d8f2612_f.m4a,female,สามวันค่ะ,sǎam wan khâ,Three days.,Scenes
+F448,th_4120fbe576581a84_f.m4a,female,อาทิตย์นึงค่ะ,aa-thít nueng khâ,One week.,Scenes
+F449,th_27807461c9957adf_f.m4a,female,ซ้ายค่ะ,sáai khâ,Left.,Scenes
+F450,th_0aff14b51294429c_f.m4a,female,หวานปกติไหมคะ,wǎan bpòk-gà-dtì mǎi khá?,Normal sweetness?,Scenes
+F451,th_7a578b4906e1ec79_f.m4a,female,หวานน้อยค่ะ,wǎan náwy khâ,"Less sweet, please.",Scenes
+F452,th_a44690e38a5678f4_f.m4a,female,ไม่หวานค่ะ,mâi wǎan khâ,No sugar.,Scenes
+F453,th_43abaad12bf755a5_f.m4a,female,ได้ค่ะ ไม่หวาน,"dâai khâ, mâi wǎan","Sure, no sugar.",Scenes
+F454,th_e9429204b038eee4_f.m4a,female,ทางเข้า,thaang khâo,Entrance,Concepts
+F455,th_6fe472ec3e8b0216_f.m4a,female,ทางออก,thaang àwk,Exit,Concepts
+F456,th_b50fa9866b1caeef_f.m4a,female,เปิด,bpèrt,Open,Concepts
+F457,th_1e388108b3b1734a_f.m4a,female,ปิด,bpìt,Closed,Concepts
+F458,th_67c99f2529acd3c6_f.m4a,female,ห้ามสูบบุหรี่,hâam sùup bù-rìi,No smoking,Concepts
+F459,th_e106406d5e782767_f.m4a,female,ข้าวผัด,khâao phàt,Fried rice,Concepts
+F460,th_e65450bfd25defe6_f.m4a,female,ผัดไทย,phàt thai,Pad thai,Concepts
+F461,th_ba8ecaf3fdc9e1a4_f.m4a,female,ต้มยำกุ้ง,dtôm yam gûng,Spicy shrimp soup,Concepts
+F462,th_ec5a49699608f554_f.m4a,female,ส้มตำ,sôm dtam,Papaya salad,Concepts
+F463,th_df592199ffd04521_f.m4a,female,เผ็ดนิดหน่อย,phèt nít nòi,A little spicy,Concepts
+F464,th_2daf990c072ef9f8_f.m4a,female,ถึงแล้ว,thǔeng láew,I'm here,Concepts
+F465,th_ae19a571f3e544a0_f.m4a,female,รอแป๊บนะ,ror bpáep ná,Wait a moment,Concepts
+F466,th_f8f5b1476f2e13bc_f.m4a,female,เดี๋ยวโทรกลับ,dǐaw thoo glàp,I'll call you back,Concepts
+F467,th_3b326b53322dabea_f.m4a,female,ขอบคุณนะ,khàwp-khun ná,Thank you,Concepts
+F468,th_3c66e9fa78fb8d0d_f.m4a,female,ม น ง ย ว,"Ends in m, n, ng, y, w: live",,Concepts
+F469,th_fb3f23b8e49f7f4e_f.m4a,female,ก ด บ,"Ends in k, t, p: dead",,Concepts
+F470,th_d5df314a54f01a20_f.m4a,female,ไม่  ไม้,"One mark, a new word",,Concepts
+F471,th_a1cd4f86b9a508f4_f.m4a,female,มา  หมา,"Same sound, new tone",,Concepts
+F472,th_90d076606f2b3f9a_f.m4a,female,ไม่  ใหม่  ไหม้,"Three words, three tones",,Concepts
+F473,th_e6132ded415f0f57_f.m4a,female,กล  ปล,"Two sounds, one start",,Concepts
+F474,th_a94a9f6875ee8fbb_f.m4a,female,คร  พร,With r,,Concepts
+F475,th_b7411a6baf02d810_f.m4a,female,ก  ค,The first letter sets the class,,Concepts
+F476,th_286b2c2b853dc920_f.m4a,female,ป้าย,Signs,,Concepts
+F477,th_e63cfbc80dff00e7_f.m4a,female,เมนู,Dishes,,Concepts
+F478,th_c1fa3c3a1f778a96_f.m4a,female,สั่ง,Drinks and spice,,Concepts
+F479,th_0724d5c32a4746ec_f.m4a,female,ข้อความ,On the way,,Concepts
+M001,th_3a883c0a53242349_m.m4a,male,ก ไก่,gor gài,letter ก: chicken,letters
+M002,th_9297a784b655505b_m.m4a,male,ข ไข่,khǒr khài,letter ข: egg,letters
+M003,th_2c250096edd53a1f_m.m4a,male,ฃ ขวด,khǒr khùat,letter ฃ: bottle,letters
+M004,th_16111aba91c197ec_m.m4a,male,ค ควาย,khor khwaai,letter ค: buffalo,letters
+M005,th_4f6c58b56d18753f_m.m4a,male,ฅ คน,khor khon,letter ฅ: person,letters
+M006,th_be39fe6d9a56512a_m.m4a,male,ฆ ระฆัง,khor rá-khang,letter ฆ: bell,letters
+M007,th_26e478d63f2628ea_m.m4a,male,ง งู,ngor nguu,letter ง: snake,letters
+M008,th_9ac0c60968cd32b2_m.m4a,male,จ จาน,jor jaan,letter จ: plate,letters
+M009,th_cd49fc0dc4e5abdf_m.m4a,male,ฉ ฉิ่ง,chǒr chìng,letter ฉ: cymbals,letters
+M010,th_d7cc9d8f7a1cccb8_m.m4a,male,ช ช้าง,chor cháang,letter ช: elephant,letters
+M011,th_7e63e1afa3e95e33_m.m4a,male,ซ โซ่,sor sôo,letter ซ: chain,letters
+M012,th_87b2261c7ff6b85d_m.m4a,male,ฌ เฌอ,chor choe,letter ฌ: tree,letters
+M013,th_e541f3d452bff0d5_m.m4a,male,ญ หญิง,yor yǐng,letter ญ: woman,letters
+M014,th_c502f304d7c953d7_m.m4a,male,ฎ ชฎา,dor chá-daa,letter ฎ: headdress,letters
+M015,th_fece00a6a71bfd5a_m.m4a,male,ฏ ปฏัก,dtor bpà-dtàk,letter ฏ: goad,letters
+M016,th_59c089193ca9f1f2_m.m4a,male,ฐ ฐาน,thǒr thǎan,letter ฐ: pedestal,letters
+M017,th_04cfb8d7aa5e435a_m.m4a,male,ฑ มณโฑ,thor mon-thoo,letter ฑ: Montho,letters
+M018,th_e6332a4fdf9abd06_m.m4a,male,ฒ ผู้เฒ่า,thor phûu-thâo,letter ฒ: elder,letters
+M019,th_b08b2d3b6a3c46d1_m.m4a,male,ณ เณร,nor neen,letter ณ: novice monk,letters
+M020,th_211f4d29a72f1fbd_m.m4a,male,ด เด็ก,dor dèk,letter ด: child,letters
+M021,th_8dab20160b9246bd_m.m4a,male,ต เต่า,dtor dtào,letter ต: turtle,letters
+M022,th_148ddea494585fce_m.m4a,male,ถ ถุง,thǒr thǔng,letter ถ: bag,letters
+M023,th_eabc5c80f2124633_m.m4a,male,ท ทหาร,thor thá-hǎan,letter ท: soldier,letters
+M024,th_dbf1208d9f07dd80_m.m4a,male,ธ ธง,thor thong,letter ธ: flag,letters
+M025,th_46f9f7700f7da587_m.m4a,male,น หนู,nor nǔu,letter น: mouse,letters
+M026,th_c6ea86d69320904d_m.m4a,male,บ ใบไม้,bor bai-máai,letter บ: leaf,letters
+M027,th_95e0108f10d23a94_m.m4a,male,ป ปลา,bpor bplaa,letter ป: fish,letters
+M028,th_9a2bd2e872303b54_m.m4a,male,ผ ผึ้ง,phǒr phûeng,letter ผ: bee,letters
+M029,th_8119fdc230ca7bbf_m.m4a,male,ฝ ฝา,fǒr fǎa,letter ฝ: lid,letters
+M030,th_948046e822ed8bb2_m.m4a,male,พ พาน,phor phaan,letter พ: tray,letters
+M031,th_4efbcf989abe7469_m.m4a,male,ฟ ฟัน,for fan,letter ฟ: teeth,letters
+M032,th_7acb79742625a5f5_m.m4a,male,ภ สำเภา,phor sǎm-phao,letter ภ: junk boat,letters
+M033,th_0eae7294dc476b0f_m.m4a,male,ม ม้า,mor máa,letter ม: horse,letters
+M034,th_8bcfb6399f6623dd_m.m4a,male,ย ยักษ์,yor yák,letter ย: giant,letters
+M035,th_d85e5c54e3aac850_m.m4a,male,ร เรือ,ror ruea,letter ร: boat,letters
+M036,th_1d52da423d9870fa_m.m4a,male,ล ลิง,lor ling,letter ล: monkey,letters
+M037,th_d76fcfa34cf53785_m.m4a,male,ว แหวน,wor wǎen,letter ว: ring,letters
+M038,th_f1f6a0e89f4c022c_m.m4a,male,ศ ศาลา,sǒr sǎa-laa,letter ศ: pavilion,letters
+M039,th_8c743d8b56c1256c_m.m4a,male,ษ ฤๅษี,sǒr rue-sǐi,letter ษ: hermit,letters
+M040,th_6ff70b2f826e8d86_m.m4a,male,ส เสือ,sǒr sǔea,letter ส: tiger,letters
+M041,th_60e242375c3befac_m.m4a,male,ห หีบ,hǒr hìip,letter ห: chest,letters
+M042,th_7acedbc310cf8da7_m.m4a,male,ฬ จุฬา,lor jù-laa,letter ฬ: kite,letters
+M043,th_bb0288cb30a6752f_m.m4a,male,อ อ่าง,or àang,letter อ: basin,letters
+M044,th_a68680c3ff6d6713_m.m4a,male,ฮ นกฮูก,hor nók-hûuk,letter ฮ: owl,letters
+M045,th_32d6221a7a15c183_m.m4a,male,กิน,gin,eat,"Concepts, Words"
+M046,th_45fabdfc89e4aa82_m.m4a,male,ไก่,gài,chicken,"Concepts, Decks, Onramp, Words"
+M047,th_e3aa0b5cc7af1dc5_m.m4a,male,ใกล้,glâi,near,"Concepts, Decks, Onramp, Practice, Words"
+M048,th_45fe0efc89e769fc_m.m4a,male,ไกล,glai,far,"Concepts, Decks, Onramp, Practice, Words"
+M049,th_85ac1fa49934cc42_m.m4a,male,จาน,jaan,plate,Words
+M050,th_77a06aaf610f9850_m.m4a,male,จับ,jàp,catch,"Concepts, Words"
+M051,th_ac7405820835d632_m.m4a,male,ดี,dii,good,"Concepts, Words"
+M052,th_370fe51ea3202249_m.m4a,male,เด็ก,dèk,child,"Concepts, Decks, Words"
+M053,th_bc32b87741cc9b3e_m.m4a,male,ตา,dtaa,eye,"Concepts, Words"
+M054,th_a42ade797ce1e498_m.m4a,male,เต่า,dtào,turtle,"Concepts, Words"
+M055,th_93baf0aa0e794c28_m.m4a,male,บ้าน,bâan,house,"Concepts, Words"
+M056,th_4ac0fe689f1c6fb3_m.m4a,male,ไป,bpai,go,"Concepts, Words"
+M057,th_6ac58a9090e15975_m.m4a,male,ปลา,bplaa,fish,"Concepts, Decks, Words"
+M058,th_7ce35520b9a869cf_m.m4a,male,ป่า,bpàa,forest,"Concepts, Words"
+M059,th_436290a8ab9b9faa_m.m4a,male,อ่าง,àang,basin,"Concepts, Words"
+M060,th_a7bf070016dba045_m.m4a,male,งู,nguu,snake,"Concepts, Words"
+M061,th_b86008d79a873c1a_m.m4a,male,นา,naa,rice field,"Concepts, Words"
+M062,th_003ea2e72b27d26b_m.m4a,male,น้ำ,náam,water,"Concepts, Words"
+M063,th_e5656705fa0865f2_m.m4a,male,มา,maa,come,"Concepts, Onramp, Words"
+M064,th_61732325865d8900_m.m4a,male,ม้า,máa,horse,"Concepts, Onramp, Words"
+M065,th_35513539d1f5f191_m.m4a,male,มาก,mâak,very,"Concepts, Words"
+M066,th_e1d99ddc2789c011_m.m4a,male,แม่,mâe,mother,"Concepts, Decks, Onramp, Scenes, Words"
+M067,th_1a047f0d73550fa2_m.m4a,male,ไม่,mâi,not,"Concepts, Onramp, Words"
+M068,th_1a04800d73551155_m.m4a,male,ไม้,mái,wood,"Concepts, Onramp, Words"
+M069,th_5020e86ae64c21d6_m.m4a,male,ยาว,yaao,long,"Concepts, Words"
+M070,th_bf5cfc29e6c30d10_m.m4a,male,รัก,rák,love,"Concepts, Words"
+M071,th_916bcc850ccf7116_m.m4a,male,ร้อน,rórn,hot,"Decks, Words"
+M072,th_b37cbf602ad1b517_m.m4a,male,แล้ว,láew,already,Words
+M073,th_3c728f03ad9ce831_m.m4a,male,ลิง,ling,monkey,"Concepts, Words"
+M074,th_67498133d80be13c_m.m4a,male,วัน,wan,day,"Concepts, Words"
+M075,th_aefdc8f54938e54e_m.m4a,male,คน,khon,person,"Concepts, Words"
+M076,th_a83bf7d950e98eb3_m.m4a,male,ครับ,khráp,polite (male),"Concepts, Scenes, Words"
+M077,th_a8d0a29434bbe9c2_m.m4a,male,ช้าง,cháang,elephant,"Concepts, Words"
+M078,th_7c9e2d843fdb2d47_m.m4a,male,ทำ,tham,do,"Concepts, Words"
+M079,th_a5087a2434067715_m.m4a,male,พ่อ,phâw,father,"Concepts, Decks, Words"
+M080,th_5efb2caa40a16f94_m.m4a,male,ฟัน,fan,teeth,"Concepts, Words"
+M081,th_70e92c2eadb90d35_m.m4a,male,ขา,khǎa,leg,"Concepts, Words"
+M082,th_383c9ba1cd4e1909_m.m4a,male,ข่าว,khàao,news,"Concepts, Onramp, Words"
+M083,th_7af1fc50cca8d53a_m.m4a,male,ข้าว,khâao,rice,"Concepts, Decks, Onramp, Words"
+M084,th_9b508f8fb14cb84a_m.m4a,male,ฉัน,chǎn,I,"Concepts, Words"
+M085,th_85bfaec77c624c3c_m.m4a,male,ถุง,thǔng,bag,"Decks, Words"
+M086,th_25811584f5ea19d3_m.m4a,male,ถ่าน,thàan,charcoal,"Concepts, Words"
+M087,th_440a615b1cd539bd_m.m4a,male,ถ้า,thâa,if,"Concepts, Words"
+M088,th_8cfd62bcaebdc67b_m.m4a,male,ถูก,thùuk,cheap,"Concepts, Decks, Words"
+M089,th_07b251bfd60dcece_m.m4a,male,ผม,phǒm,I (male),Words
+M090,th_38bc527d4c8c8be3_m.m4a,male,ผ้า,phâa,cloth,"Concepts, Words"
+M091,th_59fad9b083797225_m.m4a,male,ผัก,phàk,vegetable,"Concepts, Decks, Words"
+M092,th_16a6b2b7670571fa_m.m4a,male,เผ็ด,phèt,spicy,"Decks, Words"
+M093,th_bdcb26d1e80402dd_m.m4a,male,สอง,sǒrng,two,"Concepts, Decks, Words"
+M094,th_7eabde7752017a7c_m.m4a,male,เสือ,sǔea,tiger,"Concepts, Words"
+M095,th_275296267f944dac_m.m4a,male,สวย,sǔay,beautiful,"Concepts, Words"
+M096,th_9d12dfabdc8210b7_m.m4a,male,หิว,hǐw,hungry,"Concepts, Words"
+M097,th_27f42e595a7c57c9_m.m4a,male,หก,hòk,six,"Concepts, Decks, Words"
+M098,th_90178b17013ec6e1_m.m4a,male,หมา,mǎa,dog,"Concepts, Onramp, Words"
+M099,th_93b08ec98b339d08_m.m4a,male,หนู,nǔu,mouse,"Concepts, Words"
+M100,th_9604f3257f064e68_m.m4a,male,ใหม่,mài,new,"Concepts, Words"
+M101,th_d92d33ba14576dd6_m.m4a,male,ไหม,mǎi,question word,"Concepts, Onramp, Words"
+M102,th_48ec1512b7af6c18_m.m4a,male,ไหม้,mâi,burn,"Concepts, Words"
+M103,th_cd7563ee6a063f75_m.m4a,male,ปี,bpii,year,"Concepts, Decks, Words"
+M104,th_ac7409820835dcfe_m.m4a,male,ดู,duu,look,"Concepts, Words"
+M105,th_7f896b220925f37c_m.m4a,male,มือ,mue,hand,"Concepts, Words"
+M106,th_d6946694c6d70840_m.m4a,male,แดง,daeng,red,"Concepts, Words"
+M107,th_5e8dccd3ee9330f9_m.m4a,male,เลข,lêek,number,"Concepts, Words"
+M108,th_5a7a1062c302bff4_m.m4a,male,โมง,moong,o'clock,"Concepts, Words"
+M109,th_a5d2ca12f81a3f65_m.m4a,male,รอ,ror,wait,"Concepts, Words"
+M110,th_06a0725f792959e5_m.m4a,male,จะ,jà,will,"Concepts, Words"
+M111,th_ac740a820835deb1_m.m4a,male,ดุ,dù,fierce,"Concepts, Words"
+M112,th_f7053d7336463c67_m.m4a,male,มุม,mum,corner,"Concepts, Words"
+M113,th_9aef94e63d90de78_m.m4a,male,ดึง,dueng,pull,"Concepts, Words"
+M114,th_4772f334d782c76e_m.m4a,male,ถึง,thǔeng,arrive,Words
+M115,th_e8a51345c945962f_m.m4a,male,เรียน,rian,study,"Concepts, Words"
+M116,th_55bd074f93f21164_m.m4a,male,เขียว,khǐaw,green,"Concepts, Words"
+M117,th_4d2e2a8b56241680_m.m4a,male,เพื่อน,phûean,friend,"Concepts, Decks, Words"
+M118,th_5d84cbf60e4400a4_m.m4a,male,ตัว,dtua,body,"Concepts, Words"
+M119,th_67499733d80c069e_m.m4a,male,วัว,wua,cow,"Concepts, Words"
+M120,th_c44a061672474fec_m.m4a,male,กลับ,glàp,go back,"Concepts, Words"
+M121,th_3de946494fe19735_m.m4a,male,พริก,phrík,chili,"Concepts, Words"
+M122,th_5b6e98b0b0a3b646_m.m4a,male,โต๊ะ,dtó,table,"Concepts, Words"
+M123,th_162309c36bd4d60e_m.m4a,male,เป๊ะ,bpé,exactly,"Concepts, Words"
+M124,th_50acdd385d5a8f4a_m.m4a,male,ตั๋ว,dtǔa,ticket,"Concepts, Decks, Words"
+M125,th_e9f94dc7f5587c4d_m.m4a,male,จ๋า,jǎa,"yes, dear","Concepts, Words"
+M126,th_dc73de058986f797_m.m4a,male,อยาก,yàak,want,"Concepts, Words"
+M127,th_1016e2d6eff2029e_m.m4a,male,อยู่,yùu,be at,"Concepts, Words"
+M128,th_3e0dcf56d00e781a_m.m4a,male,สวัสดี,sà-wàt-dii,hello,Decks
+M129,th_444f0390001808fb_m.m4a,male,ขอบคุณ,khàwp-khun,thank you,Decks
+M130,th_b076a501cb882037_m.m4a,male,ขอโทษ,khǎw-thôot,"sorry, excuse me",Decks
+M131,th_0a42a7eb1bb08c1d_m.m4a,male,ไม่เป็นไร,mâi bpen rai,no problem,"Concepts, Decks"
+M132,th_ec249af18d40cf60_m.m4a,male,ใช่,châi,"yes, that's right",Decks
+M133,th_8cf5e27c0773b721_m.m4a,male,ไม่ใช่,mâi châi,"no, that's not it",Decks
+M134,th_54aebc91669d6264_m.m4a,male,ได้,dâai,"can, OK",Decks
+M135,th_7d0bcbd7d424c5b9_m.m4a,male,ไม่ได้,mâi dâai,can't,Decks
+M136,th_e5656205fa085d73_m.m4a,male,มี,mii,have,Decks
+M137,th_b59ab4606590680c_m.m4a,male,ไม่มี,mâi mii,don't have,Decks
+M138,th_0975cc6d6253e256_m.m4a,male,เท่าไหร่,thâo-rài,how much?,Decks
+M139,th_0674b11683f20423_m.m4a,male,ที่ไหน,thîi-nǎi,where?,Decks
+M140,th_8e85d230f7f084fa_m.m4a,male,อะไร,à-rai,what?,Decks
+M141,th_c1e40472c5a39f3c_m.m4a,male,ห้องน้ำ,hâwng-náam,toilet,"Concepts, Decks"
+M142,th_5ce7109e00735f3d_m.m4a,male,น้ำเปล่า,náam-bplàao,plain water,"Concepts, Decks"
+M143,th_f359e92fcf31c967_m.m4a,male,ไม่เข้าใจ,mâi khâo-jai,I don't understand,Decks
+M144,th_5f8678a5adbc31f7_m.m4a,male,พูดช้าๆ ได้ไหม,phûut cháa-cháa dâai mǎi,can you speak slowly?,Decks
+M145,th_8df9c5040b967c00_m.m4a,male,ช่วยด้วย,chûay dûay,help!,Decks
+M146,th_dc6c5c8d8c310431_m.m4a,male,เอา,ao,I'll take it,Decks
+M147,th_f04e87c2bf57fecc_m.m4a,male,ไม่เอา,mâi ao,I don't want it,"Decks, Scenes"
+M148,th_2af34a199f129e5d_m.m4a,male,อร่อย,à-ròi,delicious,Decks
+M149,th_6ea0826538473c96_m.m4a,male,แพง,phaeng,expensive,Decks
+M150,th_08fb2af1e2aebeb0_m.m4a,male,ลดได้ไหม,lót dâai mǎi,can you lower the price?,Decks
+M151,th_331fac0023e5f2a8_m.m4a,male,ลาก่อน,laa-gàwn,goodbye,Decks
+M152,th_144b524d27dce75e_m.m4a,male,ศูนย์,sǔun,zero,Decks
+M153,th_f93cd0f03c725453_m.m4a,male,หนึ่ง,nùeng,one,Decks
+M154,th_9afbd3d8056f6554_m.m4a,male,สาม,sǎam,three,Decks
+M155,th_116a0e9c70870621_m.m4a,male,สี่,sìi,four,Decks
+M156,th_660b0d128a3fd8ea_m.m4a,male,ห้า,hâa,five,Decks
+M157,th_0c2af887e9436fa6_m.m4a,male,เจ็ด,jèt,seven,Decks
+M158,th_a5779536a16be1ce_m.m4a,male,แปด,bpàet,eight,Decks
+M159,th_2813f4210bbcf4e1_m.m4a,male,เก้า,gâo,nine,Decks
+M160,th_2db992a8725e61b3_m.m4a,male,สิบ,sìp,ten,Decks
+M161,th_a6df0a97b41fa32f_m.m4a,male,สิบเอ็ด,sìp-èt,eleven,Decks
+M162,th_95e0f1cbc90d0347_m.m4a,male,ยี่สิบ,yîi-sìp,twenty,Decks
+M163,th_e0eebdab5adcaeab_m.m4a,male,ยี่สิบเอ็ด,yîi-sìp-èt,twenty-one,Decks
+M164,th_2d32ac7b1194c668_m.m4a,male,สามสิบ,sǎam-sìp,thirty,Decks
+M165,th_916be3850ccf982b_m.m4a,male,ร้อย,ráwy,hundred,Decks
+M166,th_b805066232a02303_m.m4a,male,พัน,phan,thousand,Decks
+M167,th_f09e1ed4f01e309a_m.m4a,male,หมื่น,mùen,ten thousand,Decks
+M168,th_6f3e7ab763b82f20_m.m4a,male,แสน,sǎen,hundred thousand,Decks
+M169,th_e3d673276a20874f_m.m4a,male,ล้าน,láan,million,Decks
+M170,th_17e54821032b7b80_m.m4a,male,ครึ่ง,khrûeng,half,Decks
+M171,th_fb565b36eee05cee_m.m4a,male,บาท,bàat,baht,Decks
+M172,th_fa7dc71caa801da8_m.m4a,male,กี่,gìi,how many?,Decks
+M173,th_a901d63e4bd23bc2_m.m4a,male,เบอร์โทร,ber thoo,phone number,Decks
+M174,th_dee4feca62ce5e72_m.m4a,male,ราคา,raa-khaa,price,Decks
+M175,th_9e39afa7a6906b1c_m.m4a,male,แพงไป,phaeng bpai,too expensive,Decks
+M176,th_8e4b26961f54cc76_m.m4a,male,ลดหน่อยได้ไหม,lót nàwy dâai mǎi,a small discount?,Decks
+M177,th_fdf2bf34b60a3ea2_m.m4a,male,เงินสด,ngern-sòt,cash,Decks
+M178,th_940adfd643bbe602_m.m4a,male,จ่ายด้วยบัตร,jàai dûay bàt,pay by card,Decks
+M179,th_63064d1b92116caa_m.m4a,male,โอนได้ไหม,oon dâai mǎi,can I pay by transfer?,Decks
+M180,th_feeb982eb75a2a06_m.m4a,male,สแกนจ่าย,sà-gaen jàai,scan to pay,Decks
+M181,th_a0db1d449640e1db_m.m4a,male,ใบเสร็จ,bai-sèt,receipt,Decks
+M182,th_8f9c35200553a0c7_m.m4a,male,เงินทอน,ngern-thawn,change (money back),Decks
+M183,th_1708e214746b0a17_m.m4a,male,ไม่เอาถุง,mâi ao thǔng,"no bag, thanks",Decks
+M184,th_c3529c817fe52b42_m.m4a,male,ขนาด,khà-nàat,size,Decks
+M185,th_1638227ec2a3ad84_m.m4a,male,ใหญ่,yài,big,Decks
+M186,th_cec1a67255ed213e_m.m4a,male,เล็ก,lék,small,Decks
+M187,th_444864655c58caa8_m.m4a,male,สี,sǐi,colour,Decks
+M188,th_d3f51d499e03df4c_m.m4a,male,ลองได้ไหม,lawng dâai mǎi,can I try it on?,Decks
+M189,th_a306fbc77644904e_m.m4a,male,อันนี้,an-níi,this one,Decks
+M190,th_0ce759f366181939_m.m4a,male,อันนั้น,an-nán,that one,Decks
+M191,th_8b9948dd7ea67178_m.m4a,male,ดูก่อน,duu gàwn,just looking,Decks
+M192,th_0cf47b4c7671b036_m.m4a,male,ซื้อ,súe,buy,Decks
+M193,th_0fa9e2be73d11335_m.m4a,male,ขาย,khǎai,sell,Decks
+M194,th_8b72eaf03780cc19_m.m4a,male,ร้าน,ráan,shop,"Concepts, Decks"
+M195,th_8c4d09ecf1967e51_m.m4a,male,ตลาด,dtà-làat,market,Decks
+M196,th_cb615b9af92e8d21_m.m4a,male,ข้าวเหนียว,khâao-nǐaw,sticky rice,Decks
+M197,th_95cd823ee54a189b_m.m4a,male,ก๋วยเตี๋ยว,gǔay-dtǐaw,noodle soup,Decks
+M198,th_90178017013eb430_m.m4a,male,หมู,mǔu,pork,Decks
+M199,th_aa79d1196fbb4777_m.m4a,male,เนื้อ,núea,beef,Decks
+M200,th_708f788f0ebde817_m.m4a,male,กุ้ง,gûng,shrimp,Decks
+M201,th_903af5e4c11c8181_m.m4a,male,ไข่,khài,egg,Decks
+M202,th_398db1b23f64ebcd_m.m4a,male,ไม่เผ็ด,mâi phèt,not spicy,"Concepts, Decks"
+M203,th_64f214da1c44872a_m.m4a,male,หวาน,wǎan,sweet,Decks
+M204,th_664cf8a634427e2c_m.m4a,male,เปรี้ยว,bprîaw,sour,Decks
+M205,th_1d4f8b3b43f629f9_m.m4a,male,เค็ม,khem,salty,Decks
+M206,th_f0c88e89fd1d0129_m.m4a,male,อร่อยมาก,à-ròi mâak,very tasty,Decks
+M207,th_8da9ab397873e852_m.m4a,male,อิ่มแล้ว,ìm láew,I'm full,Decks
+M208,th_c51c810f222f0d80_m.m4a,male,เช็กบิล,chék bin,"the bill, please",Decks
+M209,th_7c4b55243b3ab943_m.m4a,male,ใส่ถุง,sài thǔng,to take away,Decks
+M210,th_9e9bb438597fcbf7_m.m4a,male,กินที่นี่,gin thîi-nîi,eat here,Decks
+M211,th_f2128e92aa7e9490_m.m4a,male,ไม่ใส่ผงชูรส,mâi sài phǒng-chuu-rót,no MSG,Decks
+M212,th_34b8eea5a25393a0_m.m4a,male,มังสวิรัติ,mang-sà-wí-rát,vegetarian,Decks
+M213,th_7bcfee44acdd373e_m.m4a,male,แพ้ถั่ว,pháe thùa,allergic to peanuts,Decks
+M214,th_1c2a13fe2373b257_m.m4a,male,อีกจาน,ìik jaan,one more plate,Decks
+M215,th_da5be088d8e14d49_m.m4a,male,กาแฟ,gaa-fae,coffee,Decks
+M216,th_3d1d1c1dc6d19867_m.m4a,male,กาแฟเย็น,gaa-fae yen,iced coffee,Decks
+M217,th_9e1ed35ce62a436b_m.m4a,male,เย็น,yen,cold,Decks
+M218,th_9778c6be679c3363_m.m4a,male,ชาเย็น,chaa yen,Thai iced tea,Decks
+M219,th_b4dd1615216fea0c_m.m4a,male,ชาเขียว,chaa khǐaw,green tea,Decks
+M220,th_b85ff7d79a871f37_m.m4a,male,นม,nom,milk,Decks
+M221,th_9be7b742f756f1e7_m.m4a,male,น้ำตาล,náam-dtaan,sugar,Decks
+M222,th_9ce0540b56a5b7d6_m.m4a,male,หวานน้อย,wǎan náwy,less sweet,Decks
+M223,th_b62fd6d4ba706fb9_m.m4a,male,ไม่หวาน,mâi wǎan,no sugar,Decks
+M224,th_c5215bbcdab26e1e_m.m4a,male,น้ำแข็ง,náam-khǎeng,ice,Decks
+M225,th_122315bd6bce20f2_m.m4a,male,ไม่ใส่น้ำแข็ง,mâi sài náam-khǎeng,no ice,Decks
+M226,th_1968d8e0b9cec78e_m.m4a,male,น้ำส้ม,náam-sôm,orange juice,Decks
+M227,th_2dbafc1fd7ee706a_m.m4a,male,น้ำมะพร้าว,náam má-phráao,coconut water,Decks
+M228,th_2d6e41c7cf5e15e5_m.m4a,male,เบียร์,bia,beer,Decks
+M229,th_01d5bd9b3f40e7b3_m.m4a,male,แก้ว,gâew,glass,Decks
+M230,th_7506700bb6d6fffe_m.m4a,male,ขวด,khùat,bottle,Decks
+M231,th_597a626d00a2925c_m.m4a,male,หลอด,làwt,straw,Decks
+M232,th_7bbbdd76682dd419_m.m4a,male,ไม่เอาหลอด,mâi ao làwt,no straw,Decks
+M233,th_6ec27ed257e13598_m.m4a,male,อีกแก้ว,ìik gâew,another glass,Decks
+M234,th_5fe19f2ec35679d6_m.m4a,male,ชนแก้ว,chon gâew,cheers,Decks
+M235,th_f0076374860d3acf_m.m4a,male,โซดา,soo-daa,soda,Decks
+M236,th_b192b549a840ca92_m.m4a,male,น้ำผลไม้,náam phǒn-lá-mái,fruit juice,Decks
+M237,th_99359473ece4d361_m.m4a,male,ปั่น,bpàn,blended,Decks
+M238,th_d85a067d8f91e290_m.m4a,male,ซ้าย,sáai,left,Decks
+M239,th_7506920bb6d739c4_m.m4a,male,ขวา,khwǎa,right,Decks
+M240,th_3af3980fcde79190_m.m4a,male,ตรงไป,dtrong bpai,straight on,Decks
+M241,th_1203e97a763aeea8_m.m4a,male,เลี้ยวซ้าย,líaw sáai,turn left,Decks
+M242,th_245df62c304e915c_m.m4a,male,เลี้ยวขวา,líaw khwǎa,turn right,Decks
+M243,th_09abedf2eb69e005_m.m4a,male,จอดตรงนี้,jàwt dtrong-níi,stop here,Decks
+M244,th_81c62bf09a4b91d9_m.m4a,male,กลับรถ,glàp rót,make a U-turn,Decks
+M245,th_5b4343a91fd9462d_m.m4a,male,ไกลไหม,glai mǎi,is it far?,Decks
+M246,th_8f5d16ba9a8bf352_m.m4a,male,สนามบิน,sà-nǎam-bin,airport,Decks
+M247,th_1f17e9a53e264907_m.m4a,male,สถานี,sà-thǎa-nii,station,Decks
+M248,th_b36584bac6425b3f_m.m4a,male,รถไฟฟ้า,rót-fai-fáa,skytrain,Decks
+M249,th_a891ca37064e4520_m.m4a,male,รถไฟใต้ดิน,rót-fai dtâi-din,subway,Decks
+M250,th_5f7af6ddd9f1599b_m.m4a,male,วินมอเตอร์ไซค์,win maw-dter-sai,motorbike taxi,Decks
+M251,th_98e468548ca46a5c_m.m4a,male,รถเมล์,rót mee,bus,Decks
+M252,th_dc3faab53efeb86f_m.m4a,male,เปิดมิเตอร์,bpèrt mí-dtêr,use the meter,Decks
+M253,th_f05cdab088dd8d2c_m.m4a,male,ไปเท่าไหร่,bpai thâo-rài,how much to go there?,Decks
+M254,th_c5f6850138a4314e_m.m4a,male,แถวนี้,thǎew níi,around here,Decks
+M255,th_20753707f64b66cd_m.m4a,male,ซอย,sawy,side street,Decks
+M256,th_0e100bc3c82ef9d3_m.m4a,male,ถนน,thà-nǒn,road,Decks
+M257,th_ca51e8409d4a1ed4_m.m4a,male,สี่แยก,sìi-yâek,crossroads,Decks
+M258,th_0dcf17e7baeb09e6_m.m4a,male,ข้างหน้า,khâang-nâa,up ahead,Decks
+M259,th_e627ba6517d22c18_m.m4a,male,วันนี้,wan-níi,today,Decks
+M260,th_7fb6e9518ba62c34_m.m4a,male,พรุ่งนี้,phrûng-níi,tomorrow,Decks
+M261,th_13b29109c9ea31ca_m.m4a,male,เมื่อวาน,mûea-waan,yesterday,Decks
+M262,th_dfc817b08d5b6cc2_m.m4a,male,ตอนนี้,dtawn-níi,now,Decks
+M263,th_f62a6f3ccc9ffba4_m.m4a,male,เดี๋ยวนี้,dǐaw-níi,right now,Decks
+M264,th_062c97d5f2d368c5_m.m4a,male,ทีหลัง,thii-lǎng,later,Decks
+M265,th_63acf869de6fca7f_m.m4a,male,ตอนเช้า,dtawn cháao,in the morning,Decks
+M266,th_4de599cd33a82c59_m.m4a,male,ตอนบ่าย,dtawn bàai,in the afternoon,Decks
+M267,th_2d0172a5309ec038_m.m4a,male,ตอนเย็น,dtawn yen,in the evening,Decks
+M268,th_fe10924b74b68dfc_m.m4a,male,กลางคืน,glaang-khuen,night,Decks
+M269,th_d31424a20569a42b_m.m4a,male,กี่โมง,gìi moong,what time?,Decks
+M270,th_1bfdd401dba521a5_m.m4a,male,ชั่วโมง,chûa-moong,hour,Decks
+M271,th_1d847bf43c4143be_m.m4a,male,นาที,naa-thii,minute,Decks
+M272,th_4cbbb018b2bac1b7_m.m4a,male,อาทิตย์,aa-thít,week,Decks
+M273,th_91c065b1d68c3d71_m.m4a,male,เดือน,duean,month,Decks
+M274,th_4e5ade2da2d38c39_m.m4a,male,วันจันทร์,wan jan,Monday,Decks
+M275,th_2fe3d7e801e363f2_m.m4a,male,วันอังคาร,wan ang-khaan,Tuesday,Decks
+M276,th_bdb472c00eadb8fe_m.m4a,male,วันพุธ,wan phút,Wednesday,Decks
+M277,th_f2aef11fa054dc78_m.m4a,male,วันพฤหัส,wan phá-rúe-hàt,Thursday,Decks
+M278,th_8fa04724470f8ea9_m.m4a,male,วันศุกร์,wan sùk,Friday,Decks
+M279,th_d3f162e9ffc93f6b_m.m4a,male,วันเสาร์,wan sǎo,Saturday,Decks
+M280,th_4315ee80085de478_m.m4a,male,วันอาทิตย์,wan aa-thít,Sunday,Decks
+M281,th_9afbd6d8056f6a6d_m.m4a,male,สาย,sǎai,late,Decks
+M282,th_8bd81b85fec234fd_m.m4a,male,พี่,phîi,older sibling,Decks
+M283,th_75165beba7247356_m.m4a,male,น้อง,náwng,younger sibling,Decks
+M284,th_dd8feaa44b4d1ab6_m.m4a,male,ลูก,lûuk,"son, daughter",Decks
+M285,th_328294cbbc62123b_m.m4a,male,สามี,sǎa-mii,husband,Decks
+M286,th_729d85c489f54b5d_m.m4a,male,ภรรยา,phan-rá-yaa,wife,Decks
+M287,th_4d3462593217e499_m.m4a,male,แฟน,faen,partner,Decks
+M288,th_e728bb374a5d8ba2_m.m4a,male,ปู่,bpùu,grandfather (father's side),Decks
+M289,th_b2b9f69f27268e6c_m.m4a,male,ย่า,yâa,grandmother (father's side),Decks
+M290,th_c7eddd16e0263b09_m.m4a,male,คุณตา,khun dtaa,grandfather (mother's side),Decks
+M291,th_5020ed6ae64c2a55_m.m4a,male,ยาย,yaai,grandmother (mother's side),Decks
+M292,th_3977a6a34f19400d_m.m4a,male,ลุง,lung,uncle,Decks
+M293,th_87890d15eeea79da_m.m4a,male,ป้า,bpâa,aunt,Decks
+M294,th_8c1138de0a2ff114_m.m4a,male,หลาน,lǎan,"niece, nephew, grandchild",Decks
+M295,th_453245ef5f59088e_m.m4a,male,ครอบครัว,khrâwp-khrua,family,Decks
+M296,th_873faa49eeb6f852_m.m4a,male,ผู้ชาย,phûu-chaai,man,Decks
+M297,th_5044f7b6fb4b3915_m.m4a,male,ผู้หญิง,phûu-yǐng,woman,Decks
+M298,th_45dad7ad69f2e3b1_m.m4a,male,ชื่ออะไร,chûe à-rai,what's your name?,Decks
+M299,th_280945b0eed0f2ef_m.m4a,male,อายุเท่าไหร่,aa-yú thâo-rài,how old are you?,Decks
+M300,th_743d67b0bc82bf00_m.m4a,male,แต่งงานแล้ว,dtàeng-ngaan láew,married,Decks
+M301,th_cdb427272b60a12e_m.m4a,male,โสด,sòot,single,Decks
+M302,th_d7ba22ab608ffe5c_m.m4a,male,ห้อง,hâwng,room,Decks
+M303,th_9b34388d4903943e_m.m4a,male,ค่าเช่า,khâa-châo,rent,Decks
+M304,th_ac08a62971ea0550_m.m4a,male,ค่าไฟ,khâa-fai,electricity bill,Decks
+M305,th_3062c8084cafb6d6_m.m4a,male,ค่าน้ำ,khâa-náam,water bill,Decks
+M306,th_f2f62fd67e232558_m.m4a,male,มัดจำ,mát-jam,deposit,Decks
+M307,th_b01a14260cc04a60_m.m4a,male,สัญญา,sǎn-yaa,contract,Decks
+M308,th_53321ec81a8f6431_m.m4a,male,กุญแจ,gun-jae,key,Decks
+M309,th_be3fc96a53f1d893_m.m4a,male,เสีย,sǐa,broken,Decks
+M310,th_2c88cbe1eb58484a_m.m4a,male,แอร์,ae,air conditioner,Decks
+M311,th_2219e008bdf59ce8_m.m4a,male,ไม่เย็น,mâi yen,not cooling,Decks
+M312,th_aaf8bd4c5a3656f9_m.m4a,male,น้ำไม่ไหล,náam mâi lǎi,no running water,Decks
+M313,th_3e89bc28e050ec76_m.m4a,male,ไฟดับ,fai dàp,power cut,Decks
+M314,th_5f0eaad30f6abdae_m.m4a,male,เน็ต,nét,internet,Decks
+M315,th_58c174339d3da744_m.m4a,male,รหัสไวไฟ,rá-hàt wai-fai,Wi-Fi password,Decks
+M316,th_e4bbc53e95074e95_m.m4a,male,ซ่อม,sâwm,repair,Decks
+M317,th_8c139f8034d2f8d1_m.m4a,male,ช่าง,châang,repairman,Decks
+M318,th_298ea5eeb1e5ceaa_m.m4a,male,ทำความสะอาด,tham khwaam sà-àat,clean,Decks
+M319,th_0bb3f20c8b6c08c1_m.m4a,male,ผ้าปูที่นอน,phâa bpuu thîi-nawn,bed sheet,Decks
+M320,th_3e30b03a4db49acf_m.m4a,male,ขยะ,khà-yà,rubbish,Decks
+M321,th_b92407092df036f8_m.m4a,male,ซักผ้า,sák phâa,do the laundry,Decks
+M322,th_4e726fb935a74686_m.m4a,male,ย้ายออก,yáai àwk,move out,Decks
+M323,th_534ebbb9a7b83c45_m.m4a,male,เพื่อนบ้าน,phûean-bâan,neighbour,Decks
+M324,th_54a7975085977ead_m.m4a,male,เจ้าของห้อง,jâo-khǎwng hâwng,landlord,"Decks, Scenes"
+M325,th_f4e231b21a97425d_m.m4a,male,ห้องว่าง,hâwng wâang,room for rent,Decks
+M326,th_bd29c37e94d67e1a_m.m4a,male,ไม่สบาย,mâi sà-baai,unwell,Decks
+M327,th_e91adfe0d1fbbb26_m.m4a,male,ปวดหัว,bpùat hǔa,headache,Decks
+M328,th_2b60d451b0d93d04_m.m4a,male,ปวดท้อง,bpùat tháwng,stomach ache,Decks
+M329,th_d2a7d0fe29d8c071_m.m4a,male,เป็นไข้,bpen khâi,have a fever,Decks
+M330,th_4ac134689f1ccb75_m.m4a,male,ไอ,ai,cough,Decks
+M331,th_6a1d9cb2d3c91777_m.m4a,male,เจ็บคอ,jèp khaw,sore throat,Decks
+M332,th_a758c28f6e2c8dc2_m.m4a,male,ท้องเสีย,tháwng sǐa,diarrhoea,Decks
+M333,th_9ce12b1dc44ba155_m.m4a,male,ยา,yaa,medicine,Decks
+M334,th_060022de652a21e1_m.m4a,male,ร้านขายยา,ráan khǎai yaa,pharmacy,Decks
+M335,th_0f9c946061708df3_m.m4a,male,โรงพยาบาล,roong-phá-yaa-baan,hospital,Decks
+M336,th_90177417013e9fcc_m.m4a,male,หมอ,mǎw,doctor,Decks
+M337,th_dc747f50693060d3_m.m4a,male,หมอฟัน,mǎw fan,dentist,Decks
+M338,th_6e9d286538446dd1_m.m4a,male,แพ้,pháe,allergic to,Decks
+M339,th_bedfec9a7aa0c2e0_m.m4a,male,ยุง,yung,mosquito,Decks
+M340,th_e73c743653e0861c_m.m4a,male,เวียนหัว,wian hǔa,dizzy,Decks
+M341,th_57aeac97cb3a1ea3_m.m4a,male,เหนื่อย,nùeay,tired,Decks
+M342,th_d47842200100660c_m.m4a,male,นอนไม่หลับ,nawn mâi làp,can't sleep,Decks
+M343,th_18f78c273a891854_m.m4a,male,ครั้งละกี่เม็ด,khráng lá gìi mét,how many pills each time?,Decks
+M344,th_489b79b0c4cc23d7_m.m4a,male,วันละสามครั้ง,wan lá sǎam khráng,three times a day,Decks
+M345,th_a0ac699085acf016_m.m4a,male,ก่อนอาหาร,gàwn aa-hǎan,before meals,Decks
+M346,th_f3c1b16925052890_m.m4a,male,หลังอาหาร,lǎng aa-hǎan,after meals,Decks
+M347,th_1a5818944d98586e_m.m4a,male,ประกัน,bprà-gan,insurance,Decks
+M348,th_2276da62b6a8c937_m.m4a,male,เรียกรถพยาบาล,rîak rót phá-yaa-baan,call an ambulance,Decks
+M349,th_ae3548583a390ece_m.m4a,male,แผล,phlǎe,wound,Decks
+M350,th_24c6d9a459141f5b_m.m4a,male,สบายดีไหม,sà-baai dii mǎi,how are you?,Decks
+M351,th_61ac52c33531a5f2_m.m4a,male,สบายดี,sà-baai dii,I'm fine,Decks
+M352,th_a1f1f5a1a4658e1e_m.m4a,male,ดีใจ,dii-jai,glad,Decks
+M353,th_a9896a7738ddc5d3_m.m4a,male,เสียใจ,sǐa-jai,"sad, sorry",Decks
+M354,th_1883ef588eab2220_m.m4a,male,หิวข้าว,hǐw khâao,hungry,Decks
+M355,th_a7d24c9911cb5351_m.m4a,male,ง่วง,ngûang,sleepy,Decks
+M356,th_09f0f9e3fb76477d_m.m4a,male,เบื่อ,bùea,bored,Decks
+M357,th_24b7d72838b0cc57_m.m4a,male,สนุก,sà-nùk,fun,Decks
+M358,th_37085b4c6482f3f1_m.m4a,male,ยุ่ง,yûng,busy,Decks
+M359,th_029e471196157ca4_m.m4a,male,ว่าง,wâang,"free, not busy",Decks
+M360,th_aaa90a5d1ed66116_m.m4a,male,ชอบ,châwp,like,Decks
+M361,th_7b269f6390d28f5f_m.m4a,male,ไม่ชอบ,mâi châwp,don't like,Decks
+M362,th_a227bebb1a2ec264_m.m4a,male,คิดถึง,khít-thǔeng,miss (someone),Decks
+M363,th_001a1974d1a1cc14_m.m4a,male,ร้อนมาก,rórn mâak,very hot,Decks
+M364,th_55abf399b89efe2a_m.m4a,male,หนาว,nǎao,cold (weather),Decks
+M365,th_f73a060b0185219f_m.m4a,male,เก่งมาก,gèng mâak,very good at it,Decks
+M366,th_5f9ee95effd6902a_m.m4a,male,พูดไทยเก่ง,phûut thai gèng,you speak Thai well,Decks
+M367,th_f88a73c6033ae0ce_m.m4a,male,นิดหน่อย,nít-nàwy,a little,Decks
+M368,th_ff79dc65f007e04b_m.m4a,male,จริงเหรอ,jing rǒe,really?,Decks
+M369,th_d7ae0bd4c8537512_m.m4a,male,ใช่เลย,châi loei,exactly,Decks
+M370,th_70b00cfdc5cd2184_m.m4a,male,ไม่แน่ใจ,mâi nâe-jai,not sure,Decks
+M371,th_58b141e365942b7f_m.m4a,male,ตกลง,dtòk-long,agreed,Decks
+M372,th_84d776553c88faea_m.m4a,male,เดี๋ยวก่อน,dǐaw gàwn,hold on,Decks
+M373,th_6dd54de77ee16c81_m.m4a,male,โชคดี,chôok dii,good luck,Decks
+M374,th_8666452755807109_m.m4a,male,เซเว่น,see-wên,7-Eleven,Decks
+M375,th_cf32e089c7f120cf_m.m4a,male,ห้าง,hâang,shopping mall,Decks
+M376,th_8155d5c39dcaeef3_m.m4a,male,ธนาคาร,thá-naa-khaan,bank,Decks
+M377,th_6b237b2ff5f65aa4_m.m4a,male,ตู้เอทีเอ็ม,dtûu ee-thii-em,ATM,Decks
+M378,th_b5f8e68634f6fbf3_m.m4a,male,สถานีตำรวจ,sà-thǎa-nii dtam-rùat,police station,Decks
+M379,th_67498633d80be9bb_m.m4a,male,วัด,wát,temple,Decks
+M380,th_baa8e82eaa7304ee_m.m4a,male,ทะเล,thá-lee,sea,Decks
+M381,th_19e890c9dc8ee9ec_m.m4a,male,ชายหาด,chaai-hàat,beach,Decks
+M382,th_3f7c1b7a9b805e94_m.m4a,male,โรงแรม,roong-raem,hotel,Decks
+M383,th_cbacf8639675e460_m.m4a,male,ร้านอาหาร,ráan aa-hǎan,restaurant,Decks
+M384,th_67330374afb9127b_m.m4a,male,ร้านนวด,ráan nûat,massage shop,Decks
+M385,th_54e5999973c79455_m.m4a,male,ร้านกาแฟ,ráan gaa-fae,café,Decks
+M386,th_ee527c09f6ae0240_m.m4a,male,ไปรษณีย์,bprai-sà-nii,post office,Decks
+M387,th_8ca71cfc2da0c3de_m.m4a,male,โรงเรียน,roong-rian,school,Decks
+M388,th_d139741d4a91e098_m.m4a,male,ที่ทำงาน,thîi tham-ngaan,workplace,Decks
+M389,th_baa68e11f43d17dd_m.m4a,male,ตรวจคนเข้าเมือง,dtrùat khon khâo mueang,immigration office,Decks
+M390,th_04e2461bcd5692d7_m.m4a,male,สวนสาธารณะ,sǔan sǎa-thaa-rá-ná,park,Decks
+M391,th_bd99223a1d909536_m.m4a,male,ยิม,yim,gym,Decks
+M392,th_a526ac222c9bcf4a_m.m4a,male,ปั๊มน้ำมัน,bpám náam-man,petrol station,Decks
+M393,th_046dea33c9bbef9c_m.m4a,male,ร้านซักรีด,ráan sák-rîit,laundry shop,Decks
+M394,th_b8479eaabf0077c5_m.m4a,male,ตลาดนัด,dtà-làat nát,weekend market,Decks
+M395,th_9d7e6a1249df557d_m.m4a,male,ท่าเรือ,thâa-ruea,pier,Decks
+M396,th_f4ec63e99b81c838_m.m4a,male,คอนโด,khawn-doo,condo,Decks
+M397,th_d5d0680e6544d26a_m.m4a,male,ร้านตัดผม,ráan dtàt phǒm,barber,Decks
+M398,th_c15df27b22807889_m.m4a,male,ขอบคุณครับ,khàwp-khun khráp,Thank you.,Scenes
+M399,th_b8accece50e223b8_m.m4a,male,กินข้าวหรือยัง,gin khâao rǔe yang?,Have you eaten yet?,"Concepts, Scenes"
+M400,th_f0a461e4c7ae48af_m.m4a,male,กินแล้วครับ,gin láew khráp,I've eaten.,Scenes
+M401,th_e5ae48d3b2f5b7f5_m.m4a,male,กินอีกนะ,gin ìik ná,Eat more!,Scenes
+M402,th_f6250be3f64b324b_m.m4a,male,ยังครับ หิวมาก,"yang khráp, hǐw mâak","Not yet, very hungry.",Scenes
+M403,th_810383c7ce9dad88_m.m4a,male,มา กินเลย,maa gin loei,"Come, eat!",Scenes
+M404,th_3ebf3e625a06ab7c_m.m4a,male,ไม่ครับ,mâi khráp,No.,Scenes
+M405,th_54a63e0c5dd5cfa6_m.m4a,male,ไปไหนครับ,bpai nǎi khráp?,Where to?,Scenes
+M406,th_af05f1bc3fd82292_m.m4a,male,ไปสนามบินครับ,bpai sà-nǎam-bin khráp,To the airport.,Scenes
+M407,th_cd0a6b7f1324bfbe_m.m4a,male,ได้ครับ,dâai khráp,Okay.,Scenes
+M408,th_dc32198ad7e0ac62_m.m4a,male,ไม่ไปครับ,mâi bpai khráp,Not going.,Scenes
+M409,th_e1b3ffc84386d64b_m.m4a,male,ขอข้าวผัดหนึ่งจานครับ,khǒr khâao-phàt nùeng jaan khráp,"One fried rice, please.",Scenes
+M410,th_aa8b23d78e21d5b6_m.m4a,male,ไม่เผ็ดนะครับ,mâi phèt ná khráp,"Not spicy, please.",Scenes
+M411,th_c34469d7b40010c4_m.m4a,male,สวัสดีครับ,sà-wàt-dii khráp,Hello.,Scenes
+M412,th_9369319129f59ef5_m.m4a,male,เดือนนี้จ่ายค่าเช่าหรือยัง,duean níi jàai khâa-châo rǔe yang?,Have you paid this month's rent?,Scenes
+M413,th_0f662e51523c5f60_m.m4a,male,จ่ายแล้วครับ,jàai láew khráp,I've paid.,Scenes
+M414,th_1023ff7d9eb3b50b_m.m4a,male,พรุ่งนี้จ่ายครับ,phrûng-níi jàai khráp,I'll pay tomorrow.,Scenes
+M415,th_d6465379cd9a9c08_m.m4a,male,โอเค,oo-khee,OK.,Scenes
+M416,th_37c81ed58300fa29_m.m4a,male,ไม่จ่ายครับ,mâi jàai khráp,Not paying.,Scenes
+M417,th_6e5bbd9fab84a5ae_m.m4a,male,ขอพาสปอร์ตด้วยครับ,khǒr phâat-sà-bpàwt dûay khráp,"Your passport, please.",Scenes
+M418,th_d3bfb3b986506c92_m.m4a,male,นี่ครับ,nîi khráp,Here you are.,Scenes
+M419,th_4f853b1746f796f8_m.m4a,male,รอสักครู่ครับ,ror sàk-khrûu khráp,"One moment, please.",Scenes
+M420,th_faca1d3e53c31c16_m.m4a,male,ไม่มีครับ,mâi mii khráp,I don't have it.,Scenes
+M421,th_5a4296f3a4646bcf_m.m4a,male,อันนี้เท่าไหร่ครับ,an níi thâo-rài khráp,How much is this?,Scenes
+M422,th_c45416eafff02062_m.m4a,male,ลดได้ไหมครับ,lót dâai mǎi khráp,Can you lower the price?,Scenes
+M423,th_6a29826efe1621f8_m.m4a,male,ปวดหัวครับ,bpùat hǔa khráp,I have a headache.,Scenes
+M424,th_257586122df4b5bb_m.m4a,male,เป็นไข้ เจ็บคอครับ,"bpen khâi, jèp khaw khráp",I have a fever and a sore throat.,Scenes
+M425,th_5ef9c8b1d14c338c_m.m4a,male,สบายดีครับ,sà-baai dii khráp,I'm fine.,Scenes
+M426,th_9444bca223b435aa_m.m4a,male,อุ่นครับ,ùn khráp,"Yes, heat it.",Scenes
+M427,th_d20b509d549afebf_m.m4a,male,ไม่ต้องครับ,mâi dtâwng khráp,No need.,Scenes
+M428,th_4211c9a4f79d09de_m.m4a,male,สองร้อยบาทครับ,sǒrng ráwy bàat khráp,Two hundred baht.,Scenes
+M429,th_771a07741d8ac252_m.m4a,male,เบาหน่อยครับ,bao nàwy khráp,"A bit softer, please.",Scenes
+M430,th_6ca3ba3dad26f2c5_m.m4a,male,กำลังดีครับ,gam-lang dii khráp,Just right.,Scenes
+M431,th_a094e371cc5b359b_m.m4a,male,อร่อยครับ,à-ròi khráp,Delicious.,Scenes
+M432,th_6d657813bb40c345_m.m4a,male,จองไว้แล้วครับ,jawng wái láew khráp,"Yes, I booked.",Scenes
+M433,th_f1100ed3f26d1938_m.m4a,male,ยังครับ มีห้องว่างไหม,"yang khráp, mii hâwng wâang mǎi",Not yet. Any rooms free?,Scenes
+M434,th_85bbe9215f12760f_m.m4a,male,ห้องน้ำอยู่ที่ไหนครับ,hâwng-náam yùu thîi-nǎi khráp,Where is the toilet?,Scenes
+M435,th_5091cf1d969babe5_m.m4a,male,เช่ากี่วันครับ,châo gìi wan khráp?,How many days?,Scenes
+M436,th_f0b20f68463b0751_m.m4a,male,สามวันครับ,sǎam wan khráp,Three days.,Scenes
+M437,th_9beb85af64f9799d_m.m4a,male,วันละสองร้อยครับ,wan lá sǒrng ráwy khráp,Two hundred a day.,Scenes
+M438,th_1af31aacd986debf_m.m4a,male,อาทิตย์นึงครับ,aa-thít nueng khráp,One week.,Scenes
+M439,th_25d41acf0a1b92e3_m.m4a,male,ได้ครับ ขอพาสปอร์ตด้วย,"dâai khráp, khǒr phâat-sà-bpàwt dûay","Sure. Your passport, please.",Scenes
+M440,th_7fdd1c508d500c42_m.m4a,male,ซ้ายครับ,sáai khráp,Left.,Scenes
+M441,th_d7a4057d1a64c928_m.m4a,male,หวานน้อยครับ,wǎan náwy khráp,"Less sweet, please.",Scenes
+M442,th_fd3b73ba3359ffcf_m.m4a,male,ไม่หวานครับ,mâi wǎan khráp,No sugar.,Scenes
+M443,th_e9429204b038eee4_m.m4a,male,ทางเข้า,thaang khâo,Entrance,Concepts
+M444,th_6fe472ec3e8b0216_m.m4a,male,ทางออก,thaang àwk,Exit,Concepts
+M445,th_b50fa9866b1caeef_m.m4a,male,เปิด,bpèrt,Open,Concepts
+M446,th_1e388108b3b1734a_m.m4a,male,ปิด,bpìt,Closed,Concepts
+M447,th_67c99f2529acd3c6_m.m4a,male,ห้ามสูบบุหรี่,hâam sùup bù-rìi,No smoking,Concepts
+M448,th_e106406d5e782767_m.m4a,male,ข้าวผัด,khâao phàt,Fried rice,Concepts
+M449,th_e65450bfd25defe6_m.m4a,male,ผัดไทย,phàt thai,Pad thai,Concepts
+M450,th_ba8ecaf3fdc9e1a4_m.m4a,male,ต้มยำกุ้ง,dtôm yam gûng,Spicy shrimp soup,Concepts
+M451,th_ec5a49699608f554_m.m4a,male,ส้มตำ,sôm dtam,Papaya salad,Concepts
+M452,th_df592199ffd04521_m.m4a,male,เผ็ดนิดหน่อย,phèt nít nòi,A little spicy,Concepts
+M453,th_2daf990c072ef9f8_m.m4a,male,ถึงแล้ว,thǔeng láew,I'm here,Concepts
+M454,th_ae19a571f3e544a0_m.m4a,male,รอแป๊บนะ,ror bpáep ná,Wait a moment,Concepts
+M455,th_f8f5b1476f2e13bc_m.m4a,male,เดี๋ยวโทรกลับ,dǐaw thoo glàp,I'll call you back,Concepts
+M456,th_3b326b53322dabea_m.m4a,male,ขอบคุณนะ,khàwp-khun ná,Thank you,Concepts
+M457,th_3c66e9fa78fb8d0d_m.m4a,male,ม น ง ย ว,"Ends in m, n, ng, y, w: live",,Concepts
+M458,th_fb3f23b8e49f7f4e_m.m4a,male,ก ด บ,"Ends in k, t, p: dead",,Concepts
+M459,th_d5df314a54f01a20_m.m4a,male,ไม่  ไม้,"One mark, a new word",,Concepts
+M460,th_a1cd4f86b9a508f4_m.m4a,male,มา  หมา,"Same sound, new tone",,Concepts
+M461,th_90d076606f2b3f9a_m.m4a,male,ไม่  ใหม่  ไหม้,"Three words, three tones",,Concepts
+M462,th_e6132ded415f0f57_m.m4a,male,กล  ปล,"Two sounds, one start",,Concepts
+M463,th_a94a9f6875ee8fbb_m.m4a,male,คร  พร,With r,,Concepts
+M464,th_b7411a6baf02d810_m.m4a,male,ก  ค,The first letter sets the class,,Concepts
+M465,th_286b2c2b853dc920_m.m4a,male,ป้าย,Signs,,Concepts
+M466,th_e63cfbc80dff00e7_m.m4a,male,เมนู,Dishes,,Concepts
+M467,th_c1fa3c3a1f778a96_m.m4a,male,สั่ง,Drinks and spice,,Concepts
+M468,th_0724d5c32a4746ec_m.m4a,male,ข้อความ,On the way,,Concepts

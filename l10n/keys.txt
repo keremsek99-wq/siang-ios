@@ -5,6 +5,7 @@
 %@/mo
 %ld baht
 %ld min
+%ld minutes of Thai today keeps the tones fresh.
 %ld of %ld letters learned
 %ld of %ld words learned
 %ld percent
@@ -53,6 +54,7 @@ Continue lesson %ld
 Correct! Continue
 Count, prices and phone numbers
 Daily goal
+Daily reminder
 Day 5
 Day 7
 Dead
@@ -208,6 +210,7 @@ No trial on this plan. Cancel anytime.
 No.
 Normal sweetness?
 Not going.
+Not now
 Not paying.
 Not spicy
 Not spicy, please.
@@ -227,6 +230,7 @@ One moment…
 One payment. No renewal.
 One tone drill a day
 One week.
+Only on days you have not practised yet.
 Open
 Order what you like, the way you like it
 Pad thai
@@ -261,6 +265,7 @@ Reading a message
 Reading menus
 Reading rules
 Reading signs
+Reminder time
 Renews %@
 Renews automatically until cancelled. Cancel anytime in Settings at least 24 hours before renewal.
 Rent, bills and things that break
@@ -360,6 +365,7 @@ Tones
 Train your ear
 Trial ends
 Tuesday
+Turn on
 Turn on the microphone for Siang in Settings to use Tone Mirror.
 Twenty baht.
 Two hundred a day.
@@ -403,6 +409,7 @@ You pay for a toastie at the counter.
 You reach the front desk with your bag.
 You speak as
 You walk into a pharmacy with a headache.
+Your Thai review is waiting: %ld minutes.
 Your first letters
 Your free week ends in 2 days
 Your landlord knocks at the start of the month.

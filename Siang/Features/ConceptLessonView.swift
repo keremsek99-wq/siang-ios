@@ -58,6 +58,7 @@ struct ConceptLessonView: View {
             model.progress.addCards(content.steps.flatMap(\.words), now: Date())
             model.progress.complete(lesson, now: Date())
             model.markDone(.lesson)
+            Track.lessonDone(lesson.id)
             finish()
         }
     }

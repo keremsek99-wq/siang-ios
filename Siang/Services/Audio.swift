@@ -1,4 +1,5 @@
 import AVFoundation
+import SiangKit
 import SwiftUI
 
 enum AudioSessionHelper {
@@ -27,10 +28,11 @@ enum PCM {
     }
 }
 
-/// The model voice. Uses the Thai voices installed on the device; drills rotate through them
+/// The model voice. Plays a native recording when one is bundled for the line (Siang/Voice, named by
+/// AudioKey), otherwise uses the Thai voices installed on the device; drills rotate through them
 /// so the learner hears more than one speaker.
 @MainActor
-final class Speech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
+final class Speech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate {
     @Published private(set) var speaking = false
     @Published var slow = UserDefaults.standard.bool(forKey: "slowSpeech") {
         didSet { UserDefaults.standard.set(slow, forKey: "slowSpeech") }
@@ -38,6 +40,24 @@ final class Speech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
 
     private let synth = AVSpeechSynthesizer()
     private var renderer: AVSpeechSynthesizer?
+    private var player: AVAudioPlayer?
+
+    /// Bundled recordings by file name, without the extension.
+    private static let recordings: [String: URL] = {
+        var map: [String: URL] = [:]
+        for url in Bundle.main.urls(forResourcesWithExtension: "m4a", subdirectory: nil) ?? [] {
+            map[url.deletingPathExtension().lastPathComponent] = url
+        }
+        return map
+    }()
+
+    /// The native recording for a line, if one ships. Odd speaker numbers prefer the male speaker.
+    static func recording(_ text: String, speaker: Int) -> URL? {
+        guard !recordings.isEmpty,
+              let name = AudioKey.recording(for: text, preferMale: speaker % 2 == 1, exists: { recordings[$0] != nil })
+        else { return nil }
+        return recordings[name]
+    }
 
     override init() {
         super.init()
@@ -62,11 +82,24 @@ final class Speech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     func speak(_ text: String, speaker: Int = 0) {
         AudioSessionHelper.activate()
         synth.stopSpeaking(at: .immediate)
+        player?.stop()
+        player = nil
+        if let url = Self.recording(text, speaker: speaker), let p = try? AVAudioPlayer(contentsOf: url) {
+            p.enableRate = true
+            p.rate = slow ? 0.75 : 1
+            p.delegate = self
+            player = p
+            speaking = p.play()
+            return
+        }
         synth.speak(utterance(text, speaker: speaker))
     }
 
     /// Renders the model voice to samples so Tone Mirror can trace its pitch.
     func render(_ text: String) async -> (samples: [Float], rate: Double) {
+        if let url = Self.recording(text, speaker: 0), let decoded = Self.decode(url) {
+            return decoded
+        }
         let u = utterance(text, speaker: 0)
         let r = AVSpeechSynthesizer()
         renderer = r
@@ -85,6 +118,24 @@ final class Speech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
                 samples.append(contentsOf: PCM.floats(pcm))
             }
         }
+    }
+
+    private static func decode(_ url: URL) -> (samples: [Float], rate: Double)? {
+        guard let file = try? AVAudioFile(forReading: url),
+              file.length > 0,
+              let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
+              (try? file.read(into: buffer)) != nil
+        else { return nil }
+        let samples = PCM.floats(buffer)
+        return samples.isEmpty ? nil : (samples, file.processingFormat.sampleRate)
+    }
+
+    nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        Task { @MainActor in self.speaking = false }
+    }
+
+    nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
+        Task { @MainActor in self.speaking = false }
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {

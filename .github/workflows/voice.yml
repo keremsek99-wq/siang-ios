@@ -1,0 +1,83 @@
+name: Voice
+
+# Renders the Thai lines of store/recording/script.csv with Azure neural voices into Siang/Voice
+# and commits the new files to the same branch. Only missing files are rendered.
+#
+# Sign-in: GitHub OIDC into the managed identity siang-github-voice (federated credentials for the
+# "voice" environment of this repository), which holds only Cognitive Services Data Reader on the
+# Speech resource siang-tts-kerem: it can synthesise speech, not read keys or change the resource.
+# If the secret AZURE_SPEECH_KEY exists it is used instead. The IDs below are identifiers, not secrets.
+
+on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - store/recording/script.csv
+      - scripts/tts_render.py
+      - .github/workflows/voice.yml
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Render every file again (after a voice or rate change)
+        type: boolean
+        default: false
+
+concurrency:
+  group: voice-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render voice lines
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: voice
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: 735d3f83-f20b-4818-a74b-e8b071e46fb2
+      AZURE_TENANT_ID: c1256d1d-eb3b-4e82-93b1-efae737d4037
+      AZURE_SUBSCRIPTION_ID: a67c0547-ace4-4759-b2ff-b1bca3ddc248
+      AZURE_SPEECH_REGION: eastus
+      AZURE_SPEECH_RESOURCE_ID: /subscriptions/a67c0547-ace4-4759-b2ff-b1bca3ddc248/resourceGroups/siang-rg/providers/Microsoft.CognitiveServices/accounts/siang-tts-kerem
+      AZURE_SPEECH_ENDPOINT: https://siang-tts-kerem.cognitiveservices.azure.com
+      HAS_KEY: ${{ secrets.AZURE_SPEECH_KEY != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Azure sign-in (OIDC)
+        if: env.HAS_KEY != 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ env.AZURE_CLIENT_ID }}
+          tenant-id: ${{ env.AZURE_TENANT_ID }}
+          subscription-id: ${{ env.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+
+      - name: Render
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python3 scripts/tts_render.py $FORCE
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git add -A Siang/Voice
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "chore: render voice lines ($(git diff --cached --name-only | wc -l | tr -d ' ') files)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

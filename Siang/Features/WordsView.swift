@@ -51,7 +51,7 @@ struct WordsView: View {
         .background(Palette.cream.ignoresSafeArea())
         .fullScreenCover(item: $deck) { d in DeckView(deck: d) { deck = nil } }
         .fullScreenCover(isPresented: $priceDrill) { PriceDrillView { priceDrill = false } }
-        .paywallGate($askPaywall)
+        .paywallGate($askPaywall, from: .words)
     }
 
     private var learnedTotal: Int { Decks.all.reduce(0) { $0 + model.progress.learned(in: $1) } }
@@ -60,7 +60,12 @@ struct WordsView: View {
         let locked = !d.free && !store.hasAccess
         let done = model.progress.learned(in: d)
         return Button {
-            if locked { askPaywall = true } else { deck = d }
+            if locked {
+                askPaywall = true
+            } else {
+                deck = d
+                Track.deckOpened(d.id)
+            }
         } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
@@ -372,7 +377,7 @@ struct PriceDrillView: View {
             .id("\(level.rawValue)-\(index)")
         }
         .onAppear { start(.ones) }
-        .paywallGate($askPaywall)
+        .paywallGate($askPaywall, from: .price)
     }
 
     private var levels: some View {
@@ -480,6 +485,7 @@ struct PriceDrillView: View {
 
     private func start(_ l: PriceDrill.Level) {
         level = l
+        Track.priceRound(l)
         questions = PriceDrill.questions(l, seed: UInt64(Date().timeIntervalSince1970))
         index = 0
         picked = nil

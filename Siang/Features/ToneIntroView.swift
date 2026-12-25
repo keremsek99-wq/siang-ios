@@ -152,6 +152,7 @@ struct ToneIntroView: View {
         } else {
             let score = results.filter { $0 }.count
             model.progress.placementScore = score
+            Track.placement(score: score)
             var byTone: [Tone: Int] = [:]
             for (i, p) in pairs.enumerated() where i < results.count && results[i] { byTone[p.answer.tone, default: 0] += 1 }
             model.progress.placementByTone = byTone

@@ -36,6 +36,12 @@ public struct LearnerProgress: Codable, Equatable, Sendable {
     public var practiceDays: Set<String> = []
     public var cards: [ReviewCard] = []
 
+    // Added in 1.2. Optional so progress saved by 1.0/1.1 still decodes.
+    /// nil: never asked; false: said no; true: daily reminder on at `reminderHour`.
+    public var reminderOn: Bool?
+    /// When Siang asked for an App Store rating.
+    public var reviewAsks: [Date]?
+
     public init() {}
 
     public var currentLesson: Lesson {
