@@ -28,6 +28,11 @@ struct DebugShotView: View {
         if name == "review", let concept = Concepts.lesson(5) {
             p.addCards(concept.steps.flatMap(\.words), now: Date().addingTimeInterval(-3600))
         }
+        if name == "returning" {
+            // A learner back for day two: lesson 1 done, reminder not yet decided, so Today offers it.
+            p.complete(Course.lessons[0], now: Date().addingTimeInterval(-86_400))
+            p.reminderOn = nil
+        }
         if ["words", "deck", "review"].contains(name) {
             p.addCards(thai: Decks.all[0].items.prefix(12).map(\.thai) + Decks.all[3].items.prefix(5).map(\.thai),
                        now: Date().addingTimeInterval(-3600))
@@ -41,7 +46,7 @@ struct DebugShotView: View {
         case "onboarding": OnboardingView {}
         case "intro": ToneIntroView {}
         case "paywall": PaywallView(showsScore: true) {}
-        case "today": MainTabs(initial: .today)
+        case "today", "returning": MainTabs(initial: .today)
         case "course": MainTabs(initial: .script)
         case "tones": MainTabs(initial: .tones)
         case "scenes": MainTabs(initial: .scenes)

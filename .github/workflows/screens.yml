@@ -92,7 +92,7 @@ jobs:
           SE=$(pick iPhone-SE-3rd-generation iPhone-SE iPhone-16e)
           PAD=$(pick iPad-Air-11-inch-M3 iPad-Air-11-inch iPad-Air)
           echo "iPhone: $SE  iPad: $PAD"
-          SHOTS="${SHOTS_IN:-onboarding intro paywall today course words deck price tones scenes lesson1 lesson5 complete review drill scene mirror profile}"
+          SHOTS="${SHOTS_IN:-onboarding intro paywall today returning course words deck price tones scenes lesson1 lesson5 complete review drill scene mirror profile}"
           # Pushes check the smallest iPhone in the longest (de, ru) and a CJK (ja) language.
           DEVICES="${DEVICES_IN:-se}"
           LANGS="${LANGS_IN:-en de ru ja}"
